@@ -20,6 +20,16 @@ Intention de cadrage : paysage proche de 16:9, groupe des six joueurs occupant l
 - Rectangle dans l’original, origine en haut à gauche : **x = 64, y = 240, largeur = 2688, hauteur = 1512 pixels**. Les six têtes sont conservées ; une fine bande de rambarde floue subsiste en bas pour ne pas couper davantage la joueuse penchée.
 - L’aperçu IA reste uniquement une référence historique du cadrage ; le JPEG ci-dessus provient de la photographie originale. Aucun téléversement sur Google Business effectué.
 
+## Boucau : variante avec rideaux sombres validée
+
+Patrice a validé cette version dans le chat et demandé sa conservation ainsi qu’un JPEG pour la couverture Google. Cette variante devient la version choisie pour cet usage ; le recadrage photographique fidèle reste conservé séparément.
+
+- [JPEG de couverture avec rideaux sombres](boucau-2026-couverture-google-rideaux.jpg) : **1672 × 941 px**, qualité JPEG 95, sans redimensionnement.
+- [PNG de la variante validée](boucau-2026-rideaux-sombres-valide.png).
+- Fond remplacé par des rideaux sombres, sans projecteurs ni faisceaux visibles.
+- **Montage par outil génératif** : des variations sur les personnes peuvent subsister ; ce fichier ne doit pas être confondu avec le recadrage fidèle de l’original.
+- Original et recadrage fidèle conservés. Aucun téléversement sur Google Business effectué.
+
 ## Briscous : photo à conserver pour un autre emplacement
 
 - Album source : **Match Briscous Mars 2026** (titre de l’album conservé tel quel).
