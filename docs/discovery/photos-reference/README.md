@@ -1,0 +1,30 @@
+# Photos de référence — La Malice
+
+Sélection et décisions de Patrice, le 2 décembre 2026, dans le chat de préparation de la fiche Google Business.
+
+## Boucau : couverture retenue
+
+- Album source : **Match Boucau « Léo » avril 2026**.
+- [Photo source Google Photos](https://photos.google.com/share/AF1QipOcIdQaG6XYF-UXgR6TpQB38U74Hi1g3zKrWqfT7kvKBZs7KdDxovekgpTUBXDblw/photo/AF1QipNGqyHhT0XwD6Lct3rSFqADHaJIbjy8XujajdQp?key=aFhUUzZGakJUdlJmSzd1R3M2MFRNbldlVnJ1UjFB).
+- Original téléchargé depuis Google Photos : [boucau-2026-six-joueurs-original.jpg](boucau-2026-six-joueurs-original.jpg), **3872 × 2581 px** ; nom téléchargé : `8Show-2.jpg`.
+- Six joueurs regroupés en jeu, lumière chaude. Patrice confirme que tous font partie de la troupe.
+- **Décision de Patrice : cadrage de couverture validé**, « Le cadrage me va très bien, on peut l’utiliser ».
+- [Aperçu du cadrage validé](boucau-cadrage-valide-apercu-ia.png).
+
+L’aperçu a été produit par un outil d’image génératif : c’est une référence de composition, pas un recadrage photographique fidèle. Il peut modifier des visages, des mains ou d’autres détails. Pour une utilisation finale, repartir du JPEG original et appliquer uniquement un recadrage rectangulaire, sans régénérer les personnes.
+
+Intention de cadrage : paysage proche de 16:9, groupe des six joueurs occupant le cadre ; retirer l’essentiel de la rambarde en bas, l’espace vide en haut et l’enceinte à droite ; conserver les six têtes, y compris celle de la joueuse penchée. Aucun export final par simple recadrage n’a encore été réalisé.
+
+## Briscous : photo à conserver pour un autre emplacement
+
+- Album source : **Match Briscous Mars 2026** (titre de l’album conservé tel quel).
+- [Photo source Google Photos](https://photos.google.com/share/AF1QipOI97hJz3diKXtIOHwONq4B199T5BsvYpsKAWPpsRIw2wbB9EuvqHNKgbi-WE9cqQ/photo/AF1QipOZJtu1vojy0BtF_gitg9O0_HM56TNbEFK4A5K9?key=eTJDNkRhN052M2RJUTFVSEJONjBpcnNnTzUxNVNB).
+- Original téléchargé depuis Google Photos : [briscous-2026-trio-original.jpg](briscous-2026-trio-original.jpg), **2738 × 1825 px** ; nom téléchargé : `Match 1-18.jpg`.
+- Trois joueurs en mouvement, fond noir, lumière rose et bleue ; maillots La Malice visibles.
+- Patrice confirme que tous font partie de la troupe.
+- **Décision de Patrice : conserver et inclure ailleurs**, « l’autre photo […] c’est une perle ».
+- Emplacement futur à décider ; ne pas la perdre lors d’une nouvelle sélection.
+
+## Périmètre
+
+Conservation locale dans le projet pour réutilisation. Ces fichiers ne sont pas intégrés à la page publique et n’ont pas été téléversés sur Google Business. Les originaux sont conservés sans modification. La confirmation d’appartenance à la troupe et la validation de Patrice ne sont pas présentées comme une nouvelle validation éditoriale d’Émilie.
