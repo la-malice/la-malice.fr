@@ -13,7 +13,12 @@ Sélection et décisions de Patrice, le 2 décembre 2026, dans le chat de prépa
 
 L’aperçu a été produit par un outil d’image génératif : c’est une référence de composition, pas un recadrage photographique fidèle. Il peut modifier des visages, des mains ou d’autres détails. Pour une utilisation finale, repartir du JPEG original et appliquer uniquement un recadrage rectangulaire, sans régénérer les personnes.
 
-Intention de cadrage : paysage proche de 16:9, groupe des six joueurs occupant le cadre ; retirer l’essentiel de la rambarde en bas, l’espace vide en haut et l’enceinte à droite ; conserver les six têtes, y compris celle de la joueuse penchée. Aucun export final par simple recadrage n’a encore été réalisé.
+Intention de cadrage : paysage proche de 16:9, groupe des six joueurs occupant le cadre ; retirer l’essentiel de la rambarde en bas, l’espace vide en haut et l’enceinte à droite ; conserver les six têtes, y compris celle de la joueuse penchée. Export final réalisé le 2 décembre 2026 à la demande de Patrice, par recadrage déterministe du JPEG original avec `sips`, sans génération, retouche, correction de lumière ni redimensionnement.
+
+- [JPEG pour la couverture Google](boucau-2026-couverture-google.jpg) : **2688 × 1512 px**, format **16:9**, qualité JPEG 95.
+- [Master PNG du recadrage](boucau-2026-couverture-16-9.png), avant compression JPEG.
+- Rectangle dans l’original, origine en haut à gauche : **x = 64, y = 240, largeur = 2688, hauteur = 1512 pixels**. Les six têtes sont conservées ; une fine bande de rambarde floue subsiste en bas pour ne pas couper davantage la joueuse penchée.
+- L’aperçu IA reste uniquement une référence historique du cadrage ; le JPEG ci-dessus provient de la photographie originale. Aucun téléversement sur Google Business effectué.
 
 ## Briscous : photo à conserver pour un autre emplacement
 
