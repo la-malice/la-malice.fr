@@ -22,13 +22,23 @@ Intention de cadrage : paysage proche de 16:9, groupe des six joueurs occupant l
 
 ## Boucau : variante avec rideaux sombres validée
 
-Patrice a validé cette version dans le chat et demandé sa conservation ainsi qu’un JPEG pour la couverture Google. Cette variante devient la version choisie pour cet usage ; le recadrage photographique fidèle reste conservé séparément.
+Patrice a validé cette version dans le chat et demandé sa conservation ainsi qu’un JPEG pour la couverture Google. Cette variante sans logo reste conservée ; la version avec logo validée ensuite est désormais choisie pour la couverture. Le recadrage photographique fidèle reste conservé séparément.
 
 - [JPEG de couverture avec rideaux sombres](boucau-2026-couverture-google-rideaux.jpg) : **1672 × 941 px**, qualité JPEG 95, sans redimensionnement.
 - [PNG de la variante validée](boucau-2026-rideaux-sombres-valide.png).
 - Fond remplacé par des rideaux sombres, sans projecteurs ni faisceaux visibles.
 - **Montage par outil génératif** : des variations sur les personnes peuvent subsister ; ce fichier ne doit pas être confondu avec le recadrage fidèle de l’original.
 - Original et recadrage fidèle conservés. Aucun téléversement sur Google Business effectué.
+
+## Boucau : version finale avec logo validée
+
+Patrice a validé l’ajout du petit logo La Malice en haut à droite, sur les rideaux, puis demandé la conservation de cette version et son export JPEG pour Google. **C’est désormais la version choisie pour la couverture**, après celle avec rideaux sans logo.
+
+- [JPEG de couverture avec rideaux et logo](boucau-2026-couverture-google-rideaux-logo.jpg) : **1672 × 941 px**, qualité JPEG 95, sans redimensionnement.
+- [PNG validé avec logo](boucau-2026-rideaux-logo-valide.png).
+- Logo de référence : `assets/img/logo-la-malice-noir-bleu-tr.png`.
+- Cette variante provient d’un outil génératif ; des variations sur les personnes ou le logo peuvent subsister. Les versions antérieures et la photographie originale restent conservées séparément.
+- Aucun téléversement sur Google Business effectué.
 
 ## Briscous : photo à conserver pour un autre emplacement
 
