@@ -25,6 +25,10 @@ Intention de cadrage : paysage proche de 16:9, groupe des six joueurs occupant l
 - **Décision de Patrice : conserver et inclure ailleurs**, « l’autre photo […] c’est une perle ».
 - Emplacement futur à décider ; ne pas la perdre lors d’une nouvelle sélection.
 
+## Sélection complémentaire
+
+[Catalogue des huit autres photos à conserver](selection-complementaire.md), avec fichiers originaux, liens sources, intérêt visuel et réserves de réutilisation. Décision de conservation de Patrice du 2 décembre 2026.
+
 ## Périmètre
 
 Conservation locale dans le projet pour réutilisation. Ces fichiers ne sont pas intégrés à la page publique et n’ont pas été téléversés sur Google Business. Les originaux sont conservés sans modification. La confirmation d’appartenance à la troupe et la validation de Patrice ne sont pas présentées comme une nouvelle validation éditoriale d’Émilie.
