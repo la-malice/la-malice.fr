@@ -57,3 +57,7 @@ Patrice a validé l’ajout du petit logo La Malice en haut à droite, sur les r
 ## Périmètre
 
 Conservation locale dans le projet pour réutilisation. Ces fichiers ne sont pas intégrés à la page publique et n’ont pas été téléversés sur Google Business. Les originaux sont conservés sans modification. La confirmation d’appartenance à la troupe et la validation de Patrice ne sont pas présentées comme une nouvelle validation éditoriale d’Émilie.
+
+## Galerie Google : neuf propositions de recadrage
+
+[Voir les neuf JPEG et leurs réserves](galerie-google/README.md) · [Planche de comparaison](galerie-google/index.html). Briscous est incluse à la demande explicite de Patrice ; les huit références complémentaires ont été examinées et préparées pour la galerie, avec conservation du cadre d’origine lorsque préférable. Aucun import de cette galerie sur Google n’est confirmé.
