@@ -722,12 +722,15 @@
     const fizz = document.querySelector('.fizz');
     if (motionPreference.matches && 'IntersectionObserver' in window) {
       fizz.dataset.fizz = 'waiting';
-      const fizzObserver = new IntersectionObserver(([entry], observer) => {
-        if (entry.isIntersecting) {
-          fizz.dataset.fizz = 'playing';
-          observer.disconnect();
+      const fizzObserver = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) {
+            fizz.dataset.fizz = 'waiting';
+          } else if (entry.intersectionRatio >= .55) {
+            fizz.dataset.fizz = 'playing';
+          }
         }
-      }, { threshold: .55 });
+      }, { threshold: [0, .55] });
       fizzObserver.observe(fizz);
     }
 
