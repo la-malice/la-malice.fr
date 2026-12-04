@@ -362,6 +362,60 @@ def render_event(card):
             f'<h3>{esc(card["titre"])}</h3></div></div>{place_line}{map_line}{actions}</article>')
 
 
+def latest_linktree_events(data):
+    if 'observations_linktree' not in data:
+        events = data['spectacles']
+        if not isinstance(events, (list, tuple)) or any(not isinstance(event, dict) for event in events):
+            raise ValueError('spectacles doit être une liste de liens')
+        return events
+
+    observations = data['observations_linktree']
+    if not isinstance(observations, list) or not observations:
+        raise ValueError('observations_linktree doit être une liste non vide')
+
+    by_instant = {}
+    for observation in observations:
+        if not isinstance(observation, dict) or type(observation.get('disponible')) is not bool:
+            raise ValueError('Observation Linktree invalide : disponible doit être un booléen')
+        timestamp = observation.get('observe_le')
+        try:
+            if not isinstance(timestamp, str) or not re.fullmatch(
+                r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}'
+                r'(?:\.[0-9]{1,6})?(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])',
+                timestamp,
+            ):
+                raise ValueError
+            instant = datetime.datetime.fromisoformat(timestamp)
+            if instant.utcoffset() is None:
+                raise ValueError
+            instant = instant.astimezone(datetime.timezone.utc)
+        except (ValueError, OverflowError) as error:
+            raise ValueError('Observation Linktree invalide : observe_le doit être horodaté avec fuseau') from error
+
+        events = observation.get('spectacles', [] if not observation['disponible'] else None)
+        if not isinstance(events, list) or any(not isinstance(event, dict) for event in events):
+            raise ValueError('Observation Linktree invalide : spectacles doit être une liste de liens')
+        if any(type(event.get(flag, False)) is not bool for event in events
+               for flag in ('public', 'brouillon')):
+            raise ValueError('Observation Linktree invalide : public et brouillon doivent être des booléens')
+        if not observation['disponible'] and events:
+            raise ValueError('Une observation Linktree indisponible ne peut pas contenir de spectacles')
+        payload = events if observation['disponible'] else None
+        if by_instant.setdefault(instant, payload) != payload:
+            raise ValueError('Observations Linktree contradictoires au même instant')
+    return by_instant[max(by_instant)]
+
+
+def remove_agenda(template):
+    section = r"""<section\b[^>]*\s+id=(?:"dates"|'dates')[^>]*>.*?</section>"""
+    template, count = re.subn(section, '', template, count=1, flags=re.S)
+    if not count:
+        raise ValueError('Gabarit absent : dates')
+    link = r"""<a\b[^>]*\s+href=(?:"#dates"|'#dates')[^>]*>.*?</a>"""
+    template = re.sub(rf'<li>\s*{link}\s*</li>', '', template, flags=re.S)
+    return re.sub(link, '', template, flags=re.S)
+
+
 def render(data, template, output, *, now=None):
     now = datetime.datetime.now(datetime.timezone.utc) if now is None else now
     if now.utcoffset() is None:
@@ -381,7 +435,12 @@ def render(data, template, output, *, now=None):
       .event-details .event-description { clear: both; padding-top: .65rem; white-space: pre-line; }
     </style></head>""", 1)
     esc = html.escape
-    cards, review = project_events(data['spectacles'], now)
+    links = latest_linktree_events(data)
+    if links is None:
+        template = remove_agenda(template)
+        cards, review = [], []
+    else:
+        cards, review = project_events(links, now)
     events = [render_event(card) for card in cards]
     extracted = [{key: value for key, value in card.items() if key != 'image'} for card in cards]
     posts = []
@@ -399,9 +458,15 @@ def render(data, template, output, *, now=None):
                      f'<div class="post-media"><img src="{image}" alt="{esc(card["alt"] or "")}"></div>'
                      f'<div class="post-content"><h3>{esc(card["titre"] or "Publication Instagram")}</h3>'
                      f'<p>Publication du {publication}</p></div></a></article>')
-    for kind, cards in [('event', events), ('post', posts)]:
-        if kind == 'post' and not cards:
-            continue
+    replacements = {}
+    if links is not None:
+        replacements['event'] = events or [
+            '<p>Pas de spectacle annoncé pour le moment. '
+            '<a href="https://www.instagram.com/lamaliceimprovise/">Suivre La Malice sur Instagram</a></p>'
+        ]
+    if posts:
+        replacements['post'] = posts
+    for kind, cards in replacements.items():
         pattern = rf'<article class="panel {kind}">.*?</article>'
         matches = list(re.finditer(pattern, template, re.S))
         if not matches:

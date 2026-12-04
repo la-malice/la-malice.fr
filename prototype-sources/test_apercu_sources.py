@@ -219,3 +219,116 @@ def responses_for(title, **fields):
 def observation(title, announcement, *, url=None, **fields):
     response = responses_for(title, **{key: fields.pop(key) for key in FIELDS if key in fields})
     return {'titre': f'{title} – {announcement}', 'url': url, **fields}, response
+
+
+class AgendaAvailabilityTest(unittest.TestCase):
+    NOW = ProjectionTest.NOW
+    TEMPLATE = ProjectionTest.TEMPLATE
+    PROFILE = 'https://www.instagram.com/lamaliceimprovise/'
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.output = Path(folder.name) / 'index.html'
+        self.template = self.TEMPLATE.read_text()
+        self.show, self.extraction = observation(
+            'Cabaret test', '18 décembre 2026', date='2026-12-18', url=SHOW_URL)
+        self.success = {
+            'observe_le': '2026-12-02T10:00:00+02:00',
+            'disponible': True,
+            'spectacles': [self.show],
+        }
+        self.failure = {'observe_le': '2026-12-02T08:30:00Z', 'disponible': False}
+        self.empty = {'observe_le': '2026-12-02T09:00:00Z', 'disponible': True, 'spectacles': []}
+
+    def generate(self, history, *, responses=(), now=NOW):
+        # Le champ historique doit être ignoré en présence d'observations explicites.
+        data = {'observations_linktree': history, 'spectacles': 'ignoré', 'instagram': []}
+        with patch('apercu_sources.synthesize', side_effect=responses):
+            render(data, self.template, self.output, now=now)
+        return self.output.read_text()
+
+    def assert_agenda_access(self, result, available):
+        self.assertEqual(result.count('id="dates"'), int(available))
+        self.assertEqual(result.count('href="#dates"'), 3 if available else 0)
+        for opening, closing in (
+            ('<nav class="desktop-nav"', '</nav>'),
+            ('<details class="mobile-menu"', '</details>'),
+            ('<section class="hero"', '</section>'),
+        ):
+            element = result.split(opening, 1)[1].split(closing, 1)[0]
+            self.assertEqual('href="#dates"' in element, available)
+        for section in ('presentation', 'contact'):
+            self.assertIn(f'id="{section}"', result)
+            self.assertIn(f'href="#{section}"', result)
+        self.assertIn(f'href="{self.PROFILE}">Instagram</a>', result)
+
+    def test_old_success_stays_visible_until_show_expires(self):
+        result = self.generate([self.success], responses=[self.extraction])
+        self.assert_agenda_access(result, True)
+        self.assertIn('<h3>Cabaret test</h3>', result)
+        self.assertIn(f'href="{SHOW_URL}">Réserver</a>', result)
+
+        expired = self.generate([self.success], responses=[self.extraction], now=self.NOW.replace(day=19))
+        self.assert_agenda_access(expired, True)
+        agenda = expired.split('<section id="dates">', 1)[1].split('</section>', 1)[0]
+        self.assertIn('Pas de spectacle annoncé pour le moment', agenda)
+        self.assertIn(f'href="{self.PROFILE}"', agenda)
+        self.assertNotIn('<article class="panel event">', agenda)
+
+    def test_newest_failure_wins_despite_reception_order_and_offset(self):
+        for history in ([self.failure, self.success], [self.success, self.failure]):
+            with self.subTest(history=history):
+                result = self.generate(history)
+                self.assert_agenda_access(result, False)
+                self.assertNotIn('<article class="panel event">', result)
+                self.assertNotIn('Pas de spectacle annoncé pour le moment', result)
+                for name in ('spectacles.json', 'spectacles-a-verifier.json'):
+                    self.assertEqual(json.loads(self.output.with_name(name).read_text()), [])
+
+    def test_later_success_restores_empty_or_populated_agenda(self):
+        restored = dict(self.success, observe_le='2026-12-02T10:00:00+01:00')
+        for success, responses in ((self.empty, []), (restored, [self.extraction])):
+            for history in ([self.failure, success], [success, self.failure]):
+                with self.subTest(history=history):
+                    result = self.generate(history, responses=responses)
+                    self.assert_agenda_access(result, True)
+                    self.assertEqual('Pas de spectacle annoncé pour le moment' in result, not responses)
+                    self.assertEqual('<h3>Cabaret test</h3>' in result, bool(responses))
+
+    def test_failure_removes_shortcuts_with_nested_labels_and_attributes(self):
+        self.template = self.template.replace('<section id="dates">', "<section class='shows' id='dates'>")
+        self.template = self.template.replace(
+            '<a href="#dates">Dates</a>', "<a aria-label='Spectacles' href='#dates'><span>Dates</span></a>")
+        result = self.generate([self.failure])
+        self.assertNotIn("id='dates'", result)
+        self.assertNotIn("href='#dates'", result)
+        self.assertNotIn('<span>Dates</span>', result)
+
+    def test_identical_observations_at_the_same_instant(self):
+        duplicate = dict(self.success, observe_le='2026-12-02T08:00:00Z')
+        result = self.generate([self.success, duplicate], responses=[self.extraction])
+        self.assertEqual(result.count('<h3>Cabaret test</h3>'), 1)
+
+    def test_invalid_or_contradictory_history_is_rejected(self):
+        for history in (
+            [],
+            None,
+            [None],
+            [dict(self.success, observe_le='2026-12-02T10:00:00'), self.empty],
+            [dict(self.success, observe_le='2026-02-31T10:00:00Z')],
+            [dict(self.success, observe_le='2026-12-02?08:30:00Z')],
+            [dict(self.success, observe_le='2026-12-02T08:30:00+00:99')],
+            [dict(self.success, observe_le='2026-12-02T08:30:00.1234567Z')],
+            [dict(self.success, spectacles=[dict(self.show, public='false')])],
+            [dict(self.empty, disponible=1)],
+            [dict(self.empty, spectacles={})],
+            [dict(self.empty, spectacles=['lien'])],
+            [dict(self.failure, spectacles=[self.show])],
+            [{'observe_le': '2026-12-02T08:30:00Z', 'disponible': True}],
+            [self.success, dict(self.failure, observe_le='2026-12-02T08:00:00Z'), self.empty],
+            [self.success, dict(self.empty, observe_le='2026-12-02T08:00:00Z')],
+        ):
+            with self.subTest(history=history), self.assertRaises(ValueError):
+                self.generate(history)
+            self.assertFalse(self.output.exists())
