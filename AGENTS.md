@@ -40,6 +40,7 @@ Le depot peut rester un site statique, changer de stack ou deleguer une partie d
 - `main` est la branche de production. Un push sur `main` declenche le deploiement GitHub Pages actuel.
 - Tout sujet modifie dans `feat/<cle-kebab>` et son worktree voisin, cree avec `scripts/worktree.sh start <cle-kebab>` depuis un `main` propre.
 - Ne jamais developper une fonctionnalite dans le checkout principal `main`.
+- Pour démarrer, reprendre ou clôturer un sujet à la demande de Patrice, lire et appliquer [le cycle La Malice](skills/la-malice-story-lifecycle/SKILL.md). `close` fusionne dans `main` localement, vérifie et nettoie le worktree et la branche du sujet.
 - `merge` effectue une integration locale pour revue. `integrate` est le geste explicite qui merge, pousse, verifie `origin/main`, puis supprime uniquement le worktree et la branche locaux du sujet. La branche distante est conservee.
 - Les messages de commit suivent Conventional Commits, en anglais.
 - Ne pas ecraser, stasher, reinitialiser ou supprimer des changements qui ne sont pas ceux du sujet en cours.

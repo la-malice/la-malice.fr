@@ -9,9 +9,8 @@ main propre
   -> start <sujet>
   -> ../la-malice.fr-<sujet> sur feat/<sujet>
   -> revue et validations
-  -> merge <sujet> (local, sans publication)
-  -> integrate <sujet> (push, verification distante, nettoyage local)
-  -> GitHub Pages publie main
+  -> close <sujet> (fusion locale sur main, verification, nettoyage local)
+  -> publication explicite selon le circuit en vigueur
 ```
 
 Cette mecanique n'impose ni framework ni fournisseur. Les controles de build, test, preview et deploiement additionnels seront ajoutes avec l'architecture.
@@ -26,9 +25,11 @@ cd ../la-malice.fr-nom-du-sujet
 ./scripts/worktree.sh assert nom-du-sujet
 ```
 
-Le script refuse un `main` ou un sujet sale, un nom ambigu, une branche deja ouverte ailleurs, ou un `main` different de `origin/main` lors de l'integration. Cette contrainte protege les sujets paralleles et les changements non lies.
+Une nouvelle branche part du `main` local s’il inclut `origin/main`, sinon d’`origin/main`. Un sujet déjà enregistré est rouvert. Le script refuse un nom invalide, un checkout principal sale ou une branche déjà ouverte au mauvais endroit.
 
-`merge` sert a une revue locale. En cas de probleme, revenir sur le worktree du sujet et le corriger ; ne pas forcer le merge. `integrate` est volontairement explicite, car il pousse une version publiable. Il ne supprime jamais la branche distante.
+Dire « démarre la feature X » ou « clôture la story X » active le [cycle La Malice](../skills/la-malice-story-lifecycle/SKILL.md). Pour la clôture, Codex vérifie le sujet, arrête ses serveurs identifiés, met à jour son suivi BMad si applicable et committe ses changements. Puis, depuis le checkout principal, il exécute `./scripts/worktree.sh close <sujet>`. La fusion conserve les commits locaux et doit inclure `origin/main`. En cas de conflit, la fusion tentée est annulée et le sujet est conservé. Après vérification, la commande retire le worktree et la branche locaux du sujet.
+
+`merge` sert a une revue locale. En cas de probleme, revenir sur le worktree du sujet et le corriger ; ne pas forcer le merge. `integrate` est volontairement explicite, car il pousse une version publiable. Il ne supprime jamais la branche distante. Le push sur `main` déclenche le déploiement actuel. Le passage futur à `prod` suit l’ADR-0004 et sa propre bascule.
 
 ## BMad Loop
 
