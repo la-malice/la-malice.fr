@@ -41,8 +41,8 @@ development_status:
   1-3-reconnaître-un-agenda-vide-et-une-source-indisponible: done
   epic-1-retrospective: optional
 
-  epic-2: backlog
-  2-1-comparer-les-formats-sur-une-page: backlog
+  epic-2: in-progress
+  2-1-comparer-les-formats-sur-une-page: done
   2-2-joindre-la-troupe-après-la-comparaison: backlog
   2-3-télécharger-la-version-publique-du-dossier-artistique: backlog
   epic-2-retrospective: optional

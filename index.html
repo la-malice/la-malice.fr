@@ -41,13 +41,22 @@
     .button { display: inline-block; padding: .8rem 1.2rem; border-radius: .5rem; background: #a9e2ff; color: #081426; font-weight: 750; text-decoration: none; }
     .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
     .hero-instagram { display: inline-flex; align-items: center; min-height: 44px; }
-    #dates:focus-visible h2 { outline: 3px solid #ffe38d; outline-offset: 4px; }
+    #programmer:focus-visible { outline: none; }
+    :is(#dates, #programmer):focus-visible h2 { outline: 3px solid #ffe38d; outline-offset: 4px; }
     .button:hover { background: #dcf3ff; }
     section { padding: clamp(3rem, 7vw, 6rem) 0; scroll-margin-top: 1rem; }
     section:nth-child(even) { background: #10243b; }
     h2 { font-size: clamp(2rem, 4vw, 3.2rem); margin: .3em 0 .7em; letter-spacing: -.03em; }
     h3 { font-size: 1.35rem; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1.5rem; }
+    .formats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+    .format h3 { margin-top: 0; }
+    .format dl { margin-bottom: 0; }
+    .format dt { font-weight: 700; }
+    .format dd { margin: 0; color: #d4e2ef; }
+    .format dd + dt { margin-top: .75rem; }
+    .format h4 { margin: 1.25rem 0 .45rem; }
+    .format ul { margin: 0; padding-inline-start: 1.25rem; }
     .copy { max-width: 46rem; color: #d4e2ef; }
     .panel { border: 1px solid #49647d; border-radius: .8rem; padding: 1.5rem; background: #112b46; }
     .panel p:last-child { margin-bottom: 0; }
@@ -83,8 +92,8 @@
   <a class="skip" href="#contenu">Aller au contenu</a>
   <header><div class="container header-inner">
     <a class="brand" href="#accueil"><img class="brand-logo" src="assets/img/logo-la-malice-noir-bleu-tr.png" alt=""><span>LA MALICE</span></a>
-    <nav class="desktop-nav" aria-label="Navigation principale"><ul><li><a href="#dates">Dates</a></li><li><a href="#actualites">Actualités</a></li><li><a href="#presentation">La troupe</a></li><li><a href="#contact">Contact &amp; liens</a></li></ul></nav>
-    <details class="mobile-menu"><summary>Menu</summary><nav aria-label="Navigation mobile"><ul><li><a href="#dates">Dates</a></li><li><a href="#actualites">Actualités</a></li><li><a href="#presentation">La troupe</a></li><li><a href="#contact">Contact &amp; liens</a></li></ul></nav></details>
+    <nav class="desktop-nav" aria-label="Navigation principale"><ul><li><a href="#dates">Dates</a></li><li><a href="#actualites">Actualités</a></li><li><a href="#presentation">La troupe</a></li><li><a href="#programmer">Programmer La Malice</a></li><li><a href="#contact">Contact &amp; liens</a></li></ul></nav>
+    <details class="mobile-menu"><summary>Menu</summary><nav aria-label="Navigation mobile"><ul><li><a href="#dates">Dates</a></li><li><a href="#actualites">Actualités</a></li><li><a href="#presentation">La troupe</a></li><li><a href="#programmer">Programmer La Malice</a></li><li><a href="#contact">Contact &amp; liens</a></li></ul></nav></details>
   </div></header>
   <main id="contenu">
     <section class="hero" id="accueil"><div class="container hero-layout"><div>
@@ -149,6 +158,73 @@
         <p>Humour, énergie et un grain de folie sont les ingrédients de la recette de la Malice qui fait mouche à chaque fois. Venez-nous voir, vous ne le regretterez pas !</p></div>
       </div>
     </div></div></section>
+    <section id="programmer" tabindex="-1" aria-labelledby="titre-programmer"><div class="container">
+      <h2 id="titre-programmer">Quel format pour votre salle&nbsp;?</h2>
+      <p class="copy">Nos spectacles s’adressent à un public large. Des saynètes du cabaret à l’histoire du format long, comparez les quatre ambiances.</p>
+      <!-- Avant publication, Nicolas arbitre les écarts entre le dossier interne 2027–2028 et la FAQ Festibask,
+           relit les descriptions, les âges, les durées et les conditions d’accueil, et vérifie le rapprochement entre Promo 2006 et Retrouvailles.
+           Émilie valide la page et retient le libellé de navigation après essai. -->
+      <div class="grid formats">
+        <article class="panel format">
+          <h3>Cabaret</h3>
+          <dl>
+            <dt>Ambiance</dt>
+            <dd>Des saynètes improvisées se succèdent et changent d’univers au fil de la soirée.</dd>
+            <dt>Public</dt>
+            <dd>Âge conseillé à confirmer.</dd>
+            <dt>Lieu</dt>
+            <dd>Exemple de programmation : l’Aperock à Anglet. Conditions d’accueil à confirmer.</dd>
+            <dt>Durée</dt>
+            <dd>À confirmer.</dd>
+          </dl>
+        </article>
+        <article class="panel format">
+          <h3>Catch</h3>
+          <dl>
+            <dt>Ambiance</dt>
+            <dd>Un face-à-face improvisé qui reprend les codes du catch, dans une ambiance survoltée.</dd>
+            <dt>Public</dt>
+            <dd>Âge conseillé à confirmer.</dd>
+            <dt>Lieu</dt>
+            <dd>Configuration et conditions d’accueil à confirmer.</dd>
+            <dt>Durée</dt>
+            <dd>À confirmer.</dd>
+          </dl>
+        </article>
+        <article class="panel format">
+          <h3>Match</h3>
+          <dl>
+            <dt>Ambiance</dt>
+            <dd>Deux équipes improvisent dans des manches rythmées sous l’œil d’un arbitre. Le public vote.</dd>
+            <dt>Public</dt>
+            <dd>Âge conseillé à confirmer.</dd>
+            <dt>Lieu</dt>
+            <dd>Exemple de programmation : la patinoire de la Barre à Anglet, lors de Festibask’Impro. Conditions d’accueil à confirmer.</dd>
+            <dt>Durée</dt>
+            <dd>À confirmer.</dd>
+          </dl>
+        </article>
+        <article class="panel format">
+          <h3>Format long</h3>
+          <dl>
+            <dt>Ambiance</dt>
+            <dd>Une histoire improvisée se construit de scène en scène, dans un univers propre à chaque spectacle.</dd>
+            <dt>Public</dt>
+            <dd>Âge conseillé à confirmer selon le spectacle.</dd>
+            <dt>Lieu</dt>
+            <dd>Exemple de programmation : Le Microphone à Tarnos pour Retrouvailles. Conditions d’accueil à confirmer.</dd>
+            <dt>Durée</dt>
+            <dd>À confirmer selon le spectacle.</dd>
+          </dl>
+          <h4>Spectacles</h4>
+          <ul>
+            <li>Retrouvailles</li>
+            <li>Commis d’Office</li>
+            <li>Braquage</li>
+          </ul>
+        </article>
+      </div>
+    </div></section>
     <section id="contact"><div class="container"><p class="eyebrow">Restons en lien</p><h2>Retrouvez La Malice</h2><p class="copy">Suivez la troupe et retrouvez nos liens utiles :</p>
       <ul class="links"><li><a href="https://www.instagram.com/lamaliceimprovise/">Instagram</a></li><li><a href="https://facebook.com/lamaliceimprovise">Facebook</a></li><li><a href="https://www.helloasso.com/associations/arteateou">HelloAsso</a></li><li><a href="https://festibask-impro.fr">Festibask'Impro</a></li><li><a href="https://selections.la-malice.fr">Compos Spectacles</a></li></ul>
       <!-- CONTACT : coordonnées directes à ajouter après confirmation par l’équipe. -->
@@ -159,6 +235,19 @@
     document.querySelectorAll('.post-media img').forEach((image) => {
       image.parentElement.style.setProperty('--post-background', `url(${JSON.stringify(image.src)})`);
     });
+    if (['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
+      const label = new URLSearchParams(location.search).get('libelle');
+      const labels = new Map([
+        ['accueillir', 'Accueillir un spectacle'],
+        ['inviter', 'Inviter la troupe'],
+      ]);
+      if (labels.has(label)) {
+        document.querySelectorAll('nav a[href="#programmer"]').forEach((link) => {
+          link.textContent = labels.get(label);
+        });
+      }
+    }
+
     const mobileMenu = document.querySelector('.mobile-menu');
     mobileMenu.addEventListener('click', (event) => {
       if (event.target.closest('a')) mobileMenu.open = false;
