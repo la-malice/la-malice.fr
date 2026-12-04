@@ -39,6 +39,9 @@
     h1 { font-size: clamp(2.8rem, 8vw, 6rem); max-width: 12ch; margin: .3em 0; letter-spacing: -.04em; }
     .lead { max-width: 48rem; font-size: clamp(1.15rem, 2vw, 1.45rem); color: #d4e8f8; }
     .button { display: inline-block; padding: .8rem 1.2rem; border-radius: .5rem; background: #a9e2ff; color: #081426; font-weight: 750; text-decoration: none; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
+    .hero-instagram { display: inline-flex; align-items: center; min-height: 44px; }
+    #dates:focus-visible h2 { outline: 3px solid #ffe38d; outline-offset: 4px; }
     .button:hover { background: #dcf3ff; }
     section { padding: clamp(3rem, 7vw, 6rem) 0; scroll-margin-top: 1rem; }
     section:nth-child(even) { background: #10243b; }
@@ -89,12 +92,15 @@
       <h1>La Malice entre en scène.</h1>
       <p class="lead">Mouvement Artistique et Ludique d’Improvisation Carrément Effervescent !</p>
       <p>Une troupe de théâtre d’improvisation amateur sur la côte basque et au-delà depuis 2016.</p>
-      <a class="button" href="#dates">Voir les dates</a>
+      <div class="hero-actions">
+        <a class="button" href="#dates">Voir les prochains spectacles</a>
+        <a class="hero-instagram" href="https://www.instagram.com/lamaliceimprovise/">La Malice sur Instagram</a>
+      </div>
     </div>
     <!-- MÉDIAS : photo provisoire fournie pour essai ; sélection, droits et crédit à confirmer avant publication. -->
     <img class="hero-photo" src="assets/img/accueil-essai.webp" width="1200" height="900" alt="Des membres de La Malice en jeu sur scène." fetchpriority="high">
     </div></section>
-    <section id="dates"><div class="container"><p class="eyebrow">Sur scène</p><h2>Les prochaines dates</h2>
+    <section id="dates" tabindex="-1" aria-labelledby="titre-dates"><div class="container"><p class="eyebrow">Sur scène</p><h2 id="titre-dates">Les prochaines dates</h2>
       <!-- DATES : source unique, mise à jour manuelle. Voir docs/gestion-premiere-page.md. -->
       <div class="events">
         <article class="panel event">
