@@ -9,7 +9,8 @@ import re
 import urllib.request
 import unicodedata
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urlencode, urlsplit
+from zoneinfo import ZoneInfo
 
 # Horaire lu sur l’affiche Instagram et rattaché à cette représentation précise.
 POSTER_CONFIRMATIONS = {
@@ -52,6 +53,23 @@ def validated_image(image):
 
 MONTHS = 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split()
 WEEKDAYS = 'lundi mardi mercredi jeudi vendredi samedi dimanche'.split()
+PARIS = ZoneInfo('Europe/Paris')
+BOOKING_LABELS = {
+    'ouverte': 'Réserver',
+    'prevue': 'Réservation à venir',
+    'entree_libre': 'Entrée libre',
+}
+BOOKING_STATEMENTS = {
+    'billetterie ouverte': 'ouverte',
+    'reservations ouvertes': 'ouverte',
+    'reservation a venir': 'prevue',
+    'billetterie a venir': 'prevue',
+    'ouverture de la billetterie a venir': 'prevue',
+    'entree libre': 'entree_libre',
+}
+TEXT_FIELDS = ('titre', 'format', 'salle', 'ville', 'adresse', 'prix')
+EXTRACTION_FIELDS = ('categorie', *TEXT_FIELDS, 'date', 'heure', 'heure_fin')
+
 
 
 def normalized(text):
@@ -85,14 +103,73 @@ def supported_date(value, source):
     return f'--{day.month:02d}-{day.day:02d}' if re.search(rf'\b{date_pattern}\b', source) else None
 
 
+MONTH_ALIASES = {}
+for month_number, name in enumerate(MONTHS, start=1):
+    name = normalized(name)
+    MONTH_ALIASES[name] = MONTH_ALIASES[name[:3]] = month_number
+MONTH_ALIASES.update(janv=1, fevr=2, avr=4, juil=7, sept=9)
+MONTH_PATTERN = '|'.join(MONTH_ALIASES)
+CLOCK = r'\b([01]?\d|2[0-3])(?:\s*h(?:[ \t]*([0-5]\d)\b|(?!\w|[ \t]*\d))|:([0-5]\d)\b)'
+DATE = re.compile(
+    rf'\b(?:(?P<iso>\d{{4}}-\d{{2}}-\d{{2}})|'
+    rf'(?P<numeric>\d{{1,2}}/\d{{1,2}}(?:/\d{{2}}(?:\d{{2}})?)?)|'
+    rf'(?P<day>\d{{1,2}})(?:er)?\s+(?P<month>{MONTH_PATTERN})\b'
+    rf'(?:\.?\s+(?P<year>\d{{4}}|\d{{2}})(?![\w:]|\s*h\b))?)\b'
+)
+SHARED_MONTH = re.compile(
+    rf'\b\d{{1,2}}(?:er)?\s*(?:[,/&-]|\b(?:et|ou|au|a)\b)\s*'
+    rf'\d{{1,2}}(?:er)?\s+(?:{MONTH_PATTERN})\b'
+)
+NON_START = (r"\b(?:ouverture(?: des portes)?|heure de fin(?: du spectacle)?|"
+             r"fin(?: du spectacle| de la representation| des inscriptions)?(?: prevue)?|"
+             r"le spectacle se termine)\s*(?:a|:)?\s*")
+SHOW_END = (r"\b(?:heure de fin du spectacle|fin du spectacle|fin de la representation|"
+            r"le spectacle se termine)\s*(?:prevue\s*)?(?:a|:)?\s*")
+
+
+def plain(text):
+    return ''.join(char for char in unicodedata.normalize('NFKD', text.lower())
+                   if not unicodedata.combining(char))
+
+
+def dates_in(text):
+    dates = []
+    for match in DATE.finditer(plain(text)):
+        if match['iso']:
+            year, month, day = map(int, match['iso'].split('-'))
+        elif match['numeric']:
+            day, month, *years = map(int, match['numeric'].split('/'))
+            year = years[0] if years else 0
+        else:
+            day = int(match['day'])
+            month = MONTH_ALIASES[match['month']]
+            year = int(match['year'] or 0)
+        if 0 < year < 100:
+            year += 2000
+        try:
+            date = datetime.date(year or 2000, month, day).isoformat()
+        except ValueError:
+            continue
+        dates.append(date if year else '--' + date[5:])
+    return dates
+
+
+def ambiguous_dates(text):
+    return bool(SHARED_MONTH.search(plain(text))) or len(set(dates_in(text))) > 1
+
+
+def time_matches(text, prefix=''):
+    for match in re.finditer(prefix + CLOCK, plain(text)):
+        hour, h_minutes, colon_minutes = match.groups()
+        yield f'{int(hour):02d}:{h_minutes or colon_minutes or "00"}'
+
+
+def start_times(text):
+    return list(time_matches(re.sub(NON_START + CLOCK, '', plain(text))))
+
+
 def supported_time(value, source):
-    if not value or not re.fullmatch(r'(?:[01]\d|2[0-3]):[0-5]\d', value):
-        return None
-    hour, minute = value.split(':')
-    pattern = rf'\b0?{int(hour)}\s*(?:h|:)\s*{minute}\b'
-    # Écarte les heures explicitement présentées comme l’ouverture des portes.
-    source = re.sub(r"(?im)\bouverture[^.\n\d]*?\d{1,2}\s*(?:h|:)\s*\d{2}", '', source)
-    return value if re.search(pattern, source, re.I) else None
+    return value if value in start_times(source) else None
 
 
 def format_event_date(card):
@@ -104,15 +181,212 @@ def format_event_date(card):
         day = datetime.date.fromisoformat('2000' + date[1:])
         label = f'{day.day} {MONTHS[day.month - 1]}'
     else:
-        return ''
+        label = ''
     time = card['heure']
     if time and re.fullmatch(r'(?:[01]\d|2[0-3]):[0-5]\d', time):
         hour, minute = time.split(':')
-        label += f' · {int(hour)} h {minute}'
+        label = ' · '.join(filter(None, (label, f'{int(hour)} h {minute}')))
     return label
 
 
-def render(data, template, output):
+def public_text(value):
+    return value.strip() if isinstance(value, str) else ''
+
+
+def published(event):
+    return (event.get('public') is not False and event.get('brouillon') is not True
+            and normalized(public_text(event.get('statut'))) not in
+            {'brouillon', 'draft', 'prive', 'private', 'interne', 'archive', 'depublie',
+             'non publie', 'unpublished', 'annule', 'annulee', 'cancelled', 'canceled'})
+
+
+def public_url(value):
+    if not isinstance(value, str) or any(
+        char.isspace() or unicodedata.category(char) in {'Cc', 'Cf'} for char in value
+    ):
+        return None
+    try:
+        parts = urlsplit(value)
+        port = parts.port
+        if parts.scheme == 'https' and parts.hostname and parts.username is None and port != 0:
+            return value
+    except ValueError:
+        pass
+    return None
+
+
+def event_thumbnail(value):
+    if not isinstance(value, str) or not value:
+        return None
+    try:
+        return validated_image(value)
+    except ValueError:
+        return None
+
+
+def booking_status(title, date, time, url):
+    segments = re.split(r'\s+[–—|·-]\s+', title)
+    statuses = {BOOKING_STATEMENTS[normalized(segment)] for segment in segments
+                if normalized(segment) in BOOKING_STATEMENTS}
+    if len(statuses) != 1 or not date or ambiguous_dates(title):
+        return None
+    if dates_in(title) != [date] or list(time_matches(title)) != ([time] if time else []):
+        return None
+    status = statuses.pop()
+    return status if status != 'ouverte' or url else None
+
+
+def session_fields(button, previews, extracted):
+    button_dates = dates_in(button)
+    button_start = start_times(button)
+    date = button_dates[0] if button_dates and not ambiguous_dates(button) else None
+    time = button_start[0] if len(button_start) == 1 else None
+    if ambiguous_dates(button) or len(button_start) > 1:
+        return date, None, None
+
+    # Les métadonnées sont un complément du bouton actuel. Une date ou heure
+    # de début qui contredit ce bouton rend les compléments de séance ambigus.
+    preview_dates = [value for preview in previews for value in dates_in(preview)]
+    preview_times = [value for preview in previews for value in start_times(preview)]
+    conflicting_date = date and any(
+        value[-5:] != date[-5:] or (not value.startswith('--') and not date.startswith('--') and value != date)
+        for value in preview_dates
+    )
+    conflicting_time = time and any(value != time for value in preview_times)
+    if conflicting_date or conflicting_time or any(ambiguous_dates(preview) for preview in previews):
+        source_text = button
+    else:
+        source_text = '\n'.join((button, *previews))
+
+    if not date or date.startswith('--'):
+        candidate = supported_date(extracted.get('date'), normalized(source_text))
+        if not date or (candidate and candidate[-5:] == date[-5:]):
+            date = candidate or date
+    time = time or supported_time(extracted.get('heure'), source_text)
+    ends = set(time_matches(source_text, SHOW_END))
+    end = extracted.get('heure_fin')
+    return date, time, end if ends == {end} else None
+
+
+def extract_event(event):
+    description = public_text(event.get('description_partage'))
+    url = public_url(event.get('url'))
+    sources = {
+        'intitule_linktree': public_text(event.get('titre')),
+        'titre_partage': public_text(event.get('titre_partage')),
+        'description_partage': description,
+    }
+    extracted = synthesize(json.dumps(sources, ensure_ascii=False), EXTRACTION_FIELDS,
+        "Classe le lien en spectacle (une représentation précise), autre (page générale, réseau "
+        "social, cours ou atelier), ou incertain. Un spectacle peut avoir un titre sans date et "
+        "des informations manquantes. Une date seule ne suffit pas. Si plusieurs séances sont "
+        "annoncées, distingue celle du bouton Linktree. "
+        "Reprends les mots des sources pour le titre, le type, la salle, la ville, l’adresse et le prix. "
+        "Extrais un titre court qui conserve les noms des équipes et une adresse uniquement si "
+        "une adresse postale est indiquée. La date suit AAAA-MM-JJ, ou --MM-JJ si l’année est "
+        "inconnue. Les heures de début et de fin suivent HH:MM. Un horaire d’ouverture des portes "
+        "ne constitue pas un début de spectacle. Utilise null pour tout champ inconnu."
+    )
+    category = extracted['categorie']
+    if category != 'spectacle':
+        return None, {'titre': sources['intitule_linktree'], 'url': url} if category == 'incertain' else None
+
+    source_text = '\n'.join(sources.values())
+    source = normalized(source_text)
+    card = {field: supported_text(extracted.get(field), source) for field in TEXT_FIELDS}
+    button = sources['intitule_linktree']
+    card['date'], card['heure'], card['heure_fin'] = session_fields(
+        button, [sources['titre_partage'], description], extracted)
+    card['reservation'] = booking_status(button, card['date'], card['heure'], url)
+    # Les qualifications du bouton ont leur propre emplacement après validation.
+    title = card['titre'] or button
+    card['titre'] = ' – '.join(
+        segment for segment in re.split(r'\s+[–—|·-]\s+', title)
+        if normalized(segment) not in BOOKING_STATEMENTS
+    )
+    confirmation = POSTER_CONFIRMATIONS.get(url)
+    if confirmation and card['date'] == confirmation['date'] and not card['heure']:
+        card['heure'] = confirmation['heure']
+        card['affiche_instagram'] = confirmation['url']
+    if re.search(r"\bmatch d[’']improvisation\b", description, re.I):
+        card['format'] = 'Match d’improvisation'
+    elif re.search(r'\bformat long\b', sources['intitule_linktree'], re.I):
+        card['format'] = 'Impro longue'
+    card.update(url=url, description=description, image=event_thumbnail(event.get('image')))
+    return card, None
+
+
+def event_end(card):
+    if not card['date'] or card['date'].startswith('--'):
+        return None
+    day = datetime.date.fromisoformat(card['date'])
+    if card['heure_fin']:
+        end = datetime.time.fromisoformat(card['heure_fin'])
+        if card['heure'] and end < datetime.time.fromisoformat(card['heure']):
+            day += datetime.timedelta(days=1)
+    else:
+        day += datetime.timedelta(days=1)
+        end = datetime.time.min
+    return datetime.datetime.combine(day, end, PARIS).astimezone(datetime.timezone.utc)
+
+
+def project_events(events, now):
+    cards, review = [], []
+    for event in events:
+        if not published(event):
+            continue
+        card, uncertain = extract_event(event)
+        if uncertain:
+            review.append(uncertain)
+        if card:
+            end = event_end(card)
+            if end is None or now < end:
+                cards.append(card)
+    cards.sort(key=lambda card: (
+        not card['date'] or card['date'].startswith('--'),
+        card['date'] or '~',
+        card['heure'] or '~',
+    ))
+    return cards, review
+
+
+def render_event(card):
+    esc = html.escape
+    booking = ''
+    status = card['reservation']
+    if status == 'ouverte':
+        booking = f'<a class="button" href="{esc(card["url"])}">Réserver</a>'
+    elif status:
+        booking = f'<p class="event-booking">{BOOKING_LABELS[status]}</p>'
+    place = ', '.join(filter(None, (card['salle'], card['ville'])))
+    detail = ' · '.join(filter(None, (card['format'], place, card['prix'])))
+    place_line = f'<p class="event-place">{esc(detail)}</p>' if detail else ''
+    map_line = ''
+    if card['adresse']:
+        query = urlencode({'query': ' '.join(filter(None, (card['adresse'], card['ville'])))})
+        map_url = f'https://www.google.com/maps/search/?api=1&{query}'
+        map_line = (f'<p class="event-address">{esc(card["adresse"])} '
+                    f'<a href="{esc(map_url)}">Voir le plan</a></p>')
+    image = card['image']
+    thumbnail = (f'<img class="event-thumbnail" src="{image}" alt="" '
+                 'width="96" height="96" loading="lazy">') if image else ''
+    date_label = format_event_date(card)
+    date_line = f'<p class="event-date">{esc(date_label)}</p>' if date_label else ''
+    details = (
+        '<details class="event-details"><summary>Détails</summary>'
+        f'<p class="event-description">{esc(card["description"])}</p></details>'
+        if card['description'] else ''
+    )
+    actions = f'<div class="event-actions">{booking}{details}</div>' if booking or details else ''
+    return (f'<article class="panel event"><div class="event-heading">{thumbnail}<div>{date_line}'
+            f'<h3>{esc(card["titre"])}</h3></div></div>{place_line}{map_line}{actions}</article>')
+
+
+def render(data, template, output, *, now=None):
+    now = datetime.datetime.now(datetime.timezone.utc) if now is None else now
+    if now.utcoffset() is None:
+        raise ValueError('Horloge de génération sans fuseau')
+    now = now.astimezone(datetime.timezone.utc)
     template = template.replace('</head>', """<style>
       .events { align-items: start; }
       .event-heading { display: flex; align-items: center; gap: clamp(.75rem, 3vw, 1rem); }
@@ -127,80 +401,10 @@ def render(data, template, output):
       .event-details .event-description { clear: both; padding-top: .65rem; white-space: pre-line; }
     </style></head>""", 1)
     esc = html.escape
-    events, posts, extracted, review = [], [], [], []
-    for event in data['spectacles']:
-        booking_url = (event.get('url') or '').strip()
-        booking = ''
-        if booking_url:
-            url = urlsplit(booking_url)
-            if url.scheme != 'https' or not url.hostname or url.username is not None:
-                raise ValueError('Lien de réservation invalide')
-            label = 'Réserver' if url.hostname in (
-                'reservation.seignanx.com', 'helloasso.com', 'www.helloasso.com'
-            ) else 'Voir le spectacle'
-            booking = f'<a class="button" href="{esc(booking_url)}">{label}</a>'
-        description = (event.get('description_partage') or '').strip()
-        confirmation = POSTER_CONFIRMATIONS.get(booking_url)
-        sources = {
-            'intitule_linktree': event['titre'],
-            'titre_partage': event.get('titre_partage'),
-            'description_partage': description,
-            'billetterie': event.get('billetterie'),
-            'releve_affiche_instagram': confirmation,
-        }
-        card = synthesize(json.dumps(sources, ensure_ascii=False),
-            ('categorie', 'titre', 'date', 'heure', 'format', 'salle', 'ville'),
-            "Classe le lien en spectacle (une représentation précise), autre (page générale, réseau "
-            "social, cours ou atelier), ou incertain. Un spectacle peut avoir un titre sans date et "
-            "des informations manquantes. Une date seule ne suffit pas. "
-            "Titre, salle, ville et type doivent reprendre des mots des sources. "
-            "Une année déduite du contexte ou un horaire d’ouverture sont inconnus. "
-            "Extrais un titre court qui conserve les noms des équipes. "
-            "La date suit AAAA-MM-JJ, ou --MM-JJ si l’année est inconnue. "
-            "L’heure suit HH:MM et indique le début du spectacle. "
-            "Le champ format contient le type de spectacle. "
-            "Si l’intitulé indique « format long », écris « Impro longue ». "
-            "Si les sources indiquent un match d’improvisation, écris « Match d’improvisation ». "
-            "Utilise null pour tout champ inconnu.")
-        category = card.pop('categorie')
-        if category != 'spectacle':
-            if category == 'incertain':
-                review.append({'titre': event['titre'], 'url': booking_url or None})
-            continue
-        source_text = '\n'.join(value for value in sources.values() if isinstance(value, str))
-        source = normalized(source_text)
-        for field in ('titre', 'format', 'salle', 'ville'):
-            card[field] = supported_text(card[field], source)
-        card['titre'] = card['titre'] or event['titre']
-        card['date'] = supported_date(card['date'], source)
-        card['heure'] = supported_time(card['heure'], source_text)
-        if confirmation:
-            card.update(date=confirmation['date'], heure=confirmation['heure'])
-        # Conserve les types explicitement indiqués dans les sources.
-        if re.search(r"\bmatch d[’']improvisation\b", description, re.I):
-            card['format'] = 'Match d’improvisation'
-        elif re.search(r'\bformat long\b', event['titre'], re.I):
-            card['format'] = 'Impro longue'
-        extracted.append({**card, 'url': booking_url or None, 'description': description,
-                          'affiche_instagram': confirmation['url'] if confirmation else None})
-        place = ', '.join(filter(None, (card['salle'], card['ville'])))
-        detail = ' · '.join(filter(None, (card['format'], place)))
-        place_line = f'<p class="event-place">{esc(detail)}</p>' if detail else ''
-        image = event.get('image')
-        thumbnail = (f'<img class="event-thumbnail" src="{validated_image(image)}" alt="" '
-                     'width="96" height="96" loading="lazy">') if image else ''
-        date_label = format_event_date(card)
-        date_line = f'<p class="event-date">{esc(date_label)}</p>' if date_label else ''
-        details = (
-            '<details class="event-details"><summary>Détails</summary>'
-            f'<p class="event-description">{esc(description)}</p></details>'
-            if description else ''
-        )
-        actions = f'<div class="event-actions">{booking}{details}</div>' if booking or details else ''
-        events.append(f'<article class="panel event"><div class="event-heading">{thumbnail}<div>{date_line}'
-                      f'<h3>{esc(card["titre"] or event["titre"])}</h3></div></div>'
-                      f'{place_line}'
-                      f'{actions}</article>')
+    cards, review = project_events(data['spectacles'], now)
+    events = [render_event(card) for card in cards]
+    extracted = [{key: value for key, value in card.items() if key != 'image'} for card in cards]
+    posts = []
     for post in data['instagram'][:3]:
         if isinstance(post, str):
             continue
