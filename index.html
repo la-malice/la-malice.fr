@@ -16,6 +16,12 @@
   <meta property="og:image" content="https://www.la-malice.fr/assets/img/accueil-essai.webp">
   <meta property="og:image:alt" content="Des membres de La Malice en jeu sur scène.">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700;800&amp;family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;family=Caveat+Brush&amp;display=swap">
+  <script>
+    if (new URLSearchParams(location.search).get('typo') === 'affiche') {
+      document.documentElement.dataset.typography = 'affiche';
+    }
+  </script>
   <style>
     :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #081426; color: #f2f7ff; scroll-behavior: smooth; }
     * { box-sizing: border-box; }
@@ -86,6 +92,374 @@
     .mobile-menu { display: none; }
     @media (max-width: 600px) { .header-inner { flex-wrap: nowrap; gap: 1rem; padding-block: .5rem; } .brand-logo { width: 54px; } .desktop-nav { display: none; } .mobile-menu { display: block; position: relative; } .mobile-menu summary { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .4rem .8rem; color: #f2f7ff; border: 1px solid #7291aa; border-radius: .5rem; font-weight: 700; cursor: pointer; list-style: none; } .mobile-menu summary::-webkit-details-marker { display: none; } .mobile-menu summary::before { content: "☰"; font-size: 1.15rem; } .mobile-menu[open] summary::before { content: "×"; font-size: 1.5rem; line-height: 1; } .mobile-menu nav { position: absolute; right: 0; top: calc(100% + .5rem); z-index: 5; min-width: 12rem; padding: .5rem; border: 1px solid #49647d; border-radius: .7rem; background: #10243b; box-shadow: 0 12px 30px #0008; } .mobile-menu nav ul { display: block; } .mobile-menu nav a { display: flex; padding-inline: .75rem; border-radius: .35rem; } .mobile-menu nav a:hover { background: #1b3a58; } .hero { padding: 3rem 0; } .hero-layout { gap: 1.5rem; } .hero-photo { justify-self: start; } section { padding: 3rem 0; } }
     @media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } }
+
+    :root {
+      --ink: #271943;
+      --paper: #fffaf0;
+      --electric: #61ddff;
+      --pink: #ff9fce;
+      --lavender: #efe7ff;
+      color-scheme: light;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    a { color: #503298; }
+    a:focus-visible, summary:focus-visible,
+    :is(#dates, #programmer):focus-visible h2 { outline-color: #5836ad; }
+    header, footer { background: var(--paper); border-color: #dfd1f6; color: var(--ink); }
+    .brand, nav a { color: var(--ink); }
+    .mobile-menu summary, .mobile-menu nav {
+      color: var(--ink);
+      background: var(--paper);
+      border-color: #a48bc8;
+    }
+    .mobile-menu nav a:hover { background: var(--lavender); }
+    .hero {
+      background: radial-gradient(ellipse at 86% 30%, #ffe1ef, transparent 53%),
+        linear-gradient(120deg, #fff8df, #efe5ff);
+      overflow: clip;
+    }
+    .hero-layout { gap: clamp(2.5rem, 5vw, 4rem); }
+    h1, h2 { font-weight: 900; letter-spacing: -.055em; text-wrap: balance; }
+    h1 { font-size: clamp(2.8rem, 7.5vw, 6.4rem); line-height: .96; text-transform: uppercase; }
+    .eyebrow, .event-date { color: #62369c; }
+    .lead, .copy, .event-place, .format dd { color: #534264; }
+    .hero-image {
+      position: relative;
+      margin: 0;
+      max-width: 32rem;
+      padding: 1.65rem .85rem 1.7rem 0;
+      justify-self: end;
+    }
+    .hero-photo {
+      border: 4px solid white;
+      border-radius: 2rem .8rem 2.5rem 1rem;
+      box-shadow: .48rem .6rem 0 var(--pink);
+      rotate: -2deg;
+    }
+    .sparkle { position: absolute; z-index: 1; pointer-events: none; line-height: 1; }
+    .sparkle-large {
+      right: .15rem;
+      top: .1rem;
+      color: #7844be;
+      font-size: clamp(1.7rem, 3vw, 2.45rem);
+    }
+    .sparkle-small {
+      left: .7rem;
+      bottom: .1rem;
+      color: #a82977;
+      font-size: 1.25rem;
+    }
+    .hero-image::after {
+      content: "";
+      position: absolute;
+      right: 3rem;
+      top: .55rem;
+      width: .45rem;
+      height: .45rem;
+      border-radius: 50%;
+      background: #e15caa;
+      box-shadow: -.85rem .22rem 0 -.08rem #7345be;
+      pointer-events: none;
+    }
+    .button {
+      border: 2px solid currentColor;
+      border-radius: 2rem 1.65rem 2rem 1.55rem;
+      background: var(--electric);
+      color: var(--ink);
+      box-shadow: .18rem .2rem 0 #8e69cb;
+    }
+    .button:hover { background: #ffe177; }
+    section:nth-child(even) { background: #f5eeff; }
+    #dates {
+      background:
+        radial-gradient(circle, #895bc221 1px, transparent 1.5px) right top / 18px 18px,
+        linear-gradient(115deg, #f8edff, #eaf8ff);
+    }
+    #actualites { background: linear-gradient(155deg, #fffaf0 40%, #ffe6f4); }
+    #programmer {
+      background: radial-gradient(ellipse at 92% 18%, #dff8ff, transparent 55%), #fff2df;
+    }
+    #contact { background: #f4e9ff; }
+    .panel {
+      border: 0;
+      border-radius: 1.9rem .9rem 2.45rem 1.05rem;
+      background: #fffdf9;
+      box-shadow: 0 .45rem 1.3rem #38236319;
+    }
+    .event { background: #fffdf9; box-shadow: .35rem .4rem 0 #b6eafb; }
+    .event:nth-child(even) {
+      border-radius: .85rem 2.5rem 1.25rem 2.1rem;
+      background: #fff4fc;
+      box-shadow: -.3rem .4rem 0 #efb9e1;
+    }
+    .event-date {
+      padding: .2rem .7rem;
+      border-radius: 99rem;
+      background: linear-gradient(110deg, #c8effc 50%, #e6f8ff 50%);
+    }
+    .event:nth-child(even) .event-date {
+      background: linear-gradient(110deg, #f7cce8 50%, #ffe7f5 50%);
+    }
+    .format:nth-child(4n + 1) { border-radius: 2.5rem 1rem 2.2rem 1.4rem; }
+    .format:nth-child(4n + 2) { border-radius: .85rem 2.8rem 1.4rem 2.2rem; background: #edfbff; }
+    .format:nth-child(4n + 3) { border-radius: 1.2rem 2.2rem 2.8rem .9rem; background: #fff0f8; }
+    .format:nth-child(4n) { border-radius: 2.8rem 1.4rem .9rem 2.2rem; background: #f4eeff; }
+    .post:nth-child(even) { border-radius: .8rem 2.4rem 1.2rem 2rem; }
+    .post-media { border-bottom: 4px solid var(--pink); }
+    .post-content h3::after { color: #7045a7; }
+    @media (min-width: 780px) {
+      :is(.events, .formats, .posts) > :nth-child(even) {
+        margin-top: 1.3rem;
+        margin-bottom: -1.3rem;
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .button { transition: translate .18s ease, background-color .18s ease; }
+      .button:hover { translate: 0 -2px; }
+      .sparkle, .panel {
+        translate: 0 var(--scroll-shift, 0px);
+        rotate: var(--scroll-tilt, 0deg);
+      }
+      .sparkle { animation: sparkle-in .7s ease-out both; }
+      .sparkle-small { animation-delay: .18s; }
+      @keyframes sparkle-in {
+        from { scale: .6; opacity: 0; }
+        to { scale: 1; opacity: 1; }
+      }
+    }
+
+    :root {
+      --display-font: "Caveat Brush", "Trebuchet MS", sans-serif;
+      --display-color: #652495;
+      --title-accent: #a32774;
+      font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+    }
+    :root[data-typography="affiche"] {
+      --display-font: "Bricolage Grotesque", system-ui, sans-serif;
+      --display-color: #382286;
+      --title-accent: #176275;
+    }
+    body { font-size: clamp(1.075rem, 1rem + .35vw, 1.24rem); line-height: 1.55; }
+    h1, h2, h3 {
+      font-family: var(--display-font);
+      font-weight: 400;
+      letter-spacing: -.015em;
+      color: var(--display-color);
+    }
+    h1 { font-size: clamp(3.2rem, 8vw, 6.7rem); max-width: 13ch; }
+    h1 span { color: var(--title-accent); }
+    h2 { font-size: clamp(2.5rem, 5vw, 4.1rem); }
+    h3 { font-size: clamp(1.65rem, 2.4vw, 2.15rem); }
+    :root[data-typography="affiche"] :is(h1, h2, h3) { font-weight: 800; letter-spacing: -.045em; }
+    :root[data-typography="affiche"] h1 { font-size: clamp(2.6rem, 6.4vw, 5.85rem); }
+    .lead { font-size: clamp(1.25rem, 2.5vw, 1.58rem); }
+    .eyebrow, .event-date { font-size: .95rem; }
+    .type-preview {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .45rem .75rem;
+      padding-block: .55rem;
+      font-size: 1rem;
+    }
+    .type-preview a { padding: .3rem .65rem; }
+    .type-preview a[aria-current="true"] {
+      border-radius: 2rem;
+      color: var(--ink);
+      background: var(--lavender);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .dates-heading {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(4.5rem, 17vw, 8rem);
+      align-items: center;
+      gap: .75rem;
+    }
+    .fizz {
+      position: relative;
+      height: clamp(6.5rem, 15vw, 9.5rem);
+    }
+    .fizz-glass {
+      position: absolute;
+      inset: 30% 13% 7%;
+      border: 2px solid #553680;
+      border-top-color: transparent;
+      border-radius: 12% 12% 28% 28%;
+      background: #ffffff70;
+    }
+    .fizz-glass::before {
+      content: "";
+      position: absolute;
+      inset: -7% -2px auto;
+      height: 16%;
+      border: 2px solid #553680;
+      border-radius: 50%;
+    }
+    .fizz-water {
+      position: absolute;
+      inset: 40% 4% 4%;
+      border-radius: 30% 30% 28% 28% / 10% 10% 34% 34%;
+      background: linear-gradient(#85e3f7, #a4effb75);
+      border-top: 2px solid #1885ab;
+    }
+    .fizz-tablet {
+      position: absolute;
+      left: 36%;
+      bottom: 11%;
+      width: 28%;
+      height: 14%;
+      rotate: -13deg;
+      border: 2px solid #553680;
+      border-radius: 50%;
+      background: #fffaf0;
+      box-shadow: 0 2px 0 #553680;
+    }
+    .fizz-bubble {
+      position: absolute;
+      left: var(--bubble-x);
+      bottom: var(--bubble-y);
+      width: var(--bubble-size);
+      aspect-ratio: 1;
+      border: 1.5px solid #14799f;
+      border-radius: 50%;
+      background: #d7faff70;
+    }
+    .fizz-bubble:nth-child(odd) { background: #56d9f6; }
+    @media (prefers-reduced-motion: no-preference) {
+      .fizz[data-fizz="waiting"] .fizz-tablet { translate: 0 -4.7em; rotate: -30deg; }
+      .fizz[data-fizz="waiting"] .fizz-bubble { opacity: 0; }
+      .fizz[data-fizz="playing"] .fizz-tablet { animation: tablet-drop 1.05s ease-in both; }
+      .fizz[data-fizz="playing"] .fizz-water { animation: water-ripple .65s .57s ease-out; }
+      .fizz[data-fizz="playing"] .fizz-bubble {
+        animation: bubble-rise 1.28s var(--bubble-delay) ease-out 2 both;
+      }
+      @keyframes tablet-drop {
+        0% { translate: 0 -4.7em; rotate: -30deg; }
+        58% { translate: .15em -1.55em; rotate: 28deg; }
+        100% { translate: 0 0; rotate: -13deg; }
+      }
+      @keyframes water-ripple {
+        35% { scale: 1.045 .96; }
+        65% { scale: .98 1.025; }
+      }
+      @keyframes bubble-rise {
+        0% { bottom: 19%; translate: 0 .25em; scale: .25; opacity: 0; }
+        20% { opacity: 1; }
+        85% { opacity: 1; }
+        100% { bottom: var(--bubble-y); translate: var(--bubble-drift) -.25em; scale: 1.12; opacity: .8; }
+      }
+    }
+
+    .format-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .75rem;
+    }
+    .format-heading h3 { margin: 0; }
+    .format-art {
+      position: relative;
+      display: grid;
+      place-items: center;
+      flex: 0 0 4.65rem;
+      height: 3.65rem;
+      overflow: hidden;
+      color: #522781;
+      background: #e7d5ff;
+      border-radius: 50% 42% 45% 36%;
+      rotate: 7deg;
+    }
+    .format-art::before, .format-art::after {
+      content: "";
+      position: absolute;
+    }
+    .art-cabaret { background: #f7d8f1; }
+    .art-cabaret::before {
+      inset: .4rem;
+      background: conic-gradient(from 156deg at 50% 0, #fff2a1 0 49deg, transparent 50deg);
+    }
+    .art-cabaret span { z-index: 1; align-self: end; padding-bottom: .12em; font-size: 1.65rem; }
+    .art-catch { background: #c9effb; rotate: -7deg; }
+    .art-catch::before {
+      width: 2.4rem;
+      height: 1.42rem;
+      border: .16rem solid currentColor;
+      border-inline-width: .24rem;
+      border-radius: .2rem;
+      background: linear-gradient(transparent 43%, currentColor 44% 56%, transparent 57%);
+      transform: skewY(-9deg);
+    }
+    .art-catch::after {
+      top: .44rem;
+      right: .56rem;
+      content: "✦";
+      color: #85349e;
+      font-size: .85rem;
+    }
+    .art-match { background: #f9dbef; }
+    .art-match::before, .art-match::after {
+      width: .56rem;
+      height: 1.68rem;
+      border-radius: 100% 100% 25% 25%;
+      background: linear-gradient(currentColor 0 40%, #fff8f1 41% 48%, currentColor 49% 100%);
+      top: .86rem;
+    }
+    .art-match::before { left: 1.28rem; rotate: 35deg; }
+    .art-match::after { right: 1.28rem; rotate: -35deg; }
+    .art-long { background: #ffe4a3; rotate: -6deg; }
+    .art-long::before {
+      inset: .55rem .95rem;
+      border: .14rem solid currentColor;
+      border-radius: .3rem;
+      background: #fff3cd;
+    }
+    .art-long::after {
+      inset: .66rem 1.1rem .7rem;
+      background: repeating-linear-gradient(90deg, #a73784 0 .24rem, #ce64a7 .25rem .4rem);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 70% 100%, 59% 20%, 41% 20%, 30% 100%, 0 100%);
+    }
+    .gallery-controls { display: none; }
+    @media (max-width: 700px) {
+      .gallery-controls[data-ready] {
+        display: flex;
+        justify-content: flex-end;
+        gap: .55rem;
+      }
+      .gallery-controls button {
+        min-width: 44px;
+        min-height: 44px;
+        border: 2px solid currentColor;
+        border-radius: 50%;
+        background: var(--paper);
+        color: var(--display-color);
+        font: inherit;
+        cursor: pointer;
+      }
+      .gallery-controls button:focus-visible { outline: 3px solid #5836ad; outline-offset: 3px; }
+      .posts {
+        grid-auto-flow: column;
+        grid-auto-columns: min(80%, 22rem);
+        grid-template-columns: none;
+        gap: 1rem;
+        overflow-x: auto;
+        padding: .3rem .6rem 1rem .15rem;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline-start: .15rem;
+        margin-block: .55rem 1rem;
+        scrollbar-color: #9b70ba transparent;
+      }
+      .posts .post { scroll-snap-align: start; translate: none; rotate: none; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .format-art.is-revealed { animation: art-in .55s ease-out both; }
+      @keyframes art-in {
+        from { transform: translateX(.6rem) rotate(15deg) scale(.8); opacity: .25; }
+        to { transform: none; opacity: 1; }
+      }
+    }
   </style>
 </head>
 <body>
@@ -96,10 +470,15 @@
     <details class="mobile-menu"><summary>Menu</summary><nav aria-label="Navigation mobile"><ul><li><a href="#dates">Dates</a></li><li><a href="#actualites">Actualités</a></li><li><a href="#presentation">La troupe</a></li><li><a href="#programmer">Programmer La Malice</a></li><li><a href="#contact">Contact &amp; liens</a></li></ul></nav></details>
   </div></header>
   <main id="contenu">
+    <nav class="container type-preview" aria-label="Comparer les typographies">
+      <span>Typographie</span>
+      <a href="?typo=capsule">Capsule</a>
+      <a href="?typo=affiche">Affiche</a>
+    </nav>
     <section class="hero" id="accueil"><div class="container hero-layout"><div>
       <p class="eyebrow">Théâtre d’improvisation</p>
-      <h1>La Malice entre en scène.</h1>
-      <p class="lead">Mouvement Artistique et Ludique d’Improvisation Carrément Effervescent !</p>
+      <h1>La Malice <span>entre en scène.</span></h1>
+      <p class="lead">Des spectacles d’impro sur la côte basque.</p>
       <p>Une troupe de théâtre d’improvisation amateur sur la côte basque et au-delà depuis 2016.</p>
       <div class="hero-actions">
         <a class="button" href="#dates">Voir les prochains spectacles</a>
@@ -107,9 +486,25 @@
       </div>
     </div>
     <!-- MÉDIAS : photo provisoire fournie pour essai ; sélection, droits et crédit à confirmer avant publication. -->
-    <img class="hero-photo" src="assets/img/accueil-essai.webp" width="1200" height="900" alt="Des membres de La Malice en jeu sur scène." fetchpriority="high">
+    <figure class="hero-image">
+      <span class="sparkle sparkle-large" aria-hidden="true">✦</span>
+      <span class="sparkle sparkle-small" aria-hidden="true">✧</span>
+      <img class="hero-photo" src="assets/img/accueil-essai.webp" width="1200" height="900" alt="Des membres de La Malice en jeu sur scène." fetchpriority="high">
+    </figure>
     </div></section>
-    <section id="dates" tabindex="-1" aria-labelledby="titre-dates"><div class="container"><p class="eyebrow">Sur scène</p><h2 id="titre-dates">Les prochaines dates</h2>
+    <section id="dates" tabindex="-1" aria-labelledby="titre-dates"><div class="container"><div class="dates-heading">
+        <div><p class="eyebrow">Sur scène</p><h2 id="titre-dates">Les prochaines dates</h2></div>
+        <div class="fizz" aria-hidden="true">
+          <div class="fizz-glass"><div class="fizz-water"></div></div>
+          <div class="fizz-tablet"></div>
+          <span class="fizz-bubble" style="--bubble-x:46%; --bubble-y:45%; --bubble-size:.34em; --bubble-delay:.80s; --bubble-drift:-.2em"></span>
+          <span class="fizz-bubble" style="--bubble-x:53%; --bubble-y:64%; --bubble-size:.51em; --bubble-delay:1.03s; --bubble-drift:.3em"></span>
+          <span class="fizz-bubble" style="--bubble-x:37%; --bubble-y:57%; --bubble-size:.42em; --bubble-delay:1.22s; --bubble-drift:-.4em"></span>
+          <span class="fizz-bubble" style="--bubble-x:57%; --bubble-y:79%; --bubble-size:.66em; --bubble-delay:1.36s; --bubble-drift:.4em"></span>
+          <span class="fizz-bubble" style="--bubble-x:42%; --bubble-y:77%; --bubble-size:.50em; --bubble-delay:1.52s; --bubble-drift:-.3em"></span>
+          <span class="fizz-bubble" style="--bubble-x:50%; --bubble-y:91%; --bubble-size:.38em; --bubble-delay:1.75s; --bubble-drift:.2em"></span>
+        </div>
+      </div>
       <!-- DATES : source unique, mise à jour manuelle. Voir docs/gestion-premiere-page.md. -->
       <div class="events">
         <article class="panel event">
@@ -129,7 +524,11 @@
     </div></section>
     <section id="actualites"><div class="container"><p class="eyebrow">En coulisses</p><h2>Les actualités</h2>
       <!-- ACTUALITÉS : source unique, cartes dans leur ordre d’affichage. Voir docs/gestion-premiere-page.md. Sélection et droits à confirmer avant publication. -->
-      <div class="posts">
+      <div class="gallery-controls" role="group" aria-label="Parcourir les affiches">
+        <button type="button" aria-controls="galerie-affiches" aria-label="Affiche précédente" data-direction="-1">←</button>
+        <button type="button" aria-controls="galerie-affiches" aria-label="Affiche suivante" data-direction="1">→</button>
+      </div>
+      <div class="posts" id="galerie-affiches">
         <article class="panel post">
           <a class="post-link" href="https://www.instagram.com/lamaliceimprovise/reel/DfsDO9gsrDf/" aria-label="Voir la publication Agenda de La Malice sur Instagram">
             <div class="post-media"><img src="assets/img/instagram/agenda-13-novembre-2026.jpg" alt="Visuel de l’agenda La Malice : Retrouvailles, format long, le 20 novembre à Tarnos ; cabaret le 1er décembre à l’Aperock à Anglet ; match Malice contre BIM le 12 décembre à Cambo-les-Bains."></div>
@@ -166,7 +565,10 @@
            Émilie valide la page et retient le libellé de navigation après essai. -->
       <div class="grid formats">
         <article class="panel format">
-          <h3>Cabaret</h3>
+          <div class="format-heading">
+            <h3>Cabaret</h3>
+            <div class="format-art art-cabaret" aria-hidden="true"><span>✦</span></div>
+          </div>
           <dl>
             <dt>Ambiance</dt>
             <dd>Des saynètes improvisées se succèdent et changent d’univers au fil de la soirée.</dd>
@@ -179,7 +581,10 @@
           </dl>
         </article>
         <article class="panel format">
-          <h3>Catch</h3>
+          <div class="format-heading">
+            <h3>Catch</h3>
+            <div class="format-art art-catch" aria-hidden="true"></div>
+          </div>
           <dl>
             <dt>Ambiance</dt>
             <dd>Un face-à-face improvisé qui reprend les codes du catch, dans une ambiance survoltée.</dd>
@@ -192,7 +597,10 @@
           </dl>
         </article>
         <article class="panel format">
-          <h3>Match</h3>
+          <div class="format-heading">
+            <h3>Match</h3>
+            <div class="format-art art-match" aria-hidden="true"></div>
+          </div>
           <dl>
             <dt>Ambiance</dt>
             <dd>Deux équipes improvisent dans des manches rythmées sous l’œil d’un arbitre. Le public vote.</dd>
@@ -205,7 +613,10 @@
           </dl>
         </article>
         <article class="panel format">
-          <h3>Format long</h3>
+          <div class="format-heading">
+            <h3>Format long</h3>
+            <div class="format-art art-long" aria-hidden="true"></div>
+          </div>
           <dl>
             <dt>Ambiance</dt>
             <dd>Une histoire improvisée se construit de scène en scène, dans un univers propre à chaque spectacle.</dd>
@@ -230,7 +641,7 @@
       <!-- CONTACT : coordonnées directes à ajouter après confirmation par l’équipe. -->
     </div></section>
   </main>
-  <footer><div class="container">© 2025 Arteateou</div></footer>
+  <footer><div class="container">© 2026 Arteateou</div></footer>
   <script>
     document.querySelectorAll('.post-media img').forEach((image) => {
       image.parentElement.style.setProperty('--post-background', `url(${JSON.stringify(image.src)})`);
@@ -258,6 +669,92 @@
         mobileMenu.querySelector('summary').focus();
       }
     });
+
+    const typeLinks = document.querySelectorAll('.type-preview a');
+    const activeType = document.documentElement.dataset.typography || 'capsule';
+    typeLinks.forEach((link) => {
+      const currentUrl = new URL(location.href);
+      const type = new URL(link.href).searchParams.get('typo');
+      currentUrl.searchParams.set('typo', type);
+      link.href = currentUrl.href;
+      if (type === activeType) link.setAttribute('aria-current', 'true');
+    });
+
+    const motionPreference = matchMedia('(prefers-reduced-motion: no-preference)');
+    const movingElements = document.querySelectorAll('.event, .post, .format, .sparkle');
+    let scrollFrame = 0;
+
+    function updateScrollMotion() {
+      scrollFrame = 0;
+      const viewportHeight = window.innerHeight;
+      const positions = Array.from(movingElements, (element, index) => {
+        const { top, height } = element.getBoundingClientRect();
+        const currentOffset = Number.parseFloat(element.style.getPropertyValue('--scroll-shift')) || 0;
+        const center = top + height / 2 - currentOffset;
+        const progress = Math.max(-1, Math.min(1, (center / viewportHeight - .5) * 2));
+        const direction = index % 2 ? -1 : 1;
+        const sparkle = element.classList.contains('sparkle');
+
+        return {
+          shift: progress * direction * (sparkle ? 10 : 16),
+          tilt: progress * direction * (sparkle ? 26 : 2),
+        };
+      });
+
+      movingElements.forEach((element, index) => {
+        const { shift, tilt } = positions[index];
+        element.style.setProperty('--scroll-shift', `${shift}px`);
+        element.style.setProperty('--scroll-tilt', `${tilt}deg`);
+      });
+    }
+
+    function scheduleScrollMotion() {
+      if (motionPreference.matches && !scrollFrame) {
+        scrollFrame = requestAnimationFrame(updateScrollMotion);
+      }
+    }
+
+    addEventListener('scroll', scheduleScrollMotion, { passive: true });
+    addEventListener('resize', scheduleScrollMotion);
+    motionPreference.addEventListener('change', scheduleScrollMotion);
+    scheduleScrollMotion();
+
+    const fizz = document.querySelector('.fizz');
+    if (motionPreference.matches && 'IntersectionObserver' in window) {
+      fizz.dataset.fizz = 'waiting';
+      const fizzObserver = new IntersectionObserver(([entry], observer) => {
+        if (entry.isIntersecting) {
+          fizz.dataset.fizz = 'playing';
+          observer.disconnect();
+        }
+      }, { threshold: .55 });
+      fizzObserver.observe(fizz);
+    }
+
+    const gallery = document.querySelector('#galerie-affiches');
+    const galleryControls = document.querySelector('.gallery-controls');
+    galleryControls.addEventListener('click', (event) => {
+      const button = event.target.closest('button[data-direction]');
+      if (!button) return;
+      const [first, second] = gallery.children;
+      const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+      gallery.scrollBy({
+        left: step * Number(button.dataset.direction),
+        behavior: motionPreference.matches ? 'smooth' : 'instant',
+      });
+    });
+    galleryControls.dataset.ready = '';
+
+    if (motionPreference.matches && 'IntersectionObserver' in window) {
+      const artObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-revealed');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: .55 });
+      document.querySelectorAll('.format-art').forEach((art) => artObserver.observe(art));
+    }
   </script>
 </body>
 </html>
