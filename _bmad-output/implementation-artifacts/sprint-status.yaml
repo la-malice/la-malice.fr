@@ -1,0 +1,70 @@
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created, ready for development
+#   - in-progress: Developer actively working on implementation
+#   - review: Implementation complete, ready for review
+#   - done: Story completed
+
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+
+# Action Item Status:
+#   - open: Committed during a retrospective, not yet addressed
+#   - in-progress: Actively being worked on
+#   - done: Completed
+
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when its first story starts (via build's sprint sync)
+# - Stories can be worked in parallel if team capacity allows
+# - Developer typically creates the next story after the previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+# - Retrospective appends its action items to action_items; the status view surfaces open ones
+generated: 12-04-2026 08:35
+last_updated: 12-04-2026 08:35
+project: Futur site de La Malice
+project_key: NOKEY
+tracking_system: file-system
+story_location: _bmad-output/implementation-artifacts
+development_status:
+  epic-1: backlog
+  1-1-trouver-les-spectacles-depuis-l-accueil: backlog
+  1-2-projeter-les-dates-et-les-réservations-publiées-sur-linktree: backlog
+  1-3-reconnaître-un-agenda-vide-et-une-source-indisponible: backlog
+  epic-1-retrospective: optional
+
+  epic-2: backlog
+  2-1-comparer-les-formats-sur-une-page: backlog
+  2-2-joindre-la-troupe-après-la-comparaison: backlog
+  2-3-télécharger-la-version-publique-du-dossier-artistique: backlog
+  epic-2-retrospective: optional
+
+  epic-3: backlog
+  3-1-retrouver-les-publications-d-émilie: backlog
+  3-2-comprendre-la-vie-associative-et-candidater: backlog
+  3-3-proposer-un-partenariat-ou-faire-un-don: backlog
+  3-4-trouver-matchpoint-et-hatcast: backlog
+  epic-3-retrospective: optional
+
+  epic-4: backlog
+  4-1-examiner-un-candidat-isolé-et-identifiable: backlog
+  4-2-détecter-un-changement-publiable-avec-la-collecte-hébergée: backlog
+  4-3-basculer-vers-une-publication-explicitement-approuvée: backlog
+  4-4-promouvoir-une-archive-relue: backlog
+  4-5-actualiser-corriger-ou-restaurer-depuis-le-poste: backlog
+  4-6-suivre-et-reprendre-une-publication-en-échec: backlog
+  epic-4-retrospective: optional
+
+  epic-5: backlog
+  5-1-vérifier-le-circuit-des-dates-publiques-hatcast: backlog
+  5-2-rapprocher-les-dates-publiques-des-deux-sources: backlog
+  5-3-vérifier-deux-sources-indépendantes-avant-activation: backlog
+  epic-5-retrospective: optional
