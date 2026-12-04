@@ -65,9 +65,9 @@ class ProjectionTest(unittest.TestCase):
     def card(self, html, title):
         return next(card for card in html.splitlines() if f'<h3>{title}</h3>' in card)
 
-    def test_chronology_public_fields_and_booking_states(self):
-        later = observation('Second spectacle', '20 décembre 2026 à 21 h 30 – Billetterie ouverte',
-                            date='2026-12-20', heure='21:30')
+    def test_chronology_public_fields_and_booking_link(self):
+        later = observation('Second spectacle', '20 décembre 2026 à 21 h 30',
+                            date='2026-12-20', heure='21:30', url=SHOW_URL)
         partial = observation('Annonce partielle', '19 décembre', date='--12-19')
         draft = ({'titre': 'Brouillon interne', 'statut': 'brouillon'}, None)
         ongoing = observation('Spectacle en cours', '12 décembre 2026 à 19 h 00',
@@ -75,9 +75,9 @@ class ProjectionTest(unittest.TestCase):
                               date='2026-12-12', heure='19:00', heure_fin='22:00', salle='Salle Test',
                               adresse='5 rue de l’Église', ville='Ustaritz', prix='8 €',
                               note_interne='INFORMATION INTERNE')
-        upcoming = observation('Billetterie prévue', '18 décembre 2026 – Réservation à venir',
+        upcoming = observation('Billetterie prévue', '18 décembre 2026',
                                date='2026-12-18')
-        free = observation('Spectacle gratuit', '19 décembre 2026 – Entrée libre', date='2026-12-19')
+        free = observation('Spectacle gratuit', '19 décembre 2026', date='2026-12-19')
         other_session = observation(
             'Autre séance', '17 décembre 2026 à 20 h 00', date='2026-12-17', heure='20:00',
             billetterie={'statut': 'ouverte', 'date': '2026-12-17', 'heure': '21:00', 'url': SHOW_URL})
@@ -88,11 +88,9 @@ class ProjectionTest(unittest.TestCase):
                  'Spectacle gratuit', 'Second spectacle', 'Annonce partielle']
         self.assertEqual(sorted(order, key=html.index), order)
         self.assertEqual(html.count('>Réserver</a>'), 1)
-        self.assertEqual(html.count('>Réservation à venir</p>'), 1)
-        self.assertEqual(html.count('>Entrée libre</p>'), 1)
         self.assertIn('>Réserver</a>', self.card(html, 'Second spectacle'))
-        self.assertIn('>Réservation à venir</p>', self.card(html, 'Billetterie prévue'))
-        self.assertIn('>Entrée libre</p>', self.card(html, 'Spectacle gratuit'))
+        self.assertNotIn('event-actions', self.card(html, 'Billetterie prévue'))
+        self.assertNotIn('event-actions', self.card(html, 'Spectacle gratuit'))
         self.assertNotIn('event-actions', self.card(html, 'Autre séance'))
         self.assertIn('query=5+rue+de+l%E2%80%99%C3%89glise+Ustaritz', html)
         self.assertIn('Salle Test, Ustaritz · 8 €', html)
@@ -109,8 +107,8 @@ class ProjectionTest(unittest.TestCase):
         html = self.generate([before, withdrawn], now=now)
         self.assertIn('20 novembre 2026 · 20 h 15', html)
         self.assertIn('Annonce retirée', html)
-        self.assertNotIn('>Réserver</a>', html)
-        revised = observation('Spectacle déplacé', '24 novembre 2026 à 19 h 00 – Billetterie ouverte',
+        self.assertIn(f'href="{url}">Réserver</a>', html)
+        revised = observation('Spectacle déplacé', '24 novembre 2026 à 19 h 00',
                               date='2026-11-24', heure='19:00', url=url)
         html = self.generate([revised], now=now)
         self.assertIn('24 novembre 2026 · 19 h 00', html)
@@ -119,7 +117,7 @@ class ProjectionTest(unittest.TestCase):
         self.assertNotIn('Annonce retirée', html)
         self.assertNotIn('annulé', html)
         new_url = 'https://example.org/nouvelle-billetterie'
-        new_link = observation('Spectacle déplacé', '24 novembre 2026 à 19 h – Billetterie ouverte',
+        new_link = observation('Spectacle déplacé', '24 novembre 2026 à 19 h',
                                date='2026-11-24', heure='19:00', url=new_url)
         html = self.generate([new_link], now=now)
         self.assertIn(f'href="{new_url}">Réserver</a>', html)
@@ -147,17 +145,17 @@ class ProjectionTest(unittest.TestCase):
                     self.assertEqual(title in html, title in visible)
                 self.assertIn('Année inconnue', html)
 
-    def test_historical_billetterie_without_public_qualification(self):
+    def test_booking_link_without_status_and_general_link(self):
         history = observation('Billetterie inconnue', '13 décembre 2026', date='2026-12-13',
                               billetterie=None)
         mismatched = observation(
-            'Autre lien', '14 décembre 2026', date='2026-12-14',
+            'Autre lien', '14 décembre 2026', date='2026-12-14', url='https://www.helloasso.com/associations/la-malice',
             billetterie={'statut': 'ouverte', 'date': '2026-12-14', 'url': 'https://example.org/other'})
-        qualified = observation('Séance qualifiée', '15 décembre 2026 – Billetterie ouverte',
-                                date='2026-12-15')
+        qualified = observation('Séance qualifiée', '15 décembre 2026',
+                                date='2026-12-15', url=SHOW_URL)
         multiple = observation(
-            'Dates multiples', '16 décembre 2026 ou 17 décembre 2026 – Billetterie ouverte',
-            date='2026-12-16')
+            'Dates multiples', '16 décembre 2026 ou 17 décembre 2026',
+            date='2026-12-16', url=SHOW_URL)
         html = self.generate([history, mismatched, qualified, multiple])
         self.assertEqual(html.count('>Réserver</a>'), 1)
         for title in ('Billetterie inconnue', 'Autre lien', 'Dates multiples'):
@@ -167,13 +165,13 @@ class ProjectionTest(unittest.TestCase):
     def test_button_anchors_session_and_refuses_ambiguous_booking(self):
         same_day_late = observation('Séance du soir', '17 décembre 2026 à 21 h 30',
                                     date='2026-12-17', heure='21:30')
-        revised = observation('Nouvelle séance', '17 décembre 2026 à 19 h – Billetterie ouverte',
+        revised = observation('Nouvelle séance', '17 décembre 2026 à 19 h',
                               titre_partage='Ancienne séance le 16 décembre 2026 à 20 h',
                               description_partage='Fin du spectacle à 21 h.',
-                              date='2026-12-16', heure='20:00', heure_fin='21:00')
-        shared_date = observation('Dates communes', '18 et 19 décembre 2026 – Billetterie ouverte',
+                              date='2026-12-16', heure='20:00', heure_fin='21:00', url=SHOW_URL)
+        shared_date = observation('Dates communes', '18 et 19 décembre 2026',
                                   date='2026-12-19')
-        mixed_times = observation('Horaires mixtes', '17 décembre 2026 à 19 h et 21 h 30 – Billetterie ouverte',
+        mixed_times = observation('Horaires mixtes', '17 décembre 2026 à 19 h et 21 h 30',
                                   date='2026-12-17', heure='21:30')
         entries = [same_day_late, revised, shared_date, mixed_times]
         now = self.NOW.replace(day=17, hour=22)
@@ -188,29 +186,29 @@ class ProjectionTest(unittest.TestCase):
         self.assertNotIn('21 h 30', self.card(html, 'Horaires mixtes'))
 
     def test_public_linktree_parse_to_render_and_invalid_public_inputs(self):
-        data = '<a data-testid="LinkClickTriggerLink" aria-label="Cabaret – 15 décembre 2026 à 19 h – Billetterie ouverte" href="https://example.org/cabaret"></a>'
+        data = '<a data-testid="LinkClickTriggerLink" aria-label="Cabaret – 15 décembre 2026 à 19 h" href="https://example.org/billetterie/cabaret"></a>'
         entry, = parse(data)
         entry['image'] = 'data:image/jpeg;base64,invalid'
         good = (entry, responses_for('Cabaret', date='2026-12-15', heure='19:00'))
         bad_urls = [
-            'https://exam ple.org', 'https://example.org/​secret',
-            'https://example.org:90000/', 'https://example.org/secret\t',
+            'https://exam ple.org/billetterie', 'https://example.org/billetterie/​secret',
+            'https://example.org:90000/billetterie', 'https://example.org/billetterie/secret\t',
         ]
-        invalid = [observation(f'Lien invalide {n}', '16 décembre 2026 – Billetterie ouverte', url=url)
+        invalid = [observation(f'Lien invalide {n}', '16 décembre 2026', url=url)
                    for n, url in enumerate(bad_urls)]
         hidden = [({'titre': 'Privé', 'public': False}, None),
                   ({'titre': 'Annulation', 'statut': 'annulée'}, None),
                   ({'titre': 'Non publié', 'statut': 'unpublished'}, None)]
         html = self.generate([good, *invalid, *hidden])
         card = self.card(html, 'Cabaret')
-        self.assertIn('href="https://example.org/cabaret">Réserver</a>', card)
+        self.assertIn('href="https://example.org/billetterie/cabaret">Réserver</a>', card)
         self.assertNotIn('<img', card)
         self.assertEqual(html.count('>Réserver</a>'), 1)
         for title in ('Privé', 'Annulation', 'Non publié'):
             self.assertNotIn(f'<h3>{title}</h3>', html)
 
 
-SHOW_URL = 'https://www.helloasso.com/spectacles/test'
+SHOW_URL = 'https://www.helloasso.com/associations/la-malice/evenements/test'
 FIELDS = ('date', 'heure', 'heure_fin', 'format', 'salle', 'ville', 'adresse', 'prix')
 
 
@@ -218,6 +216,6 @@ def responses_for(title, **fields):
     return {'categorie': 'spectacle', 'titre': title, **dict.fromkeys(FIELDS), **fields}
 
 
-def observation(title, announcement, *, url=SHOW_URL, **fields):
+def observation(title, announcement, *, url=None, **fields):
     response = responses_for(title, **{key: fields.pop(key) for key in FIELDS if key in fields})
     return {'titre': f'{title} – {announcement}', 'url': url, **fields}, response

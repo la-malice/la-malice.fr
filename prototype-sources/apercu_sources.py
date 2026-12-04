@@ -54,19 +54,6 @@ def validated_image(image):
 MONTHS = 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split()
 WEEKDAYS = 'lundi mardi mercredi jeudi vendredi samedi dimanche'.split()
 PARIS = ZoneInfo('Europe/Paris')
-BOOKING_LABELS = {
-    'ouverte': 'Réserver',
-    'prevue': 'Réservation à venir',
-    'entree_libre': 'Entrée libre',
-}
-BOOKING_STATEMENTS = {
-    'billetterie ouverte': 'ouverte',
-    'reservations ouvertes': 'ouverte',
-    'reservation a venir': 'prevue',
-    'billetterie a venir': 'prevue',
-    'ouverture de la billetterie a venir': 'prevue',
-    'entree libre': 'entree_libre',
-}
 TEXT_FIELDS = ('titre', 'format', 'salle', 'ville', 'adresse', 'prix')
 EXTRACTION_FIELDS = ('categorie', *TEXT_FIELDS, 'date', 'heure', 'heure_fin')
 
@@ -224,16 +211,17 @@ def event_thumbnail(value):
         return None
 
 
-def booking_status(title, date, time, url):
-    segments = re.split(r'\s+[–—|·-]\s+', title)
-    statuses = {BOOKING_STATEMENTS[normalized(segment)] for segment in segments
-                if normalized(segment) in BOOKING_STATEMENTS}
-    if len(statuses) != 1 or not date or ambiguous_dates(title):
+def booking_link(url, button):
+    if not url or ambiguous_dates(button) or len(start_times(button)) > 1:
         return None
-    if dates_in(title) != [date] or list(time_matches(title)) != ([time] if time else []):
-        return None
-    status = statuses.pop()
-    return status if status != 'ouverte' or url else None
+    parts = urlsplit(url)
+    if parts.hostname in {'helloasso.com', 'www.helloasso.com'}:
+        return url if re.match(r'^/associations/[^/]+/evenements/[^/]+', parts.path) else None
+    if parts.hostname == 'reservation.seignanx.com' and parts.path.endswith('.html'):
+        return url
+    if re.search(r'\b(?:billetterie|reservation|reserver)\b', normalized(parts.path)):
+        return url
+    return None
 
 
 def session_fields(button, previews, extracted):
@@ -297,13 +285,8 @@ def extract_event(event):
     button = sources['intitule_linktree']
     card['date'], card['heure'], card['heure_fin'] = session_fields(
         button, [sources['titre_partage'], description], extracted)
-    card['reservation'] = booking_status(button, card['date'], card['heure'], url)
-    # Les qualifications du bouton ont leur propre emplacement après validation.
-    title = card['titre'] or button
-    card['titre'] = ' – '.join(
-        segment for segment in re.split(r'\s+[–—|·-]\s+', title)
-        if normalized(segment) not in BOOKING_STATEMENTS
-    )
+    card['titre'] = card['titre'] or button
+    card['lien_reservation'] = booking_link(url, button)
     confirmation = POSTER_CONFIRMATIONS.get(url)
     if confirmation and card['date'] == confirmation['date'] and not card['heure']:
         card['heure'] = confirmation['heure']
@@ -353,11 +336,8 @@ def project_events(events, now):
 def render_event(card):
     esc = html.escape
     booking = ''
-    status = card['reservation']
-    if status == 'ouverte':
-        booking = f'<a class="button" href="{esc(card["url"])}">Réserver</a>'
-    elif status:
-        booking = f'<p class="event-booking">{BOOKING_LABELS[status]}</p>'
+    if card['lien_reservation']:
+        booking = f'<a class="button" href="{esc(card["lien_reservation"])}">Réserver</a>'
     place = ', '.join(filter(None, (card['salle'], card['ville'])))
     detail = ' · '.join(filter(None, (card['format'], place, card['prix'])))
     place_line = f'<p class="event-place">{esc(detail)}</p>' if detail else ''
