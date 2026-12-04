@@ -254,10 +254,14 @@ class AgendaAvailabilityTest(unittest.TestCase):
         for opening, closing in (
             ('<nav class="desktop-nav"', '</nav>'),
             ('<details class="mobile-menu"', '</details>'),
-            ('<section class="hero"', '</section>'),
         ):
             element = result.split(opening, 1)[1].split(closing, 1)[0]
             self.assertEqual('href="#dates"' in element, available)
+        hero = result.split('<section class="hero"', 1)[1].split('</section>', 1)[0]
+        self.assertEqual('href="#dates">Voir les prochains spectacles</a>' in hero, available)
+        self.assertIn(f'href="{self.PROFILE}">La Malice sur Instagram</a>', hero)
+        for text in ('La Malice entre en scène.', 'théâtre d’improvisation', 'côte basque'):
+            self.assertIn(text, hero)
         for section in ('presentation', 'contact'):
             self.assertIn(f'id="{section}"', result)
             self.assertIn(f'href="#{section}"', result)
@@ -271,7 +275,7 @@ class AgendaAvailabilityTest(unittest.TestCase):
 
         expired = self.generate([self.success], responses=[self.extraction], now=self.NOW.replace(day=19))
         self.assert_agenda_access(expired, True)
-        agenda = expired.split('<section id="dates">', 1)[1].split('</section>', 1)[0]
+        agenda = expired.split('<section id="dates"', 1)[1].split('</section>', 1)[0]
         self.assertIn('Pas de spectacle annoncé pour le moment', agenda)
         self.assertIn(f'href="{self.PROFILE}"', agenda)
         self.assertNotIn('<article class="panel event">', agenda)
@@ -297,7 +301,7 @@ class AgendaAvailabilityTest(unittest.TestCase):
                     self.assertEqual('<h3>Cabaret test</h3>' in result, bool(responses))
 
     def test_failure_removes_shortcuts_with_nested_labels_and_attributes(self):
-        self.template = self.template.replace('<section id="dates">', "<section class='shows' id='dates'>")
+        self.template = self.template.replace('<section id="dates"', "<section class='shows' id='dates'")
         self.template = self.template.replace(
             '<a href="#dates">Dates</a>', "<a aria-label='Spectacles' href='#dates'><span>Dates</span></a>")
         result = self.generate([self.failure])
