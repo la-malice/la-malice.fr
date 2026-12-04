@@ -74,7 +74,7 @@ Comme Camille, je veux comprendre ce que joue La Malice et trouver les dates sur
 Comme responsable des annonces, je veux que les changements effectués à la source se retrouvent dans le site pour garder un seul lieu de saisie. **CAP-1, CAP-2 · FR-01 à FR-03 · AD-1, AD-3, AD-4.**
 
 - Sur un jeu publié, les dates à venir et en cours apparaissent dans le HTML par ordre chronologique. Les champs connus sont affichés, y compris le plan si l’adresse est connue. Une date confirmée et publiée peut paraître avec des champs manquants. Les champs et données internes sont exclus par liste d’autorisation avant rendu.
-- Sur une carte de la projection, « Réserver » exige que le statut confirme l’ouverture du lien retenu pour cette représentation. Une ouverture prévue affiche « Réservation à venir », une entrée libre confirmée affiche « Entrée libre ». Dans les autres cas la mention est omise.
+- Décision validée par Patrice le 4 décembre 2026. L’équipe ajoute le lien de billetterie dans Linktree quand elle l’a. La carte affiche « Réserver » si un lien de billetterie est publié pour cette représentation. La carte s’affiche sans bouton quand le lien manque. Aucun statut supplémentaire à renseigner.
 - Après modification d’une date ou ajout de son lien dans Linktree, la génération suivante reflète le changement. Une date dépubliée disparaît sans mention d’annulation. Le premier passage après la fin l’enlève du HTML, avec minuit suivant la date locale Europe/Paris comme seuil en l’absence d’heure de fin.
 - Le comportement Linktree confirmé par Patrice sert de référence. HatCast est inactif pour ces vérifications.
 
