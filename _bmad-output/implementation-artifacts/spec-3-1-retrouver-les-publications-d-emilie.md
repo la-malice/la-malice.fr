@@ -22,3 +22,7 @@ Le guide décrit le relais observé et la relance manuelle après échec. La rep
 
 - Vérifier le déroulé de la collecte et les étapes de relance. [gestion-premiere-page.md](../../docs/gestion-premiere-page.md#relancer-pages-après-un-échec)
 - Ouvrir les deux scénarios ci-dessus et repérer le lien permanent depuis Actualités.
+
+## Validation
+
+Patrice valide la revue de la story 3.1 et autorise son intégration dans main local.
