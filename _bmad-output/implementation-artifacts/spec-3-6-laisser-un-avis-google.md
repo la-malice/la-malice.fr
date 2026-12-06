@@ -13,7 +13,7 @@ Un spectateur peut laisser un avis depuis la rubrique « Avis des spectateurs »
 ## Ordre de revue
 
 1. Repérer le bouton dans [Avis des spectateurs](../../index.html#avis-spectateurs), entre les prochaines dates et les actualités.
-2. Relire le bouton sur téléphone dans [l’aperçu privé](https://patrices-macbook-pro.tail3f7249.ts.net:20043/?rev=971503261c52#avis-spectateurs). La relecture d’Émilie reste ouverte.
+2. Relire le bouton sur téléphone dans [l’aperçu privé](https://patrices-macbook-pro.tail3f7249.ts.net:20043/?rev=82e5ebc386c5#avis-spectateurs). La relecture d’Émilie reste ouverte.
 
 Les futurs extraits pourront rejoindre cette rubrique après la sélection d’Émilie et la vérification des conditions de réutilisation et d’attribution prévues par la story 3.7.
 
