@@ -60,6 +60,7 @@ SCRIPT = """<script type="module">
       if (!response.ok) throw new Error('Bouchon indisponible');
       const { avis } = await response.json();
       if (avis.length) {
+        label.className = 'review-preview-label';
         label.textContent = 'Avis fictifs pour la maquette';
         const list = excerpts.querySelector('ul');
         for (const text of avis) {
@@ -68,9 +69,9 @@ SCRIPT = """<script type="module">
           const mark = document.createElement('span');
           mark.className = 'review-quote-mark';
           mark.setAttribute('aria-hidden', 'true');
-          mark.textContent = '“';
+          mark.textContent = '«';
           const paragraph = document.createElement('p');
-          paragraph.textContent = '« ' + text + ' »';
+          paragraph.textContent = text;
           quote.append(mark, paragraph);
           item.append(quote);
           list.append(item);
