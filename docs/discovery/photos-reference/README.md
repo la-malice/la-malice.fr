@@ -61,3 +61,7 @@ Conservation locale dans le projet pour réutilisation. Ces fichiers ne sont pas
 ## Galerie Google : neuf propositions de recadrage
 
 [Voir les neuf JPEG et leurs réserves](galerie-google/README.md) · [Planche de comparaison](galerie-google/index.html). Briscous est incluse à la demande explicite de Patrice ; les huit références complémentaires ont été examinées et préparées pour la galerie, avec conservation du cadre d’origine lorsque préférable. Aucun import de cette galerie sur Google n’est confirmé.
+
+## Aperçu du site · story 4.7
+
+Le 6 décembre 2026, Patrice valide l’aperçu Tailscale de la préversion reprise sur le site qui inclut la candidature. Les deux photos conservent le cadrage d’origine : Briscous à l’accueil et Capbreton près de « De l’impro, ensemble. », dans « La troupe ». La validation porte sur cet aperçu. Les droits, crédits et validations de publication publique restent à consigner.

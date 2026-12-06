@@ -16,6 +16,7 @@
   <meta property="og:image" content="https://www.la-malice.fr/assets/img/accueil-essai.webp">
   <meta property="og:image:alt" content="Des membres de La Malice en jeu sur scène.">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700;800&amp;family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;display=swap">
   <style>
     :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #081426; color: #f2f7ff; scroll-behavior: smooth; }
     * { box-sizing: border-box; }
@@ -86,6 +87,176 @@
     .mobile-menu { display: none; }
     @media (max-width: 600px) { .header-inner { flex-wrap: nowrap; gap: 1rem; padding-block: .5rem; } .brand-logo { width: 54px; } .desktop-nav { display: none; } .mobile-menu { display: block; position: relative; } .mobile-menu summary { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .4rem .8rem; color: #f2f7ff; border: 1px solid #7291aa; border-radius: .5rem; font-weight: 700; cursor: pointer; list-style: none; } .mobile-menu summary::-webkit-details-marker { display: none; } .mobile-menu summary::before { content: "☰"; font-size: 1.15rem; } .mobile-menu[open] summary::before { content: "×"; font-size: 1.5rem; line-height: 1; } .mobile-menu nav { position: absolute; right: 0; top: calc(100% + .5rem); z-index: 5; min-width: 12rem; padding: .5rem; border: 1px solid #49647d; border-radius: .7rem; background: #10243b; box-shadow: 0 12px 30px #0008; } .mobile-menu nav ul { display: block; } .mobile-menu nav a { display: flex; padding-inline: .75rem; border-radius: .35rem; } .mobile-menu nav a:hover { background: #1b3a58; } .hero { padding: 3rem 0; } .hero-layout { gap: 1.5rem; } .hero-photo { justify-self: start; } section { padding: 3rem 0; } }
     @media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } }
+    :root {
+      --ink: #271943;
+      --paper: #fffaf0;
+      --electric: #61ddff;
+      --pink: #ff9fce;
+      --lavender: #efe7ff;
+      color-scheme: light;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    a { color: #503298; }
+    a:focus-visible, summary:focus-visible,
+    :is(#dates, #programmer):focus-visible h2 { outline-color: #5836ad; }
+    header, footer { background: var(--paper); border-color: #dfd1f6; color: var(--ink); }
+    .brand, nav a { color: var(--ink); }
+    .mobile-menu summary, .mobile-menu nav {
+      color: var(--ink);
+      background: var(--paper);
+      border-color: #a48bc8;
+    }
+    .mobile-menu nav a:hover { background: var(--lavender); }
+    .hero {
+      background: radial-gradient(ellipse at 86% 30%, #ffe1ef, transparent 53%),
+        linear-gradient(120deg, #fff8df, #efe5ff);
+      overflow: clip;
+    }
+    .hero-layout { gap: clamp(2.5rem, 5vw, 4rem); }
+    .eyebrow, .event-date { color: #62369c; }
+    .lead, .copy, .event-place, .format dd { color: #534264; }
+    h1, h2 { font-weight: 900; letter-spacing: -.055em; text-wrap: balance; }
+    h1 { line-height: .96; text-transform: uppercase; }
+    .hero-photo, .troupe-photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 1.25rem;
+    }
+    .hero-photo {
+      border: 3px solid white;
+      box-shadow: .25rem .35rem 0 var(--pink);
+    }
+    .troupe-intro {
+      display: grid;
+      gap: 1.5rem;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+    .troupe-photo { max-width: 34rem; }
+    @media (min-width: 760px) {
+      .troupe-intro { grid-template-columns: 1fr 1fr; }
+      #presentation .grid > div { grid-column: 1 / -1; }
+    }
+    .button {
+      border: 2px solid currentColor;
+      border-radius: 2rem 1.65rem 2rem 1.55rem;
+      background: var(--electric);
+      color: var(--ink);
+    }
+    .button:hover { background: #ffe177; }
+    section:nth-child(even) { background: #f5eeff; }
+    #actualites { background: linear-gradient(155deg, #fffaf0 40%, #ffe6f4); }
+    #programmer {
+      background: radial-gradient(ellipse at 92% 18%, #dff8ff, transparent 55%), #fff2df;
+    }
+    #contact { background: #f4e9ff; }
+    .panel {
+      border: 0;
+      border-radius: 1.9rem .9rem 2.45rem 1.05rem;
+      background: #fffdf9;
+      box-shadow: 0 .45rem 1.3rem #38236319;
+    }
+    #dates { background: #f3edfa; }
+    .post-content { color: var(--ink); }
+    .format:nth-child(n) { border-radius: 1.15rem; }
+    :is(#dates, #presentation, #programmer):focus-visible h2 { outline-color: #5836ad; }
+    :root {
+      --display-font: "Bricolage Grotesque", system-ui, sans-serif;
+      --display-color: #382286;
+      --title-accent: #176275;
+      font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+    }
+    h1, h2, h3 {
+      font-family: var(--display-font);
+      font-weight: 800;
+      letter-spacing: -.045em;
+      color: var(--display-color);
+    }
+    h1 { font-size: clamp(2.6rem, 6vw, 5.4rem); max-width: 13ch; }
+    h1 span { color: var(--title-accent); }
+    h2 { font-size: clamp(2rem, 4vw, 3.3rem); }
+    .dates-heading {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(4.5rem, 17vw, 8rem);
+      align-items: center;
+      gap: .75rem;
+    }
+    .fizz {
+      position: relative;
+      height: clamp(6.5rem, 15vw, 9.5rem);
+    }
+    .fizz-glass {
+      position: absolute;
+      inset: 30% 13% 7%;
+      border: 2px solid #553680;
+      border-top-color: transparent;
+      border-radius: 12% 12% 28% 28%;
+      background: #ffffff70;
+    }
+    .fizz-glass::before {
+      content: "";
+      position: absolute;
+      inset: -7% -2px auto;
+      height: 16%;
+      border: 2px solid #553680;
+      border-radius: 50%;
+    }
+    .fizz-water {
+      position: absolute;
+      inset: 40% 4% 4%;
+      border-radius: 30% 30% 28% 28% / 10% 10% 34% 34%;
+      background: linear-gradient(#85e3f7, #a4effb75);
+      border-top: 2px solid #1885ab;
+    }
+    .fizz-tablet {
+      position: absolute;
+      left: 36%;
+      bottom: 11%;
+      width: 28%;
+      height: 14%;
+      rotate: -13deg;
+      border: 2px solid #553680;
+      border-radius: 50%;
+      background: #fffaf0;
+      box-shadow: 0 2px 0 #553680;
+    }
+    .fizz-bubble {
+      position: absolute;
+      left: var(--bubble-x);
+      bottom: var(--bubble-y);
+      width: var(--bubble-size);
+      aspect-ratio: 1;
+      border: 1.5px solid #14799f;
+      border-radius: 50%;
+      background: #d7faff70;
+    }
+    .fizz-bubble:nth-child(odd) { background: #56d9f6; }
+    @media (prefers-reduced-motion: no-preference) {
+      .fizz[data-fizz="waiting"] .fizz-tablet { translate: 0 -4.7em; rotate: -30deg; }
+      .fizz[data-fizz="waiting"] .fizz-bubble { opacity: 0; }
+      .fizz[data-fizz="playing"] .fizz-tablet { animation: tablet-drop 1.05s ease-in both; }
+      .fizz[data-fizz="playing"] .fizz-water { animation: water-ripple .65s .57s ease-out; }
+      .fizz[data-fizz="playing"] .fizz-bubble {
+        animation: bubble-rise 1.28s var(--bubble-delay) ease-out 2 both;
+      }
+      @keyframes tablet-drop {
+        0% { translate: 0 -4.7em; rotate: -30deg; }
+        58% { translate: .15em -1.55em; rotate: 28deg; }
+        100% { translate: 0 0; rotate: -13deg; }
+      }
+      @keyframes water-ripple {
+        35% { scale: 1.045 .96; }
+        65% { scale: .98 1.025; }
+      }
+      @keyframes bubble-rise {
+        0% { bottom: 19%; translate: 0 .25em; scale: .25; opacity: 0; }
+        20% { opacity: 1; }
+        85% { opacity: 1; }
+        100% { bottom: var(--bubble-y); translate: var(--bubble-drift) -.25em; scale: 1.12; opacity: .8; }
+      }
+    }
   </style>
 </head>
 <body>
@@ -98,7 +269,7 @@
   <main id="contenu">
     <section class="hero" id="accueil"><div class="container hero-layout"><div>
       <p class="eyebrow">Théâtre d’improvisation</p>
-      <h1>La Malice entre en scène.</h1>
+      <h1>La Malice <span>entre en scène.</span></h1>
       <p class="lead">Mouvement Artistique et Ludique d’Improvisation Carrément Effervescent !</p>
       <p>Une troupe de théâtre d’improvisation amateur sur la côte basque et au-delà depuis 2016.</p>
       <div class="hero-actions">
@@ -106,10 +277,22 @@
         <a class="hero-instagram" href="https://www.instagram.com/lamaliceimprovise/">La Malice sur Instagram</a>
       </div>
     </div>
-    <!-- MÉDIAS : photo provisoire fournie pour essai ; sélection, droits et crédit à confirmer avant publication. -->
-    <img class="hero-photo" src="assets/img/accueil-essai.webp" width="1200" height="900" alt="Des membres de La Malice en jeu sur scène." fetchpriority="high">
+    <!-- MÉDIAS : essais Briscous et Capbreton ; droits et crédits à confirmer avant publication. -->
+    <img class="hero-photo" src="assets/img/accueil-briscous.webp" width="1440" height="960" alt="Trois membres de La Malice jouent ensemble sur la scène de Briscous." fetchpriority="high">
     </div></section>
-    <section id="dates" tabindex="-1" aria-labelledby="titre-dates"><div class="container"><p class="eyebrow">Sur scène</p><h2 id="titre-dates">Les prochaines dates</h2>
+    <section id="dates" tabindex="-1" aria-labelledby="titre-dates"><div class="container"><div class="dates-heading">
+        <div><p class="eyebrow">Sur scène</p><h2 id="titre-dates">Les prochaines dates</h2></div>
+        <div class="fizz" aria-hidden="true">
+          <div class="fizz-glass"><div class="fizz-water"></div></div>
+          <div class="fizz-tablet"></div>
+          <span class="fizz-bubble" style="--bubble-x:46%; --bubble-y:45%; --bubble-size:.34em; --bubble-delay:.80s; --bubble-drift:-.2em"></span>
+          <span class="fizz-bubble" style="--bubble-x:53%; --bubble-y:64%; --bubble-size:.51em; --bubble-delay:1.03s; --bubble-drift:.3em"></span>
+          <span class="fizz-bubble" style="--bubble-x:37%; --bubble-y:57%; --bubble-size:.42em; --bubble-delay:1.22s; --bubble-drift:-.4em"></span>
+          <span class="fizz-bubble" style="--bubble-x:57%; --bubble-y:79%; --bubble-size:.66em; --bubble-delay:1.36s; --bubble-drift:.4em"></span>
+          <span class="fizz-bubble" style="--bubble-x:42%; --bubble-y:77%; --bubble-size:.50em; --bubble-delay:1.52s; --bubble-drift:-.3em"></span>
+          <span class="fizz-bubble" style="--bubble-x:50%; --bubble-y:91%; --bubble-size:.38em; --bubble-delay:1.75s; --bubble-drift:.2em"></span>
+        </div>
+      </div>
       <!-- DATES : source unique, mise à jour manuelle. Voir docs/gestion-premiere-page.md. -->
       <div class="events">
         <article class="panel event">
@@ -151,11 +334,13 @@
       </div>
       <p class="instagram-more"><a href="https://www.instagram.com/lamaliceimprovise/">Voir toutes nos publications sur Instagram <span aria-hidden="true">↗</span></a></p>
     </div></section>
-    <section id="presentation" tabindex="-1" aria-labelledby="titre-troupe"><div class="container"><div class="grid">
+    <section id="presentation" tabindex="-1" aria-labelledby="titre-troupe"><div class="container"><div class="troupe-intro">
       <div><p class="eyebrow">La troupe</p><h2 id="titre-troupe">De l’impro, ensemble.</h2>
         <p class="copy">La Malice est une troupe de théâtre d’improvisation amateur qui joue sur la Côte basque depuis 2016. Nous invitons régulièrement d’autres troupes pour des matchs d’impro et jouons aussi des cabarets et des formats longs.</p>
         <p><a class="button" href="#programmer">Programmer La Malice</a></p>
       </div>
+      <img class="troupe-photo" src="assets/img/troupe-capbreton.webp" width="1440" height="1080" alt="Quatre membres de La Malice improvisent autour d’un banc sur scène à Capbreton." loading="lazy">
+    </div><div class="grid">
       <div>
         <h3>Les entraînements</h3>
         <p class="copy">Des ateliers hebdomadaires, encadrés par des coachs professionnels, sont réservés aux adhérents.</p>
@@ -267,6 +452,22 @@
         mobileMenu.querySelector('summary').focus();
       }
     });
+    const motionPreference = matchMedia('(prefers-reduced-motion: no-preference)');
+    const fizz = document.querySelector('.fizz');
+    if (fizz && motionPreference.matches && 'IntersectionObserver' in window) {
+      fizz.dataset.fizz = 'waiting';
+      const fizzObserver = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) {
+            fizz.dataset.fizz = 'waiting';
+          } else if (entry.intersectionRatio >= .55) {
+            fizz.dataset.fizz = 'playing';
+          }
+        }
+      }, { threshold: [0, .55] });
+      fizzObserver.observe(fizz);
+    }
+
   </script>
 </body>
 </html>
