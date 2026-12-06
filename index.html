@@ -390,17 +390,21 @@
         scrollbar-width: none;
       }
       .review-cards > li { scroll-snap-align: start; scroll-snap-stop: always; }
+      .review-cards:focus-visible {
+        outline: 2px solid #ffe38d;
+        outline-offset: 4px;
+        border-radius: .4rem;
+      }
       .review-controls {
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: .45rem;
+        gap: .15rem;
         width: fit-content;
-        margin: 1rem auto 0;
-        padding: .2rem;
-        border: 1px solid #ffffff50;
-        border-radius: 3rem;
-        background: #1c102f;
+        margin: .4rem auto 0;
+        padding-inline-start: .7rem;
+        border-radius: 2rem;
+        color: #ede3ff;
       }
       .review-controls button {
         display: grid;
@@ -410,15 +414,14 @@
         padding: 0;
         border: 0;
         border-radius: 50%;
-        background: #fff3d4;
-        color: #382170;
+        background: transparent;
+        color: inherit;
         font: inherit;
-        font-size: 1.35rem;
         cursor: pointer;
       }
-      .review-controls button:hover { background: #ffe177; }
-      .review-controls button:focus-visible { outline: 3px solid #ffe38d; outline-offset: 3px; }
-      .review-position { min-width: 3.2rem; text-align: center; font-variant-numeric: tabular-nums; }
+      .review-controls button:hover { background: #ffffff20; }
+      .review-controls button:focus-visible { outline: 2px solid #ffe38d; }
+      .review-position { font-size: .85rem; font-variant-numeric: tabular-nums; }
     }
     .format-heading {
       display: flex;

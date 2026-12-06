@@ -28,32 +28,81 @@ SCRIPT = """<script type="module">
     function addCarousel(list) {
       const controls = document.createElement('div');
       controls.className = 'review-controls';
-      controls.innerHTML = `<button type="button" aria-label="Avis précédent" aria-controls="liste-avis">←</button>
-        <span class="review-position" role="status"></span>
-        <button type="button" aria-label="Avis suivant" aria-controls="liste-avis">→</button>`;
-      const [previous, position, next] = controls.children;
+      controls.innerHTML = `<span class="review-position"></span>
+        <button type="button" aria-controls="liste-avis"><svg width="16" height="16" viewBox="0 0 16 16"
+          aria-hidden="true" focusable="false"><path fill="currentColor"></path></svg></button>`;
+      const [position, toggle] = controls.children;
+      const icon = toggle.querySelector('path');
       const cards = [...list.children];
+      const mobile = matchMedia('(max-width: 760px)');
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
       let active = 0;
+      let paused = reduceMotion.matches;
+      let visible = false;
+      let rotation;
+      let settle;
+
+      function schedule() {
+        clearTimeout(rotation);
+        if (!paused && visible && mobile.matches && !document.hidden) {
+          const readingTime = Math.max(7000, 4000 + cards[active].querySelector('p').textContent.length * 45);
+          rotation = setTimeout(() => go(1), readingTime);
+        }
+      }
       function update(index) {
         active = index;
         position.textContent = (active + 1) + ' / ' + cards.length;
+        schedule();
+      }
+      function setPaused(value) {
+        paused = value;
+        toggle.setAttribute('aria-label', paused ? 'Reprendre le défilement' : 'Mettre le défilement en pause');
+        icon.setAttribute('d', paused ? 'M5 3l8 5-8 5z' : 'M4 3h3v10H4zm5 0h3v10H9z');
+        schedule();
       }
       function go(step) {
         const index = (active + step + cards.length) % cards.length;
         const left = cards[index].offsetLeft - cards[0].offsetLeft;
-        const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+        const behavior = reduceMotion.matches || Math.abs(index - active) > 1 ? 'instant' : 'smooth';
         list.scrollTo({ left, behavior });
         update(index);
       }
-      previous.addEventListener('click', () => go(-1));
-      next.addEventListener('click', () => go(1));
-      list.addEventListener('scrollend', () => {
-        const first = cards[0].offsetLeft;
-        const index = cards.findIndex(card => Math.abs(card.offsetLeft - first - list.scrollLeft) < 2);
-        if (index >= 0) update(index);
-      });
+      function syncViewport() {
+        list.tabIndex = mobile.matches ? 0 : -1;
+        if (!mobile.matches) {
+          list.scrollTo({ left: 0, behavior: 'instant' });
+          update(0);
+        }
+        schedule();
+      }
+
       list.after(controls);
       update(0);
+      setPaused(paused);
+      syncViewport();
+      toggle.addEventListener('click', () => setPaused(!paused));
+      list.addEventListener('pointerdown', () => setPaused(true));
+      list.addEventListener('focus', () => setPaused(true));
+      list.addEventListener('keydown', event => {
+        if (!mobile.matches || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+        event.preventDefault();
+        go(event.key === 'ArrowRight' ? 1 : -1);
+      });
+      list.addEventListener('scroll', () => {
+        clearTimeout(settle);
+        settle = setTimeout(() => {
+          const first = cards[0].offsetLeft;
+          const index = cards.findIndex(card => Math.abs(card.offsetLeft - first - list.scrollLeft) < 2);
+          if (index >= 0) update(index);
+        }, 150);
+      }, { passive: true });
+      new IntersectionObserver(([entry]) => {
+        visible = entry.intersectionRatio >= .6;
+        schedule();
+      }, { threshold: .6 }).observe(list);
+      document.addEventListener('visibilitychange', schedule);
+      mobile.addEventListener('change', syncViewport);
+      reduceMotion.addEventListener('change', () => setPaused(reduceMotion.matches));
     }
     try {
       const response = await fetch('/api/avis?etat=' + encodeURIComponent(state));
