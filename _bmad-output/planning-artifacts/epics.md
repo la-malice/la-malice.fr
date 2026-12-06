@@ -60,6 +60,19 @@ Objectif. Démontrer en aperçu qu’une personne peut choisir une sortie avec L
 
 La vérification initiale des contenus, médias et adresse de contact peut commencer en parallèle. Le circuit de production 4.2–4.6 conditionne la mise en ligne. Instagram et l’association accompagnent le lancement. Le dossier, le don et les outils suivent leurs validations. HatCast reste dans le lot ultérieur 5.1–5.3.
 
+## Lot prioritaire · Revoir les retours avec Doudou et Émilie
+
+Décision de Patrice du 6 décembre 2026. Reprendre depuis ce lot à chaque reprise du chantier. L’objectif est de montrer une réponse concrète aux retours dans l’aperçu Cloudflare existant, dès que les ajouts visibles sont prêts.
+
+| Ordre | Story | Résultat attendu dans l’aperçu |
+| --- | --- | --- |
+| 1 | **2.4** | Deux actions pour inviter La Malice et proposer un stage, reliées au contact vérifié de la 2.2. Un jalon intermédiaire peut être montré dès cette story. |
+| 2 | **3.5** | Un encart court sur Festibask’impro qui mène au site du festival. Un texte et un lien suffisent pour la revue. |
+| 3 | **3.6** | Un bouton pour laisser un avis sur la bonne fiche Google. Dès que la destination est vérifiée, intégrer le bouton à l’aperçu. |
+| 4 | **Revue Doudou et Émilie** | Montrer les ajouts prêts sur le même lien et vérifier sur téléphone leur visibilité ainsi que les parcours dates et programmation. Demander à Doudou si l’équilibre graphique de la reprise convient. Signaler à Émilie les éventuels retours encore ouverts. |
+
+Les stories 3.5 et 3.6 sont indépendantes et peuvent avancer en parallèle avec la 2.4. Si un contenu ou le lien Google bloque, montrer les éléments prêts et signaler le retour qui reste à couvrir ; il ne retarde pas à lui seul la revue. La 1.4 (SEO local) et la 3.7 (extraits d’avis soumis à sélection, attribution et droits) restent des suites des retours d’Émilie. La 2.5 (photos des formats) est un enrichissement distinct. Ces trois stories ne conditionnent pas la prochaine revue. Les stories 4.1 à 4.6 poursuivent le circuit de livraison ; HatCast garde son lot d’activation propre.
+
 ## Epic 1: Préparer une sortie avec Linktree
 
 ### Story 1.1: Trouver les spectacles depuis l’accueil
@@ -87,6 +100,13 @@ Comme visiteur, je veux comprendre si aucune date est annoncée ou si l’agenda
 - Après panne, le premier succès valide rétablit l’agenda et son raccourci, y compris si le résultat est vide. Un résultat inchangé reste valable lors d’un retard. Une observation ancienne reçue après une plus récente ne rétablit aucun état dépassé.
 - Vérifier les états sur l’artefact généré indépendamment du mécanisme de production. La propagation d’un état corrigé lors d’un échec de publication relève de 4.6.
 
+### Story 1.4: Trouver La Malice dans les recherches de sorties au Pays basque
+
+Comme personne qui cherche une sortie au Pays basque, je veux identifier les spectacles de théâtre d’improvisation de La Malice et trouver les prochaines dates.
+
+- Relire les titres, descriptions et textes visibles de l’accueil, de l’agenda et de la page des formats. Employer les termes « sortie », « spectacle », « théâtre d’improvisation » et « Pays basque » là où ils décrivent la page. Mentionner Bayonne, Biarritz et Anglet selon les dates et lieux attestés.
+- Vérifier les balises et l’éligibilité à l’indexation de l’artefact destiné à la production, ainsi que l’en-tête `X-Robots-Tag: noindex` sur l’aperçu. Vérifier l’indexation dans Search Console après publication.
+
 ## Epic 2: Inviter La Malice
 
 ### Story 2.1: Comparer les formats sur une page
@@ -109,6 +129,21 @@ Comme organisateur, je veux télécharger le dossier autorisé pour préparer ma
 
 - Avant validation de la version publique, de ses coordonnées et de ses droits, le fichier et son lien sont absents de l’artefact public. Nicolas identifie la version diffusable. Après autorisation, « Télécharger le dossier artistique » ouvre ce fichier.
 - En revue sur téléphone, un organisateur retrouve le contact et le dossier. La proposition de mettre le dossier en action principale est soumise à l’essai de hiérarchie et à validation éditoriale.
+
+### Story 2.4: Inviter la troupe ou proposer un stage
+
+Comme organisateur ou intervenant, je veux identifier l’action qui correspond à ma proposition et joindre La Malice. S’appuie sur le contact vérifié de 2.2.
+
+- Sur téléphone et au clavier, repérer deux actions distinctes inspirées des formulations d’Émilie, « Vous voulez nous inviter ? La Malice se déplace » et « Vous animez des stages d’impro ? La Malice a soif d’apprendre ».
+- Vérifier que le contact reçoit les deux types de demandes et que leur suivi est attribué. Émilie relit les libellés et les emplacements.
+
+### Story 2.5: Illustrer les quatre formats de spectacle
+
+Comme Alex, je veux voir une photo représentative de chaque format pour comprendre son ambiance avant de programmer La Malice. S’appuie sur la 2.1 et la maquette de la 4.7. À présenter dans le candidat de revue 4.1.
+
+- Dans « Quel format pour votre salle ? », tester une photo entre le titre et la description de chaque carte (cabaret, catch, match et format long), dans un même aperçu sur téléphone et ordinateur.
+- Examiner en première sélection Apérock 2023 pour le cabaret, le duo CCAS 2023 comme piste pour le catch, le jeu physique du match de mai 2023 pour le match et le visuel Promo 2006 de Festibask pour illustrer le format long avec Retrouvailles. Nicolas confirme le format représenté et le rapprochement Promo 2006–Retrouvailles. Remplacer les pistes qui ne peuvent pas être confirmées.
+- Comparer cadrages et lisibilité des cartes avec Doudou et Émilie. Renseigner les textes alternatifs, les crédits et les autorisations des photos retenues avant publication.
 
 ## Epic 3: Suivre la troupe et participer
 
@@ -139,6 +174,25 @@ Comme improvisateur, je veux comprendre l’usage de chaque outil pour ouvrir ce
 
 - Une fois les destinations vérifiées, Matchpoint est présenté comme un tableau d’affichage installable pour les matchs. HatCast dispose d’une description et d’un lien de présentation publique confirmé par Patrice.
 - Vérifier chaque destination sans accès interne. La publication du lien de présentation HatCast est indépendante du raccordement de l’agenda.
+
+### Story 3.5: Découvrir Festibask’impro depuis l’accueil
+
+Comme visiteur, je veux comprendre le lien entre La Malice et le festival d’improvisation à Anglet et accéder au site du festival.
+
+- Afficher un encart court sur l’accueil, avec un lien vers [Festibask’impro](https://festibask-impro.fr/), accessible sur téléphone et au clavier. Le site du festival porte le programme et les informations pratiques.
+- Utiliser comme source le projet Codex local `festibask-impro.fr`, notamment la présentation dans `index.html`. Émilie valide le texte, et Doudou et Émilie valident le visuel et son crédit si l’encart en utilise un.
+
+### Story 3.6: Laisser un avis Google
+
+Comme spectateur, je veux trouver facilement le lien pour noter La Malice et partager mon avis.
+
+- Vérifier que le bouton « Laisser un avis sur Google » ouvre le formulaire de la bonne fiche. Faire relire par Émilie sa visibilité sur téléphone et vérifier son accès au clavier.
+
+### Story 3.7: Lire des extraits d’avis de spectateurs
+
+Comme visiteur, je veux lire quelques retours de spectateurs sur La Malice.
+
+- Prévoir l’emplacement près du lien Google et le rendre visible lorsqu’une sélection est validée. Émilie choisit les extraits. Vérifier les conditions de réutilisation et l’attribution avant affichage. La story 3.6 peut être livrée indépendamment.
 
 ## Epic 4: Relire et publier une version
 

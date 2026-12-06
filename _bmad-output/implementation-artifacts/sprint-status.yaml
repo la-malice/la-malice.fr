@@ -39,12 +39,15 @@ development_status:
   1-1-trouver-les-spectacles-depuis-l-accueil: done
   1-2-projeter-les-dates-et-les-réservations-publiées-sur-linktree: done
   1-3-reconnaître-un-agenda-vide-et-une-source-indisponible: done
+  1-4-trouver-la-malice-dans-les-recherches-de-sorties-au-pays-basque: backlog
   epic-1-retrospective: optional
 
   epic-2: in-progress
   2-1-comparer-les-formats-sur-une-page: done
   2-2-joindre-la-troupe-après-la-comparaison: done
   2-3-télécharger-la-version-publique-du-dossier-artistique: done
+  2-4-inviter-la-troupe-ou-proposer-un-stage: backlog
+  2-5-illustrer-les-formats-de-spectacle: backlog
   epic-2-retrospective: optional
 
   epic-3: in-progress
@@ -52,6 +55,9 @@ development_status:
   3-2-comprendre-la-vie-associative-et-candidater: done
   3-3-proposer-un-partenariat-ou-faire-un-don: backlog
   3-4-trouver-matchpoint-et-hatcast: backlog
+  3-5-découvrir-festibask-impro-depuis-l-accueil: backlog
+  3-6-laisser-un-avis-google: backlog
+  3-7-lire-des-extraits-d-avis-de-spectateurs: backlog
   epic-3-retrospective: optional
 
   epic-4: backlog
