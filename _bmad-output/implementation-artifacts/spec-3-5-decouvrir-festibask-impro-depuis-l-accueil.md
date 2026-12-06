@@ -21,3 +21,7 @@ La rubrique « Les actualités » présente le festival de théâtre d’improvi
 - L’encart reste présent lorsque le prototype retire l’agenda. La suite du prototype reproduit les sept échecs de sous-tests déjà présents sur main, liés à la chaîne attendue dans le titre d’accueil.
 - Serveur lancé depuis le worktree de la story dans la session 42386, PID 82287. Commande : `python3 -u -m http.server 18769 --bind 127.0.0.1 --directory /private/tmp/la-malice-3-5.Zh5d3X/pages`.
 - Tailscale Serve, port HTTPS 20043, tailnet uniquement, vers `http://127.0.0.1:18769`. À la clôture, vérifier la cible dans `tailscale serve status` avant de retirer ce seul proxy avec `tailscale serve --https=20043 off`, puis arrêter la session du serveur.
+
+## Validation locale
+
+Patrice a confirmé l’affichage de l’encart sur son téléphone et validé l’aperçu le 6 décembre 2026. Le serveur de revue est arrêté, le proxy 20043 est retiré et le build Pages est vérifié. [Trace de validation](../../docs/discovery/validation-apercu-festibask-impro.md)
