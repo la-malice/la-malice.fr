@@ -311,6 +311,114 @@
         to { scale: 1; opacity: 1; }
       }
     }
+    .reviews-panel:has(#extraits-avis:not([hidden])) {
+      padding: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+    .reviews-panel:has(#extraits-avis:not([hidden])) h2 { margin-bottom: .6rem; }
+    #extraits-avis { margin-bottom: 1.4rem; }
+    .review-preview-label {
+      margin: 0 0 1.15rem;
+      color: #534264;
+      font-size: .9rem;
+    }
+    .review-cards {
+      display: grid;
+      gap: clamp(1rem, 3vw, 2rem);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .review-cards blockquote {
+      --review-accent: #764324;
+      display: grid;
+      align-content: start;
+      gap: .4rem;
+      margin: 0;
+      padding: .8rem 0 0;
+      border-top: 2px solid var(--review-accent);
+      color: #271a3b;
+    }
+    .review-cards li:nth-child(3n + 2) blockquote {
+      --review-accent: #126684;
+    }
+    .review-cards li:nth-child(3n) blockquote {
+      --review-accent: #9c2b6c;
+    }
+    .review-cards blockquote p {
+      margin: 0;
+      font-size: clamp(1.04rem, 1.5vw, 1.22rem);
+      line-height: 1.48;
+    }
+    .review-cards li:first-child p {
+      font-family: var(--display-font);
+      font-size: clamp(1.45rem, 2.4vw, 2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -.03em;
+      text-wrap: balance;
+    }
+    .review-quote-mark {
+      color: var(--review-accent);
+      font: 800 2.9rem/.85 Georgia, serif;
+    }
+    .review-controls { display: none; }
+    @media (min-width: 761px) {
+      .review-cards { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr) minmax(0, 1.25fr); }
+    }
+    @media (max-width: 760px) {
+      .review-cards {
+        grid-auto-flow: column;
+        grid-auto-columns: 100%;
+        gap: .75rem;
+        padding-inline-end: 1.5rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+      }
+      .review-cards > li { scroll-snap-align: start; scroll-snap-stop: always; }
+      .review-cards:focus-visible {
+        outline: 2px solid #5836ad;
+        outline-offset: 4px;
+        border-radius: .4rem;
+      }
+      .review-controls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: .15rem;
+        width: fit-content;
+        margin: .4rem auto 0;
+        padding-inline-start: .7rem;
+        border-radius: 2rem;
+        color: #534264;
+      }
+      .review-controls button {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+      }
+      .review-controls button:hover { background: #e9dcff; }
+      .review-controls button:focus-visible { outline: 2px solid #5836ad; }
+      .review-position { font-size: .85rem; font-variant-numeric: tabular-nums; }
+    }
+    #festibask-impro {
+      padding: clamp(1.3rem, 3.5vw, 2.5rem);
+      background: radial-gradient(ellipse at 98% 0%, #59338a, transparent 57%),
+        radial-gradient(ellipse at 0% 100%, #2f3974, transparent 65%), #241640;
+      color: #fffaf0;
+    }
+    #festibask-impro h3, #festibask-impro .copy { color: inherit; }
+    #festibask-impro .button:focus-visible { outline-color: #ffe38d; }
     .format-heading {
       display: flex;
       justify-content: space-between;
@@ -444,9 +552,13 @@
       </div>
     </div></section>
     <section id="avis-spectateurs" aria-labelledby="titre-avis-spectateurs"><div class="container">
-      <div class="panel">
+      <div class="panel reviews-panel">
         <h2 id="titre-avis-spectateurs">Avis des spectateurs</h2>
-        <p class="copy">Vous avez vu l’un de nos spectacles ? Laissez-nous un avis.</p>
+        <!-- Ajouter à la liste uniquement les extraits validés avec leur attribution. -->
+        <div id="extraits-avis" hidden>
+          <ul class="review-cards" id="liste-avis" role="list"></ul>
+        </div>
+        <p id="invitation-avis" class="copy">Vous avez vu l’un de nos spectacles ? Laissez-nous un avis.</p>
         <a id="avis-google" class="button" href="https://g.page/r/CRzmj84SSEZPEBI/review">Laisser un avis sur Google</a>
       </div>
     </div></section>
@@ -593,6 +705,98 @@
   </main>
   <footer><div class="container">© 2025 Arteateou</div></footer>
   <script>
+    function addCarousel(list) {
+      const controls = document.createElement('div');
+      controls.className = 'review-controls';
+      controls.innerHTML = `<span class="review-position"></span>
+        <button type="button" aria-controls="liste-avis"><svg width="16" height="16" viewBox="0 0 16 16"
+          aria-hidden="true" focusable="false"><path fill="currentColor"></path></svg></button>`;
+      const [position, toggle] = controls.children;
+      const icon = toggle.querySelector('path');
+      const cards = [...list.children];
+      const mobile = matchMedia('(max-width: 760px)');
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      let active = 0;
+      let paused = reduceMotion.matches;
+      let visible = false;
+      let rotation;
+      let settle;
+
+      function schedule() {
+        clearTimeout(rotation);
+        if (!paused && visible && mobile.matches && !document.hidden) {
+          const readingTime = Math.max(7000, 4000 + cards[active].querySelector('p').textContent.length * 45);
+          rotation = setTimeout(() => go(1), readingTime);
+        }
+      }
+      function update(index) {
+        active = index;
+        position.textContent = (active + 1) + ' / ' + cards.length;
+        schedule();
+      }
+      function setPaused(value) {
+        paused = value;
+        toggle.setAttribute('aria-label', paused ? 'Reprendre le défilement' : 'Mettre le défilement en pause');
+        icon.setAttribute('d', paused ? 'M5 3l8 5-8 5z' : 'M4 3h3v10H4zm5 0h3v10H9z');
+        schedule();
+      }
+      function go(step) {
+        const index = (active + step + cards.length) % cards.length;
+        const left = cards[index].offsetLeft - cards[0].offsetLeft;
+        const behavior = reduceMotion.matches || Math.abs(index - active) > 1 ? 'instant' : 'smooth';
+        list.scrollTo({ left, behavior });
+        update(index);
+      }
+      function syncViewport() {
+        list.tabIndex = mobile.matches ? 0 : -1;
+        if (!mobile.matches) {
+          list.scrollTo({ left: 0, behavior: 'instant' });
+          update(0);
+        }
+        schedule();
+      }
+
+      list.after(controls);
+      update(0);
+      setPaused(paused);
+      syncViewport();
+      toggle.addEventListener('click', () => setPaused(!paused));
+      list.addEventListener('pointerdown', () => setPaused(true));
+      list.addEventListener('focus', () => setPaused(true));
+      list.addEventListener('keydown', event => {
+        if (!mobile.matches || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+        event.preventDefault();
+        go(event.key === 'ArrowRight' ? 1 : -1);
+      });
+      list.addEventListener('scroll', () => {
+        clearTimeout(settle);
+        settle = setTimeout(() => {
+          const first = cards[0].offsetLeft;
+          const index = cards.findIndex(card => Math.abs(card.offsetLeft - first - list.scrollLeft) < 2);
+          if (index >= 0) update(index);
+        }, 150);
+      }, { passive: true });
+      new IntersectionObserver(([entry]) => {
+        visible = entry.intersectionRatio >= .6;
+        schedule();
+      }, { threshold: .6 }).observe(list);
+      document.addEventListener('visibilitychange', schedule);
+      mobile.addEventListener('change', syncViewport);
+      reduceMotion.addEventListener('change', () => setPaused(reduceMotion.matches));
+    }
+
+    function showSpectatorReviews() {
+      const excerpts = document.querySelector('#extraits-avis');
+      const list = excerpts.querySelector('#liste-avis');
+      if (!excerpts.hidden || !list.children.length) return;
+
+      document.querySelector('#invitation-avis').hidden = true;
+      excerpts.hidden = false;
+      if (list.children.length > 1) addCarousel(list);
+    }
+
+    showSpectatorReviews();
+
     document.querySelectorAll('.post-media img').forEach((image) => {
       image.parentElement.style.setProperty('--post-background', `url(${JSON.stringify(image.src)})`);
     });
