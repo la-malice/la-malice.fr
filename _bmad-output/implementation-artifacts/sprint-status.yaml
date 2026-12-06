@@ -55,7 +55,7 @@ development_status:
   epic-3-retrospective: optional
 
   epic-4: backlog
-  4-7-reprendre-la-preversion-visuelle-sur-le-site-actuel: backlog
+  4-7-reprendre-la-preversion-visuelle-sur-le-site-actuel: done
   4-1-examiner-un-candidat-isolé-et-identifiable: backlog
   4-2-détecter-un-changement-publiable-avec-la-collecte-hébergée: backlog
   4-3-basculer-vers-une-publication-explicitement-approuvée: backlog
