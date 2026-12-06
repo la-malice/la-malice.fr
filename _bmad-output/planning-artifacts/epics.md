@@ -55,7 +55,8 @@ Objectif. Démontrer en aperçu qu’une personne peut choisir une sortie avec L
 | --- | --- | --- |
 | 1 · Ouvrir les deux chantiers | 1.2 et 2.1 en parallèle | Générer les cartes Linktree sur données de test. Présenter les quatre formats pour relecture par Nicolas et Émilie. |
 | 2 · Terminer les interactions | 1.3, puis 1.1 en revue intégrée. 2.2 après 2.1. | Montrer dates, réservation, états vide et panne, puis accès au contact. En aperçu, utiliser des contenus et destinations de test tant que les validations manquent. |
-| 3 · Revoir le candidat | 4.1 avec les parcours précédents | Vérifier les scénarios sur téléphone et au clavier, les médias autorisés et l’isolement de l’aperçu. Toute adoption du service d’aperçu suit la gouvernance. |
+| 3 · Faire converger la préversion et le site actuel | 4.7 après 3.2 | Un aperçu commun réunit la direction visuelle, les deux essais photo et les parcours du site actuel. |
+| 4 · Revoir le candidat | 4.1 après 4.7, avec les parcours précédents | Vérifier les scénarios sur téléphone et au clavier, les médias autorisés et l’isolement de l’aperçu. Toute adoption du service d’aperçu suit la gouvernance. |
 
 La vérification initiale des contenus, médias et adresse de contact peut commencer en parallèle. Le circuit de production 4.2–4.6 conditionne la mise en ligne. Instagram et l’association accompagnent le lancement. Le dossier, le don et les outils suivent leurs validations. HatCast reste dans le lot ultérieur 5.1–5.3.
 
@@ -153,7 +154,17 @@ Ces décisions précisent le backlog. Elles sont reportées dans l’ADR-0004 et
 
 Le scénario de promotion A accepte qu’un agenda relu soit temporairement dépassé, y compris qu’une date retirée réapparaisse jusqu’au rafraîchissement. Les jobs périodiques concurrents restent soumis aux protections contre les observations anciennes. La restauration des pages conserve son exigence existante de préserver l’état publiable de l’agenda. L’ADR propose de préparer et relire un candidat compatible si l’archive à restaurer contient un agenda dépassé.
 
+### Story 4.7: Reprendre la préversion visuelle sur le site actuel
+
+Comme membre de l’équipe, je veux revoir la direction visuelle et les photos sur le site à jour pour décider avec Doudou et Émilie de la version à retenir. À réaliser après 3.2 et avant 4.1.
+
+- Partir de `main` avec la story 3.2 intégrée. Reprendre la préversion présentée à Doudou et Émilie (`feat/identite-visuelle`, révision `f81cc39`), en prenant la piste typographique Affiche comme point de départ et en tenant compte de la demande de Doudou de calmer le graphisme. Préserver les parcours existants, dont « Rejoindre La Malice » et le lien de candidature.
+- Dans le même aperçu, essayer la photo de Briscous (`briscous-2026-trio-original.jpg`) à la place de la photo principale d’accueil, et la photo de Capbreton (`capbreton-2025-scene-banc-original.jpg`) près du texte « De l’impro, ensemble. » dans « La troupe ». Utiliser les originaux de `docs/discovery/photos-reference/`.
+- Vérifier les cadrages sur téléphone et ordinateur ainsi que la visibilité du lien de candidature. Soumettre cet aperçu commun à Doudou et Émilie, consigner les visuels et cadrages retenus, puis vérifier les droits et crédits avant publication.
+
 ### Story 4.1: Examiner un candidat isolé et identifiable
+
+La revue du candidat s’appuie sur l’aperçu commun issu de la story 4.7.
 
 Comme relectrice, je veux ouvrir un aperçu fidèle à un build pour approuver des fichiers identifiés. **CAP-1 à CAP-6 · AD-4, AD-5.**
 
