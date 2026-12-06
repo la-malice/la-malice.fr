@@ -160,7 +160,6 @@
     }
     #dates { background: #f3edfa; }
     .post-content { color: var(--ink); }
-    .format:nth-child(n) { border-radius: 1.15rem; }
     :is(#dates, #presentation, #programmer):focus-visible h2 { outline-color: #5836ad; }
     :root {
       --display-font: "Bricolage Grotesque", system-ui, sans-serif;
@@ -257,6 +256,134 @@
         100% { bottom: var(--bubble-y); translate: var(--bubble-drift) -.25em; scale: 1.12; opacity: .8; }
       }
     }
+
+    .hero-image { position: relative; margin: 0; justify-self: end; width: min(100%, 32rem); }
+    .hero-photo { border-radius: 2rem .8rem 2.5rem 1rem; rotate: -2deg; }
+    @media (max-width: 760px) { .hero-image { justify-self: start; } }
+    .sparkle { position: absolute; z-index: 1; pointer-events: none; line-height: 1; }
+    .sparkle-large {
+      right: -.2rem;
+      top: -.75rem;
+      color: #7844be;
+      font-size: clamp(1.7rem, 3vw, 2.45rem);
+    }
+    .sparkle-small {
+      left: .7rem;
+      bottom: -.45rem;
+      color: #a82977;
+      font-size: 1.25rem;
+    }
+    .event { background: #fffdf9; box-shadow: .35rem .4rem 0 #b6eafb; }
+    .event:nth-child(even) {
+      border-radius: .85rem 2.5rem 1.25rem 2.1rem;
+      background: #fff4fc;
+      box-shadow: -.3rem .4rem 0 #efb9e1;
+    }
+    .event-date {
+      padding: .2rem .7rem;
+      border-radius: 99rem;
+      background: linear-gradient(110deg, #c8effc 50%, #e6f8ff 50%);
+    }
+    .event:nth-child(even) .event-date {
+      background: linear-gradient(110deg, #f7cce8 50%, #ffe7f5 50%);
+    }
+    .format:nth-child(4n + 1) { border-radius: 2.5rem 1rem 2.2rem 1.4rem; }
+    .format:nth-child(4n + 2) { border-radius: .85rem 2.8rem 1.4rem 2.2rem; background: #edfbff; }
+    .format:nth-child(4n + 3) { border-radius: 1.2rem 2.2rem 2.8rem .9rem; background: #fff0f8; }
+    .format:nth-child(4n) { border-radius: 2.8rem 1.4rem .9rem 2.2rem; background: #f4eeff; }
+    .post:nth-child(even) { border-radius: .8rem 2.4rem 1.2rem 2rem; }
+    .post-media { border-bottom: 4px solid var(--pink); }
+
+    .event, .post, .format { border: 1px solid #d5bee9; }
+    .event:nth-child(even) { border-color: #e2b9d6; }
+    @media (prefers-reduced-motion: no-preference) {
+      :is(.sparkle, .event, .post, .format) {
+        translate: 0 var(--scroll-shift, 0px);
+        rotate: var(--scroll-tilt, 0deg);
+      }
+      :is(.event, .post, .format):focus-within { translate: none; rotate: none; }
+      .sparkle { animation: sparkle-in .7s ease-out both; }
+      .sparkle-small { animation-delay: .18s; }
+      @keyframes sparkle-in {
+        from { scale: .6; opacity: 0; }
+        to { scale: 1; opacity: 1; }
+      }
+    }
+    .format-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .75rem;
+    }
+    .format-heading h3 { margin: 0; }
+    .format-art {
+      position: relative;
+      display: grid;
+      place-items: center;
+      flex: 0 0 4.65rem;
+      height: 3.65rem;
+      overflow: hidden;
+      color: #522781;
+      background: #e7d5ff;
+      border-radius: 50% 42% 45% 36%;
+      rotate: 7deg;
+    }
+    .format-art::before, .format-art::after {
+      content: "";
+      position: absolute;
+    }
+    .art-cabaret { background: #f7d8f1; }
+    .art-cabaret::before {
+      inset: .4rem;
+      background: conic-gradient(from 156deg at 50% 0, #fff2a1 0 49deg, transparent 50deg);
+    }
+    .art-cabaret span { z-index: 1; align-self: end; padding-bottom: .12em; font-size: 1.65rem; }
+    .art-catch { background: #c9effb; rotate: -7deg; }
+    .art-catch::before {
+      width: 2.4rem;
+      height: 1.42rem;
+      border: .16rem solid currentColor;
+      border-inline-width: .24rem;
+      border-radius: .2rem;
+      background: linear-gradient(transparent 43%, currentColor 44% 56%, transparent 57%);
+      transform: skewY(-9deg);
+    }
+    .art-catch::after {
+      top: .44rem;
+      right: .56rem;
+      content: "✦";
+      color: #85349e;
+      font-size: .85rem;
+    }
+    .art-match { background: #f9dbef; }
+    .art-match::before, .art-match::after {
+      width: .56rem;
+      height: 1.68rem;
+      border-radius: 100% 100% 25% 25%;
+      background: linear-gradient(currentColor 0 40%, #fff8f1 41% 48%, currentColor 49% 100%);
+      top: .86rem;
+    }
+    .art-match::before { left: 1.28rem; rotate: 35deg; }
+    .art-match::after { right: 1.28rem; rotate: -35deg; }
+    .art-long { background: #ffe4a3; rotate: -6deg; }
+    .art-long::before {
+      inset: .55rem .95rem;
+      border: .14rem solid currentColor;
+      border-radius: .3rem;
+      background: #fff3cd;
+    }
+    .art-long::after {
+      inset: .66rem 1.1rem .7rem;
+      background: repeating-linear-gradient(90deg, #a73784 0 .24rem, #ce64a7 .25rem .4rem);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 70% 100%, 59% 20%, 41% 20%, 30% 100%, 0 100%);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .format-art.is-revealed { animation: art-in .55s ease-out both; }
+      @keyframes art-in {
+        from { transform: translateX(.6rem) rotate(15deg) scale(.8); opacity: .25; }
+        to { transform: none; opacity: 1; }
+      }
+    }
   </style>
 </head>
 <body>
@@ -278,7 +405,11 @@
       </div>
     </div>
     <!-- MÉDIAS : essais Briscous et Capbreton ; droits et crédits à confirmer avant publication. -->
-    <img class="hero-photo" src="assets/img/accueil-briscous.webp" width="1440" height="960" alt="Trois membres de La Malice jouent ensemble sur la scène de Briscous." fetchpriority="high">
+    <figure class="hero-image">
+      <span class="sparkle sparkle-large" aria-hidden="true">✦</span>
+      <span class="sparkle sparkle-small" aria-hidden="true">✧</span>
+      <img class="hero-photo" src="assets/img/accueil-briscous.webp" width="1440" height="960" alt="Trois membres de La Malice jouent ensemble sur la scène de Briscous." fetchpriority="high">
+    </figure>
     </div></section>
     <section id="dates" tabindex="-1" aria-labelledby="titre-dates"><div class="container"><div class="dates-heading">
         <div><p class="eyebrow">Sur scène</p><h2 id="titre-dates">Les prochaines dates</h2></div>
@@ -357,7 +488,10 @@
            Émilie valide la page et retient le libellé de navigation après essai. -->
       <div class="grid formats">
         <article class="panel format">
-          <h3>Cabaret</h3>
+          <div class="format-heading">
+            <h3>Cabaret</h3>
+            <div class="format-art art-cabaret" aria-hidden="true"><span>✦</span></div>
+          </div>
           <dl>
             <dt>Ambiance</dt>
             <dd>Des saynètes improvisées se succèdent et changent d’univers au fil de la soirée.</dd>
@@ -370,7 +504,10 @@
           </dl>
         </article>
         <article class="panel format">
-          <h3>Catch</h3>
+          <div class="format-heading">
+            <h3>Catch</h3>
+            <div class="format-art art-catch" aria-hidden="true"></div>
+          </div>
           <dl>
             <dt>Ambiance</dt>
             <dd>Un face-à-face improvisé qui reprend les codes du catch, dans une ambiance survoltée.</dd>
@@ -383,7 +520,10 @@
           </dl>
         </article>
         <article class="panel format">
-          <h3>Match</h3>
+          <div class="format-heading">
+            <h3>Match</h3>
+            <div class="format-art art-match" aria-hidden="true"></div>
+          </div>
           <dl>
             <dt>Ambiance</dt>
             <dd>Deux équipes improvisent dans des manches rythmées sous l’œil d’un arbitre. Le public vote.</dd>
@@ -396,7 +536,10 @@
           </dl>
         </article>
         <article class="panel format">
-          <h3>Format long</h3>
+          <div class="format-heading">
+            <h3>Format long</h3>
+            <div class="format-art art-long" aria-hidden="true"></div>
+          </div>
           <dl>
             <dt>Ambiance</dt>
             <dd>Une histoire improvisée se construit de scène en scène, dans un univers propre à chaque spectacle.</dd>
@@ -453,6 +596,45 @@
       }
     });
     const motionPreference = matchMedia('(prefers-reduced-motion: no-preference)');
+    const movingElements = document.querySelectorAll('.event, .post, .format, .sparkle');
+    let scrollFrame = 0;
+
+    function updateScrollMotion() {
+      scrollFrame = 0;
+      if (!motionPreference.matches) return;
+      const viewportHeight = window.innerHeight;
+      const positions = Array.from(movingElements, (element, index) => {
+        const { top, height } = element.getBoundingClientRect();
+        const currentOffset = Number.parseFloat(element.style.getPropertyValue('--scroll-shift')) || 0;
+        const center = top + height / 2 - currentOffset;
+        const progress = Math.max(-1, Math.min(1, (center / viewportHeight - .5) * 2));
+        const direction = index % 2 ? -1 : 1;
+        const sparkle = element.classList.contains('sparkle');
+
+        return {
+          shift: progress * direction * (sparkle ? 10 : 9),
+          tilt: progress * direction * (sparkle ? 20 : 1.25),
+        };
+      });
+
+      movingElements.forEach((element, index) => {
+        const { shift, tilt } = positions[index];
+        element.style.setProperty('--scroll-shift', `${shift}px`);
+        element.style.setProperty('--scroll-tilt', `${tilt}deg`);
+      });
+    }
+
+    function scheduleScrollMotion() {
+      if (motionPreference.matches && !scrollFrame) {
+        scrollFrame = requestAnimationFrame(updateScrollMotion);
+      }
+    }
+
+    addEventListener('scroll', scheduleScrollMotion, { passive: true });
+    addEventListener('resize', scheduleScrollMotion);
+    motionPreference.addEventListener('change', scheduleScrollMotion);
+    scheduleScrollMotion();
+
     const fizz = document.querySelector('.fizz');
     if (fizz && motionPreference.matches && 'IntersectionObserver' in window) {
       fizz.dataset.fizz = 'waiting';
@@ -468,6 +650,17 @@
       fizzObserver.observe(fizz);
     }
 
+
+    if (motionPreference.matches && 'IntersectionObserver' in window) {
+      const artObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-revealed');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: .55 });
+      document.querySelectorAll('.format-art').forEach((art) => artObserver.observe(art));
+    }
   </script>
 </body>
 </html>
