@@ -25,6 +25,36 @@ SCRIPT = """<script type="module">
     const excerpts = document.querySelector('#extraits-avis');
     const label = document.createElement('p');
     label.className = 'copy';
+    function addCarousel(list) {
+      const controls = document.createElement('div');
+      controls.className = 'review-controls';
+      controls.innerHTML = `<button type="button" aria-label="Avis précédent" aria-controls="liste-avis">←</button>
+        <span class="review-position" role="status"></span>
+        <button type="button" aria-label="Avis suivant" aria-controls="liste-avis">→</button>`;
+      const [previous, position, next] = controls.children;
+      const cards = [...list.children];
+      let active = 0;
+      function update(index) {
+        active = index;
+        position.textContent = (active + 1) + ' / ' + cards.length;
+      }
+      function go(step) {
+        const index = (active + step + cards.length) % cards.length;
+        const left = cards[index].offsetLeft - cards[0].offsetLeft;
+        const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+        list.scrollTo({ left, behavior });
+        update(index);
+      }
+      previous.addEventListener('click', () => go(-1));
+      next.addEventListener('click', () => go(1));
+      list.addEventListener('scrollend', () => {
+        const first = cards[0].offsetLeft;
+        const index = cards.findIndex(card => Math.abs(card.offsetLeft - first - list.scrollLeft) < 2);
+        if (index >= 0) update(index);
+      });
+      list.after(controls);
+      update(0);
+    }
     try {
       const response = await fetch('/api/avis?etat=' + encodeURIComponent(state));
       if (!response.ok) throw new Error('Bouchon indisponible');
@@ -35,12 +65,17 @@ SCRIPT = """<script type="module">
         for (const text of avis) {
           const item = document.createElement('li');
           const quote = document.createElement('blockquote');
+          const mark = document.createElement('span');
+          mark.className = 'review-quote-mark';
+          mark.setAttribute('aria-hidden', 'true');
+          mark.textContent = '“';
           const paragraph = document.createElement('p');
           paragraph.textContent = '« ' + text + ' »';
-          quote.append(paragraph);
+          quote.append(mark, paragraph);
           item.append(quote);
           list.append(item);
         }
+        if (avis.length > 1) addCarousel(list);
         document.querySelector('#invitation-avis').hidden = true;
         excerpts.prepend(label);
         excerpts.hidden = false;

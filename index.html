@@ -313,22 +313,80 @@
     }
     .review-cards {
       display: grid;
-      gap: .85rem;
+      gap: .9rem;
       list-style: none;
-      margin: .75rem 0 1.25rem;
+      margin: .75rem 0 1.15rem;
       padding: 0;
     }
     .review-cards blockquote {
+      --review-background: #f0e6ff;
+      --review-accent: #7643b8;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: .8rem;
       height: 100%;
       margin: 0;
-      padding: 1rem 1.15rem;
-      border: 1px solid #d5bee9;
-      border-radius: .9rem;
-      background: var(--lavender);
+      padding: clamp(1.05rem, 3vw, 1.55rem);
+      border: 1px solid var(--review-accent);
+      border-radius: 1.4rem .55rem 1.4rem .55rem;
+      background: radial-gradient(ellipse at 100% 0, #ffffffa6, transparent 70%),
+        var(--review-background);
     }
-    .review-cards blockquote p { margin: 0; }
+    .review-cards li:nth-child(3n + 2) blockquote {
+      --review-background: #d7f6ff;
+      --review-accent: #177493;
+    }
+    .review-cards li:nth-child(3n) blockquote {
+      --review-background: #ffe4f2;
+      --review-accent: #a63a79;
+    }
+    .review-cards blockquote p {
+      margin: 0;
+      font-size: clamp(1.04rem, 1.5vw, 1.22rem);
+      line-height: 1.45;
+    }
+    .review-quote-mark {
+      color: var(--review-accent);
+      font: 900 3.6rem/.6 var(--display-font, system-ui);
+    }
+    .review-controls { display: none; }
     @media (min-width: 761px) {
       .review-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .review-cards {
+        grid-auto-flow: column;
+        grid-auto-columns: 100%;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+      }
+      .review-cards > li { scroll-snap-align: start; }
+      .review-controls {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: .55rem;
+        margin: 0 0 1.15rem;
+      }
+      .review-controls button {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 1px solid #7643b8;
+        border-radius: 50%;
+        background: #f0e6ff;
+        color: #382170;
+        font: inherit;
+        font-size: 1.35rem;
+        cursor: pointer;
+      }
+      .review-controls button:hover { background: #e7d4ff; }
+      .review-controls button:focus-visible { outline: 3px solid #5836ad; outline-offset: 3px; }
+      .review-position { min-width: 3.5rem; text-align: center; }
     }
     .format-heading {
       display: flex;
@@ -467,7 +525,7 @@
         <h2 id="titre-avis-spectateurs">Avis des spectateurs</h2>
         <!-- Afficher uniquement les extraits validés et leur attribution. -->
         <div id="extraits-avis" hidden>
-          <ul class="review-cards" role="list"></ul>
+          <ul class="review-cards" id="liste-avis" role="list"></ul>
         </div>
         <p id="invitation-avis" class="copy">Vous avez vu l’un de nos spectacles ? Laissez-nous un avis.</p>
         <a id="avis-google" class="button" href="https://g.page/r/CRzmj84SSEZPEBI/review">Laisser un avis sur Google</a>
