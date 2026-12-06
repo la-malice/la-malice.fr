@@ -8,12 +8,14 @@ route: 'one-shot'
 
 # Laisser un avis sur Google
 
-Un spectateur peut laisser un avis depuis la rubrique « Retrouvez La Malice ». Le lien officiel fourni par Patrice cible le parcours Google de rédaction d’avis. Google Maps identifie la fiche comme « La Malice », troupe d’arts scéniques, avec le site la-malice.fr. Google peut demander une connexion pour accéder à la saisie. Aucun avis soumis.
+Un spectateur peut laisser un avis depuis la rubrique « Avis des spectateurs », après les prochaines dates. Le lien officiel fourni par Patrice cible le parcours Google de rédaction d’avis. Google Maps identifie la fiche comme « La Malice », troupe d’arts scéniques, avec le site la-malice.fr. Google peut demander une connexion pour accéder à la saisie. Aucun avis soumis.
 
 ## Ordre de revue
 
-1. Repérer le bouton dans [Retrouvez La Malice](../../index.html#contact), accessible depuis « Contact & liens ».
-2. Relire le bouton sur téléphone dans [l’aperçu privé](https://patrices-macbook-pro.tail3f7249.ts.net:20043/?rev=b1dbf5d1728f#avis-google). La relecture d’Émilie reste ouverte.
+1. Repérer le bouton dans [Avis des spectateurs](../../index.html#avis-spectateurs), entre les prochaines dates et les actualités.
+2. Relire le bouton sur téléphone dans [l’aperçu privé](https://patrices-macbook-pro.tail3f7249.ts.net:20043/?rev=971503261c52#avis-spectateurs). La relecture d’Émilie reste ouverte.
+
+Les futurs extraits pourront rejoindre cette rubrique après la sélection d’Émilie et la vérification des conditions de réutilisation et d’attribution prévues par la story 3.7.
 
 ## Vérifications et fermeture de l’aperçu
 
