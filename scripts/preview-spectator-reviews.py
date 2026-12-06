@@ -20,6 +20,17 @@ AVIS_FICTIFS = (
     "On a continué à en parler sur le chemin du retour.",
 )
 
+FESTIBASK_STYLES = """<style>
+    #festibask-impro {
+      padding: clamp(1.3rem, 3.5vw, 2.5rem);
+      background: radial-gradient(ellipse at 98% 0%, #59338a, transparent 57%),
+        radial-gradient(ellipse at 0% 100%, #2f3974, transparent 65%), #241640;
+      color: #fffaf0;
+    }
+    #festibask-impro h3, #festibask-impro .copy { color: inherit; }
+    #festibask-impro .button:focus-visible { outline-color: #ffe38d; }
+  </style>"""
+
 SCRIPT = """<script type="module">
     const state = new URLSearchParams(location.search).get('avis') ?? 'avec';
     const excerpts = document.querySelector('#extraits-avis');
@@ -175,9 +186,10 @@ def main():
         subprocess.run(["bash", str(build), str(pages)], check=True)
         index = pages / "index.html"
         html = index.read_text(encoding="utf-8")
-        if any(html.count(marker) != 1 for marker in ("</body>", 'id="extraits-avis"', 'id="invitation-avis"')):
+        if any(html.count(marker) != 1 for marker in ("</head>", "</body>", 'id="extraits-avis"', 'id="invitation-avis"')):
             raise SystemExit("La structure de la page d’accueil a changé.")
         html = re.sub(r'^  <link [^\n]*href="https://fonts\.googleapis\.com/[^\n]*\n', "", html, flags=re.MULTILINE)
+        html = html.replace("</head>", f"  {FESTIBASK_STYLES}\n</head>")
         index.write_text(html.replace("</body>", f"  {SCRIPT}\n</body>"), encoding="utf-8")
 
         revision = sha256(index.read_bytes() + Path(__file__).read_bytes()).hexdigest()[:12]
