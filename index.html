@@ -311,6 +311,25 @@
         to { scale: 1; opacity: 1; }
       }
     }
+    .review-cards {
+      display: grid;
+      gap: .85rem;
+      list-style: none;
+      margin: .75rem 0 1.25rem;
+      padding: 0;
+    }
+    .review-cards blockquote {
+      height: 100%;
+      margin: 0;
+      padding: 1rem 1.15rem;
+      border: 1px solid #d5bee9;
+      border-radius: .9rem;
+      background: var(--lavender);
+    }
+    .review-cards blockquote p { margin: 0; }
+    @media (min-width: 761px) {
+      .review-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
     .format-heading {
       display: flex;
       justify-content: space-between;
@@ -446,7 +465,11 @@
     <section id="avis-spectateurs" aria-labelledby="titre-avis-spectateurs"><div class="container">
       <div class="panel">
         <h2 id="titre-avis-spectateurs">Avis des spectateurs</h2>
-        <p class="copy">Vous avez vu l’un de nos spectacles ? Laissez-nous un avis.</p>
+        <!-- Afficher uniquement les extraits validés et leur attribution. -->
+        <div id="extraits-avis" hidden>
+          <ul class="review-cards" role="list"></ul>
+        </div>
+        <p id="invitation-avis" class="copy">Vous avez vu l’un de nos spectacles ? Laissez-nous un avis.</p>
         <a id="avis-google" class="button" href="https://g.page/r/CRzmj84SSEZPEBI/review">Laisser un avis sur Google</a>
       </div>
     </div></section>
