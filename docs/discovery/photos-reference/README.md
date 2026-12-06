@@ -65,3 +65,5 @@ Conservation locale dans le projet pour réutilisation. Ces fichiers ne sont pas
 ## Aperçu du site · story 4.7
 
 Le 6 décembre 2026, Patrice valide l’aperçu Tailscale de la préversion reprise sur le site qui inclut la candidature. Les deux photos conservent le cadrage d’origine : Briscous à l’accueil et Capbreton près de « De l’impro, ensemble. », dans « La troupe ». La validation porte sur cet aperçu. Les droits, crédits et validations de publication publique restent à consigner.
+
+Le 6 décembre 2026, Patrice valide la reprise visuelle sur l’aperçu comparatif avec Briscous, Capbreton et les cartes de l’instantané `cfe734e`. La reprise rétablit les pictogrammes, les cadres asymétriques et les micro-animations de la maquette `f81cc39` sur le site actuel. Patrice autorise sa diffusion sur l’aperçu Cloudflare existant pour la revue avec Doudou et Émilie.
