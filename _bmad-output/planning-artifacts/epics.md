@@ -45,7 +45,7 @@ L’éditorial et la navigation relèvent d’Émilie. Doudou et Émilie validen
 | 2 · Inviter La Malice | Une salle compare les formats et écrit à la troupe. | Lancement pour les formats et le contact. Dossier après autorisation. |
 | 3 · Suivre la troupe et participer | Le public retrouve Instagram, l’association et les destinations vérifiées. | Instagram et association accompagnent le lancement. Don et outils selon validation. |
 | 4 · Relire et publier une version | L’équipe vérifie le site et maintient l’agenda public lors des mises à jour et incidents. | Socle de livraison Linktree, réutilisé ensuite |
-| 5 · Compléter l’agenda avec HatCast | Les dates publiques HatCast complètent Linktree après revue conjointe. | Activation ultérieure |
+| 5 · Compléter l’agenda avec HatCast | Les dates publiques HatCast complètent Linktree après revue conjointe. | Candidat de lancement après recette des deux sources |
 
 ## Premier lot · Revue des parcours sur téléphone
 
@@ -58,7 +58,7 @@ Objectif. Démontrer en aperçu qu’une personne peut choisir une sortie avec L
 | 3 · Faire converger la préversion et le site actuel | 4.7 après 3.2 | Un aperçu commun réunit la direction visuelle, les deux essais photo et les parcours du site actuel. |
 | 4 · Revoir le candidat | 4.1 après 4.7, avec les parcours précédents | Vérifier les scénarios sur téléphone et au clavier, les médias autorisés et l’isolement de l’aperçu. Toute adoption du service d’aperçu suit la gouvernance. |
 
-La vérification initiale des contenus, médias et adresse de contact peut commencer en parallèle. Le circuit de production 4.2–4.6 conditionne la mise en ligne. Instagram et l’association accompagnent le lancement. Le dossier, le don et les outils suivent leurs validations. HatCast reste dans le lot ultérieur 5.1–5.3.
+La vérification initiale des contenus, médias et adresse de contact peut commencer en parallèle. Le circuit de production 4.2–4.6 conditionne la mise en ligne. Instagram et l’association accompagnent le lancement. Le dossier, le don et les outils suivent leurs validations. Ce premier lot est historique. Le candidat de lancement suit désormais l’ordre de convergence ci-dessous.
 
 ## Lot prioritaire · Revoir les retours avec Doudou et Émilie
 
@@ -71,7 +71,20 @@ Décision de Patrice du 6 décembre 2026. Reprendre depuis ce lot à chaque repr
 | 3 | **3.6** | Un bouton pour laisser un avis sur la bonne fiche Google. Dès que la destination est vérifiée, intégrer le bouton à l’aperçu. |
 | 4 | **Revue Doudou et Émilie** | Montrer les ajouts prêts sur le même lien et vérifier sur téléphone leur visibilité ainsi que les parcours dates et programmation. Demander à Doudou si l’équilibre graphique de la reprise convient. Signaler à Émilie les éventuels retours encore ouverts. |
 
-Les stories 3.5 et 3.6 sont indépendantes et peuvent avancer en parallèle avec la 2.4. Si un contenu ou le lien Google bloque, montrer les éléments prêts et signaler le retour qui reste à couvrir ; il ne retarde pas à lui seul la revue. La 1.4 (SEO local) et la 3.7 (extraits d’avis soumis à sélection, attribution et droits) restent des suites des retours d’Émilie. La 2.5 (photos des formats) est un enrichissement distinct. Ces trois stories ne conditionnent pas la prochaine revue. Les stories 4.1 à 4.6 poursuivent le circuit de livraison ; HatCast garde son lot d’activation propre.
+Les stories 3.5 et 3.6 sont indépendantes et peuvent avancer en parallèle avec la 2.4. Si un contenu ou le lien Google bloque, montrer les éléments prêts et signaler le retour qui reste à couvrir ; il ne retarde pas à lui seul la revue. La 1.4 (SEO local) et la 3.7 (extraits d’avis soumis à sélection, attribution et droits) restent des suites des retours d’Émilie. La 2.5 (photos des formats) est un enrichissement distinct. Ces trois stories ne conditionnent pas la prochaine revue. Les stories 4.1 à 4.6 portent le circuit de livraison. Le candidat de lancement inclut la recette HatCast et Linktree.
+
+## Lot de lancement · Réconcilier la preview et la publication
+
+Décision de Patrice du 7 décembre 2026 pour la préparation du candidat. La dernière preview sert de référence éditoriale. Le candidat doit réunir ses textes, ses interactions et ses médias autorisés, les dates de Linktree et HatCast, et les actualités issues du compte Instagram de La Malice. L’arrivée du logo déclenche la préparation du candidat final. La mise en ligne suit une demande explicite.
+
+| Ordre | Stories | Résultat attendu |
+| --- | --- | --- |
+| 1 · Réunir les contenus | 1.4, 2.5, 3.4, sur la base de 4.7 | Versionner les textes et interactions de la dernière preview, les métadonnées SEO utiles, les Ressources et les médias autorisés. Garder les galeries privées en revue tant que les droits sont à confirmer. |
+| 2 · Raccorder les sources | 3.1, 5.1, 5.2 | Générer les dates depuis Linktree et l’API publique HatCast, et les actualités depuis les publications officielles déjà collectées. Préserver les parcours Linktree existants et vérifier les emplacements du gabarit. |
+| 3 · Revoir le même build | 4.1, 4.2, 5.3 | Ouvrir un candidat Cloudflare identifié, tester les scénarios d’agenda et la collecte hors production, puis relire sur téléphone et au clavier. |
+| 4 · Préparer la mise en ligne | 4.3–4.6 | Répéter la bascule, la promotion du paquet relu et la reprise. Livrer les scripts et le skill de publication. Après réception du logo, générer et revoir le candidat final avant promotion explicite. |
+
+Le bloc de soutien (3.3) avance en parallèle selon les validations de son texte et de ses destinations.
 
 ## Epic 1: Préparer une sortie avec Linktree
 
@@ -104,6 +117,7 @@ Comme visiteur, je veux comprendre si aucune date est annoncée ou si l’agenda
 
 Comme personne qui cherche une sortie au Pays basque, je veux identifier les spectacles de théâtre d’improvisation de La Malice et trouver les prochaines dates.
 
+- Reprendre les métadonnées et les formulations SEO du commit `0d003ac` dans le gabarit issu de la dernière preview. Comparer les textes et préserver les choix éditoriaux récents.
 - Relire les titres, descriptions et textes visibles de l’accueil, de l’agenda et de la page des formats. Employer les termes « sortie », « spectacle », « théâtre d’improvisation » et « Pays basque » là où ils décrivent la page. Mentionner Bayonne, Biarritz et Anglet selon les dates et lieux attestés.
 - Vérifier les balises et l’éligibilité à l’indexation de l’artefact destiné à la production, ainsi que l’en-tête `X-Robots-Tag: noindex` sur l’aperçu. Vérifier l’indexation dans Search Console après publication.
 
@@ -137,12 +151,14 @@ Comme organisateur ou intervenant, je veux identifier l’action qui correspond 
 - Sur téléphone et au clavier, repérer deux actions distinctes inspirées des formulations d’Émilie, « Vous voulez nous inviter ? La Malice se déplace » et « Vous animez des stages d’impro ? La Malice a soif d’apprendre ».
 - Vérifier que le contact reçoit les deux types de demandes et que leur suivi est attribué. Émilie relit les libellés et les emplacements.
 
-### Story 2.5: Illustrer les quatre formats de spectacle
+### Story 2.5: Illustrer les formats de spectacle
 
-Comme Alex, je veux voir une photo représentative de chaque format pour comprendre son ambiance avant de programmer La Malice. S’appuie sur la 2.1 et la maquette de la 4.7. À présenter dans le candidat de revue 4.1.
+Comme Alex, je veux voir une photo représentative de chaque format pour comprendre son ambiance avant de programmer La Malice. S’appuie sur la 2.1 et la maquette de la 4.7. Les trois photos et les galeries existent en revue privée. Reprendre le rendu dans le candidat 4.1 et intégrer au build uniquement les médias autorisés.
 
-- Dans « Quel format pour votre salle ? », tester une photo entre le titre et la description de chaque carte (cabaret, catch, match et format long), dans un même aperçu sur téléphone et ordinateur.
-- Examiner en première sélection Apérock 2023 pour le cabaret, le duo CCAS 2023 comme piste pour le catch, le jeu physique du match de mai 2023 pour le match et le visuel Promo 2006 de Festibask pour illustrer le format long avec Retrouvailles. Nicolas confirme le format représenté et le rapprochement Promo 2006–Retrouvailles. Remplacer les pistes qui ne peuvent pas être confirmées.
+- Dans « Nos formats favoris », tester une photo entre le titre et la description de chacune des trois cartes (cabaret, match et format long), dans un même aperçu sur téléphone et ordinateur. Décrire brièvement le déroulement de chaque format.
+- Examiner en première sélection Apérock 2023 pour le cabaret et le jeu physique du match de mai 2023 pour le match. Nicolas confirme le format représenté. Remplacer les pistes qui ne peuvent pas être confirmées.
+- Patrice retire le catch du comparatif. Le duo CCAS et DOM06062.JPG avaient été écartés lors de la recherche de visuels.
+- Pour le format long, utiliser [Commis-14.jpg](https://drive.google.com/file/d/1gpiy6D3n50To-cgfd-xQobURYx3dG1fj/view), photo de comédiens en jeu et en tenue civile retenue par Patrice pour la maquette. Confirmer le spectacle avant toute légende nominative.
 - Comparer cadrages et lisibilité des cartes avec Doudou et Émilie. Renseigner les textes alternatifs, les crédits et les autorisations des photos retenues avant publication.
 
 ## Epic 3: Suivre la troupe et participer
@@ -172,7 +188,8 @@ Comme personne qui souhaite soutenir La Malice, je veux comprendre à quoi sert 
 
 Comme improvisateur, je veux comprendre l’usage de chaque outil pour ouvrir celui qui correspond à mon besoin. **CAP-6 · FR-10 · AD-4.**
 
-- Une fois les destinations vérifiées, Matchpoint est présenté comme un tableau d’affichage installable pour les matchs. HatCast dispose d’une description et d’un lien de présentation publique confirmé par Patrice.
+- La rubrique Ressources de la dernière preview contient déjà les deux textes et les deux liens publics vérifiés. Reprendre cette rubrique dans le gabarit versionné et vérifier sa présence dans le build.
+- Matchpoint est présenté comme un tableau d’affichage installable pour les matchs. HatCast dispose d’une description et d’un lien de présentation publique confirmé par Patrice.
 - Vérifier chaque destination sans accès interne. La publication du lien de présentation HatCast est indépendante du raccordement de l’agenda.
 
 ### Story 3.5: Découvrir Festibask’impro depuis l’accueil
@@ -218,7 +235,7 @@ Comme membre de l’équipe, je veux revoir la direction visuelle et les photos 
 
 ### Story 4.1: Examiner un candidat isolé et identifiable
 
-La revue du candidat s’appuie sur l’aperçu commun issu de la story 4.7.
+La revue du candidat s’appuie sur l’aperçu commun issu de la story 4.7 et le gabarit réconcilié. Une archive est le paquet de fichiers générés, notamment le HTML, les images et les autres fichiers publics. Revoir ce paquet en aperçu avant sa promotion. Vérifier la réinjection des dates et des actualités dans les emplacements du gabarit.
 
 Comme relectrice, je veux ouvrir un aperçu fidèle à un build pour approuver des fichiers identifiés. **CAP-1 à CAP-6 · AD-4, AD-5.**
 
@@ -230,7 +247,7 @@ Comme relectrice, je veux ouvrir un aperçu fidèle à un build pour approuver d
 
 Comme responsable de l’agenda, je veux que les changements soient détectés régulièrement sans intervention courante de Patrice. **CAP-2 · FR-03, FR-04 · AD-1, AD-2, AD-5.** S’appuie sur 1.2–1.3. Vérification possible hors production.
 
-- Simuler le passage de la collecte amont du Mac au runner hébergé avec la cadence proposée de six heures. Réutiliser le flux Linktree et le générateur existant. Le navigateur reçoit l’agenda complet dans le HTML et peut le lire sans requête JSON.
+- Reprendre la collecte Mac et le déclenchement sur changement déjà en service. Vérifier hors production le passage prévu au runner hébergé avec la cadence proposée de six heures, en réutilisant le flux Linktree et le générateur existant. Le navigateur reçoit l’agenda complet dans le HTML et peut le lire sans requête JSON.
 - À résultat normalisé et état publiable identiques à ceux du dernier état publié avec succès, le job termine sans appel IA, génération ou déploiement. Une observation calculée lors d’un déploiement en échec ne devient pas la référence de ce contrôle. Un retrait, la fin locale, une indisponibilité constatée ou un succès après panne modifient l’état publiable lorsque leur effet change la vue.
 - En exercice, relever détection, propagation, retrait et reprise, caches inclus, sur les éléments modifiés. Le branchement de la publication périodique dépend de 4.3–4.4 et sa reprise en exploitation de 4.6.
 
@@ -270,13 +287,17 @@ Comme responsable de suivi, je veux distinguer une panne de source d’un échec
 
 ### Story 5.1: Vérifier le circuit des dates publiques HatCast
 
+L’API de production est en service. Le 7 décembre, la route publique a répondu HTTP 200 avec une liste vide. Reprendre la validation au premier cas de date publique réelle autorisée, puis constater son retrait.
+
 Comme responsable éditorial, je veux établir qui publie et retire une date, et quels champs peuvent sortir de HatCast, pour préparer son activation. **CAP-2 · FR-03, NFR-02, NFR-03 · AD-1, AD-4, AD-5.**
 
-- Patrice vérifie l’accès, les données et la faisabilité avec Nicolas et les responsables. Sur des données autorisées, montrer que le contrôle public/privé existant retire une date du flux tout en la conservant en interne. Vérifier les seuls champs publics consommés et les droits. Utiliser des exemples de l’Aperock si disponibles.
+- Patrice vérifie le contrat consommé et les données publiques avec Nicolas et les responsables. Sur des données autorisées, montrer que le contrôle public/privé existant retire une date du flux tout en la conservant en interne. Vérifier les seuls champs publics consommés et les droits. Utiliser des exemples de l’Aperock si disponibles.
 - Consigner avec Nicolas et Émilie les rôles de saisie, de confirmation du statut, d’ajout du lien et de retrait coordonné. Le geste de Nicolas et le lien facultatif restent une orientation avec accord de principe. Nommer un responsable d’incident et son relais.
 - À partir des données réelles, faire approuver les règles de correspondance, la complétude, le traitement des statuts de réservation manquants et l’autorité sur l’heure de fin d’une carte fusionnée. Ces conclusions conditionnent 5.2 et la revue d’activation.
 
 ### Story 5.2: Rapprocher les dates publiques des deux sources
+
+Le prototype a validé le rapprochement en aperçu local. Porter son lecteur et sa fusion dans le générateur actuel en conservant la projection Linktree, la génération Instagram et les contrôles de publication. Vérifier le contrat réel pour les liens et l’heure de fin.
 
 Comme visiteur, je veux retrouver les spectacles HatCast absents de Linktree et réserver la bonne séance. **CAP-1, CAP-2 · FR-01 à FR-04 · AD-1 à AD-4.** Dépend de 1.2–1.3 et des règles confirmées en 5.1.
 
