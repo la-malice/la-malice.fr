@@ -40,6 +40,8 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory "$review/site"
 
 Utiliser le commit retenu à la place du nom de branche si nécessaire. Examiner l’inventaire de `site` et vérifier que les diagnostics restent dans `staging`. Dans le navigateur, tester la page, les liens, le clavier, les formats mobile et bureau et la route festival. Pour les évolutions suivantes, faire relire la prévisualisation, appliquer les corrections et tracer les validations nécessaires. Un test local ne remplace pas leur contrôle sur téléphone.
 
+Pour la recette à deux sources, ajouter `--hatcast-origine https://hatcast.app` à la commande Python avant de copier le HTML. Cette option lit uniquement l’agenda public de La Malice. Le workflow Pages actuel ne l’active pas. Si une source est indisponible, les dates de l’autre restent visibles. Si seule une source vide répond, le site affiche le message d’agenda vide. Si aucune source ne répond, la rubrique des dates et ses raccourcis sont retirés. Vérifier les dates et les liens retenus avant toute demande d’activation.
+
 Après autorisation, suivre `docs/WORKFLOW.md` pour intégrer et publier depuis `main`. Un lancement manuel sur une autre branche ne doit pas déployer. Contrôler le résultat dans GitHub Actions, puis le domaine et HTTPS, la page réellement servie, ses liens et la route festival. Ne pas modifier le domaine sans vérification et décision.
 
 ## Retour arrière

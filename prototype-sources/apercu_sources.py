@@ -6,11 +6,12 @@ import html
 import json
 import os
 import re
+import sys
 import urllib.request
 import unicodedata
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit
-from zoneinfo import ZoneInfo
+from agenda_hatcast import PARIS, fusionner, lire_agenda
 
 # Horaire lu sur l’affiche Instagram et rattaché à cette représentation précise.
 POSTER_CONFIRMATIONS = {
@@ -53,7 +54,6 @@ def validated_image(image):
 
 MONTHS = 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split()
 WEEKDAYS = 'lundi mardi mercredi jeudi vendredi samedi dimanche'.split()
-PARIS = ZoneInfo('Europe/Paris')
 TEXT_FIELDS = ('titre', 'format', 'salle', 'ville', 'adresse', 'prix')
 EXTRACTION_FIELDS = ('categorie', *TEXT_FIELDS, 'date', 'heure', 'heure_fin')
 
@@ -300,6 +300,8 @@ def extract_event(event):
 
 
 def event_end(card):
+    if card.get('fin_hatcast') is not None:
+        return card['fin_hatcast']
     if not card['date'] or card['date'].startswith('--'):
         return None
     day = datetime.date.fromisoformat(card['date'])
@@ -313,7 +315,7 @@ def event_end(card):
     return datetime.datetime.combine(day, end, PARIS).astimezone(datetime.timezone.utc)
 
 
-def project_events(events, now):
+def project_events(events, now, hatcast=()):
     cards, review = [], []
     for event in events:
         if not published(event):
@@ -322,9 +324,10 @@ def project_events(events, now):
         if uncertain:
             review.append(uncertain)
         if card:
-            end = event_end(card)
-            if end is None or now < end:
-                cards.append(card)
+            cards.append(card)
+    if hatcast:
+        cards = fusionner(cards, hatcast, normalized)
+    cards = [card for card in cards if (end := event_end(card)) is None or now < end]
     cards.sort(key=lambda card: (
         not card['date'] or card['date'].startswith('--'),
         card['date'] or '~',
@@ -347,8 +350,8 @@ def render_event(card):
         map_url = f'https://www.google.com/maps/search/?api=1&{query}'
         map_line = (f'<p class="event-address">{esc(card["adresse"])} '
                     f'<a href="{esc(map_url)}">Voir le plan</a></p>')
-    image = card['image']
-    thumbnail = (f'<img class="event-thumbnail" src="{image}" alt="" '
+    image = card.get('vignette_hatcast') or card['image']
+    thumbnail = (f'<img class="event-thumbnail" src="{esc(image)}" alt="" '
                  'width="96" height="96" loading="lazy">') if image else ''
     date_label = format_event_date(card)
     date_line = f'<p class="event-date">{esc(date_label)}</p>' if date_label else ''
@@ -416,20 +419,29 @@ def remove_agenda(template):
     return re.sub(link, '', template, flags=re.S)
 
 
-def render(data, template, output, *, now=None):
+def render(data, template, output, *, now=None, hatcast=None):
     now = datetime.datetime.now(datetime.timezone.utc) if now is None else now
     if now.utcoffset() is None:
         raise ValueError('Horloge de génération sans fuseau')
     now = now.astimezone(datetime.timezone.utc)
     esc = html.escape
     links = latest_linktree_events(data)
-    if links is None:
+    agenda_disponible = links is not None or hatcast is not None
+    if agenda_disponible:
+        public_cards = [
+            {**card, 'lien_reservation': public_url(card['lien_reservation']),
+             'vignette_hatcast': public_url(card['vignette_hatcast'])}
+            for card in (hatcast or [])
+        ]
+        cards, review = project_events(links or [], now, public_cards)
+    else:
         template = remove_agenda(template)
         cards, review = [], []
-    else:
-        cards, review = project_events(links, now)
     events = [render_event(card) for card in cards]
-    extracted = [{key: value for key, value in card.items() if key != 'image'} for card in cards]
+    extracted = [
+        {key: value for key, value in card.items() if key not in ('image', 'fin_hatcast')}
+        for card in cards
+    ]
     posts = []
     for post in data['instagram'][:3]:
         if isinstance(post, str):
@@ -446,7 +458,7 @@ def render(data, template, output, *, now=None):
                      f'<div class="post-content"><h3>{esc(card["titre"] or "Publication Instagram")}</h3>'
                      f'<p>Publication du {publication}</p></div></a></article>')
     replacements = {}
-    if links is not None:
+    if agenda_disponible:
         replacements['event'] = events or [
             '<p>Pas de spectacle annoncé pour le moment. '
             '<a href="https://www.instagram.com/lamaliceimprovise/">Suivre La Malice sur Instagram</a></p>'
@@ -474,5 +486,12 @@ if __name__ == '__main__':
     args = argparse.ArgumentParser()
     for name in ('data', 'template', 'output'):
         args.add_argument(name, type=Path)
+    args.add_argument('--hatcast-origine', help='Origine HTTPS de l’API publique HatCast (recette)')
     config = args.parse_args()
-    render(json.loads(config.data.read_text()), config.template.read_text(), config.output)
+    hatcast = None
+    if config.hatcast_origine:
+        try:
+            hatcast = lire_agenda(config.hatcast_origine)
+        except (OSError, ValueError, OverflowError) as error:
+            print(f'Agenda HatCast indisponible : {type(error).__name__}', file=sys.stderr)
+    render(json.loads(config.data.read_text()), config.template.read_text(), config.output, hatcast=hatcast)
