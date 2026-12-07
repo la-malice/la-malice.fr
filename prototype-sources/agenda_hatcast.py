@@ -8,6 +8,14 @@ from zoneinfo import ZoneInfo
 
 PARIS = ZoneInfo('Europe/Paris')
 CHEMIN = '/v1/public/troupes/la-malice/agenda'
+# Correspondances éditoriales vérifiées pour les deux matchs de la recette.
+LIENS_LINKTREE_CONFIRMES = {
+    '4e461db9-6df8-4795-81f7-24275ff9447f':
+        'https://www.helloasso.com/associations/arteateou/evenements/match-cambo-12-decembre-26',
+    '3c1a0b4a-0525-4c27-aa00-c60088968d03':
+        'https://www.helloasso.com/associations/arteateou/evenements/match-cambo-12-decembre-26-2',
+}
+
 
 
 def instant(value):
@@ -50,6 +58,7 @@ def lire_agenda(origine, ouvrir=urlopen):
             ):
                 raise ValueError('Horaire public HatCast invalide')
             carte = dict(
+                id_hatcast=evenement['id'],
                 titre=evenement['title'].strip(), description=evenement['description'].strip(),
                 salle=evenement['location'].strip(), date=debut.date().isoformat(),
                 heure=debut.strftime('%H:%M'), heure_fin=None, fin_hatcast=fin,
@@ -81,22 +90,39 @@ def fusionner(linktree, hatcast, normaliser):
     liens = indexer(linktree)
     publics = indexer(hatcast)
     cartes = list(linktree)
-    rapproches = set()
+    rapprochees = set()
+    liens_rapproches = set()
+
+    def rapprocher(position, candidat):
+        public, lien = hatcast[position], linktree[candidat]
+        cartes[candidat] = {
+            **public,
+            'lien_reservation': public['lien_reservation'] or lien['lien_reservation'],
+        }
+        rapprochees.add(position)
+        liens_rapproches.add(candidat)
+
+    for position, public in enumerate(hatcast):
+        url = LIENS_LINKTREE_CONFIRMES.get(public.get('id_hatcast'))
+        if not url:
+            continue
+        candidats = [i for i, lien in enumerate(linktree) if lien['lien_reservation'] == url]
+        if len(candidats) == 1 and candidats[0] not in liens_rapproches:
+            rapprocher(position, candidats[0])
+
     for cle, positions in publics.items():
         candidats = liens.get(cle, [])
         if len(positions) != 1 or len(candidats) != 1:
             continue
         position, candidat = positions[0], candidats[0]
+        if position in rapprochees or candidat in liens_rapproches:
+            continue
         public, lien = hatcast[position], linktree[candidat]
         salle = normaliser(lien['salle'] or '')
         lieu = normaliser(public['salle'])
         ville = normaliser(lien['ville'] or '')
         if any(partie and f' {partie} ' not in f' {lieu} ' for partie in (salle, ville)):
             continue
-        cartes[candidat] = {
-            **public,
-            'lien_reservation': public['lien_reservation'] or lien['lien_reservation'],
-        }
-        rapproches.add(position)
-    cartes.extend(carte for position, carte in enumerate(hatcast) if position not in rapproches)
+        rapprocher(position, candidat)
+    cartes.extend(carte for position, carte in enumerate(hatcast) if position not in rapprochees)
     return cartes

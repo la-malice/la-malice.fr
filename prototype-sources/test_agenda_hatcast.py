@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from agenda_hatcast import lire_agenda
+from agenda_hatcast import LIENS_LINKTREE_CONFIRMES, lire_agenda
 from apercu_sources import render
 
 
@@ -92,6 +92,19 @@ class HatcastTest(unittest.TestCase):
                 self.assertEqual(len(cards), 1)
                 self.assertEqual(cards[0]['description'], 'Scénario fictif.')
                 self.assertIn(f'href="{booking or BOOKING}">Réserver', page)
+
+    def test_confirmed_match_uses_hatcast_despite_different_fields(self):
+        identifier, old_url = next(iter(LIENS_LINKTREE_CONFIRMES.items()))
+        link = {'titre': 'Match de recette — 12 décembre 2026 à 20h30', 'url': old_url}
+        items, _ = read_pages({'events': [fixture(
+            identifier, title='Titre HatCast', location='Salle HatCast',
+            startsAt='2026-12-12T20:00:00+01:00', bookingUrl=BOOKING,
+        )]})
+        _, cards = self.generate(True, items, links=[link])
+        self.assertEqual(len(cards), 1)
+        self.assertEqual((cards[0]['titre'], cards[0]['heure'], cards[0]['salle'],
+                          cards[0]['lien_reservation']),
+                         ('Titre HatCast', '20:00', 'Salle HatCast', BOOKING))
 
     def test_distinct_sessions_keep_own_links(self):
         items, _ = read_pages({'events': [
