@@ -4,7 +4,7 @@
 
 ## Préparer les contenus
 
-Dans `index.html`, les commentaires `DATES`, `ACTUALITÉS`, `MÉDIAS` et `CONTACT` repèrent les zones du gabarit. Faire relire les textes et confirmer les droits, crédits et coordonnées avant publication. Les visuels locaux du gabarit servent de repli. Dans ce gabarit, indiquer le titre, la date et le lieu des spectacles confirmés. Ajouter la réservation si elle existe. Retirer les dates passées et conserver le message et les liens sociaux quand l’agenda est vide.
+Dans `index.html`, faire relire les textes et confirmer les droits, crédits et coordonnées avant publication. Les visuels locaux du gabarit servent de repli. Publier et corriger les annonces de spectacles dans Linktree, puis laisser le collecteur alimenter la branche `data/sources-sociales`. Le générateur utilise ces données pour afficher les spectacles à venir et leurs liens de réservation lorsqu’ils sont fournis. En l’absence de date éligible, il affiche un message et un lien Instagram. Si la dernière observation signale une indisponibilité de Linktree, il retire l’agenda et ses raccourcis.
 
 ## Relais des publications Instagram
 
@@ -26,7 +26,19 @@ Chaque nouveau fichier public doit être ajouté explicitement à la liste `file
 
 ## Vérifier et publier
 
-Depuis le worktree du sujet, lancer `scripts/build-pages.sh /tmp/la-malice-pages-review` avec un chemin de sortie inexistant. Examiner l’inventaire, servir ce dossier localement (par exemple `python3 -m http.server 8000 --directory /tmp/la-malice-pages-review`) et tester la page, les liens, le clavier, les formats mobile et bureau et la route festival. Pour les évolutions suivantes, faire relire la prévisualisation, appliquer les corrections et tracer les validations nécessaires. Un test local ne remplace pas leur contrôle sur téléphone.
+Depuis le worktree du sujet, utiliser une révision identifiée de `data/sources-sociales` et les mêmes étapes que GitHub Pages. Le générateur utilise `OPENAI_API_KEY` et `OPENAI_MODEL` pour extraire les cartes.
+
+```bash
+review="$(mktemp -d)"
+git show origin/data/sources-sociales:sources.json > "$review/sources.json"
+mkdir "$review/staging"
+scripts/build-pages.sh "$review/site"
+python3 prototype-sources/apercu_sources.py "$review/sources.json" index.html "$review/staging/index.html"
+cp "$review/staging/index.html" "$review/site/index.html"
+python3 -m http.server 8000 --bind 127.0.0.1 --directory "$review/site"
+```
+
+Utiliser le commit retenu à la place du nom de branche si nécessaire. Examiner l’inventaire de `site` et vérifier que les diagnostics restent dans `staging`. Dans le navigateur, tester la page, les liens, le clavier, les formats mobile et bureau et la route festival. Pour les évolutions suivantes, faire relire la prévisualisation, appliquer les corrections et tracer les validations nécessaires. Un test local ne remplace pas leur contrôle sur téléphone.
 
 Après autorisation, suivre `docs/WORKFLOW.md` pour intégrer et publier depuis `main`. Un lancement manuel sur une autre branche ne doit pas déployer. Contrôler le résultat dans GitHub Actions, puis le domaine et HTTPS, la page réellement servie, ses liens et la route festival. Ne pas modifier le domaine sans vérification et décision.
 

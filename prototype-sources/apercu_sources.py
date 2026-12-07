@@ -421,19 +421,6 @@ def render(data, template, output, *, now=None):
     if now.utcoffset() is None:
         raise ValueError('Horloge de génération sans fuseau')
     now = now.astimezone(datetime.timezone.utc)
-    template = template.replace('</head>', """<style>
-      .events { align-items: start; }
-      .event-heading { display: flex; align-items: center; gap: clamp(.75rem, 3vw, 1rem); }
-      .event-heading img { flex: none; width: clamp(3.5rem, 16vw, 5rem); height: auto;
-        aspect-ratio: 1; object-fit: cover; border-radius: .6rem; }
-      .event-heading h3 { margin-top: .25rem; overflow-wrap: anywhere; }
-      .event-heading .event-date { letter-spacing: .035em; }
-      .event-actions { display: flow-root; width: 100%; }
-      .event-actions .button { float: left; margin: 0 .85rem 0 0; }
-      .event-details summary { overflow: hidden; width: fit-content; padding: .55rem 0; cursor: pointer;
-        color: #9bdcff; font-size: .9rem; text-decoration: underline; }
-      .event-details .event-description { clear: both; padding-top: .65rem; white-space: pre-line; }
-    </style></head>""", 1)
     esc = html.escape
     links = latest_linktree_events(data)
     if links is None:

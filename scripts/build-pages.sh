@@ -11,6 +11,7 @@ files=(index.html favicon.png festival-impro-malice-2026.html CNAME .nojekyll as
   assets/img/accueil-essai.webp
   assets/img/accueil-briscous.webp
   assets/img/troupe-capbreton.webp
+  assets/img/logo-festibask.avif
   assets/img/instagram/agenda-13-novembre-2026.jpg
   assets/img/instagram/retrouvailles-24-octobre-2026.jpg
   assets/img/instagram/retrouvailles-11-novembre-2026.jpg)

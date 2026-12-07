@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Découvrez La Malice, troupe de théâtre d’improvisation amateur sur la Côte basque : spectacles, matchs d’impro et actualités.">
-  <title>La Malice — théâtre d’improvisation sur la Côte basque</title>
+  <meta name="description" content="Une idée de sortie au Pays basque ? Retrouvez les prochaines dates des spectacles de théâtre d’improvisation de La Malice : matchs, cabarets et formats longs.">
+  <title>La Malice | Spectacles d’improvisation au Pays basque</title>
   <link rel="canonical" href="https://www.la-malice.fr/">
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="La Malice">
-  <meta property="og:title" content="La Malice — théâtre d’improvisation sur la Côte basque">
-  <meta property="og:description" content="Découvrez La Malice, troupe de théâtre d’improvisation amateur sur la Côte basque : spectacles, matchs d’impro et actualités.">
+  <meta property="og:title" content="La Malice | Spectacles d’improvisation au Pays basque">
+  <meta property="og:description" content="Une idée de sortie au Pays basque ? Retrouvez les prochaines dates des spectacles de théâtre d’improvisation de La Malice : matchs, cabarets et formats longs.">
   <meta property="og:url" content="https://www.la-malice.fr/">
-  <meta property="og:image" content="https://www.la-malice.fr/assets/img/accueil-essai.webp">
-  <meta property="og:image:alt" content="Des membres de La Malice en jeu sur scène.">
+  <meta property="og:image" content="https://www.la-malice.fr/assets/img/accueil-briscous.webp">
+  <meta property="og:image:alt" content="Trois membres de La Malice jouent ensemble sur la scène de Briscous.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700;800&amp;family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;display=swap">
   <style>
@@ -46,22 +46,15 @@
     :is(#dates, #presentation, #programmer):focus-visible h2 { outline: 3px solid #ffe38d; outline-offset: 4px; }
     .button:hover { background: #dcf3ff; }
     section { padding: clamp(3rem, 7vw, 6rem) 0; scroll-margin-top: 1rem; }
-    section:nth-child(even) { background: #10243b; }
     h2 { font-size: clamp(2rem, 4vw, 3.2rem); margin: .3em 0 .7em; letter-spacing: -.03em; }
     h3 { font-size: 1.35rem; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1.5rem; }
-    .formats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+    .formats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
     .format h3 { margin-top: 0; }
-    .format dl { margin-bottom: 0; }
-    .format dt { font-weight: 700; }
-    .format dd { margin: 0; color: #d4e2ef; }
-    .format dd + dt { margin-top: .75rem; }
-    .format h4 { margin: 1.25rem 0 .45rem; }
-    .format ul { margin: 0; padding-inline-start: 1.25rem; }
     .copy { max-width: 46rem; color: #d4e2ef; }
     .panel { border: 1px solid #49647d; border-radius: .8rem; padding: 1.5rem; background: #112b46; }
     .panel p:last-child { margin-bottom: 0; }
-    #festibask-impro { margin-top: 1.5rem; }
+    #festibask-impro { margin-top: clamp(2.75rem, 6vw, 4.5rem); }
     #festibask-impro h3 { margin-top: 0; }
     .events { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
     .event { display: flex; flex-direction: column; align-items: flex-start; gap: .8rem; }
@@ -117,7 +110,7 @@
     }
     .hero-layout { gap: clamp(2.5rem, 5vw, 4rem); }
     .eyebrow, .event-date { color: #62369c; }
-    .lead, .copy, .event-place, .format dd { color: #534264; }
+    .lead, .copy, .event-place { color: #534264; }
     h1, h2 { font-weight: 900; letter-spacing: -.055em; text-wrap: balance; }
     h1 { line-height: .96; text-transform: uppercase; }
     .hero-photo, .troupe-photo {
@@ -139,7 +132,9 @@
     .troupe-photo { max-width: 34rem; }
     @media (min-width: 760px) {
       .troupe-intro { grid-template-columns: 1fr 1fr; }
-      #presentation .grid > div { grid-column: 1 / -1; }
+      .troupe-participation { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .troupe-participation > div { display: flex; flex-direction: column; }
+      .troupe-participation > div > :last-child { margin-top: auto; }
     }
     .button {
       border: 2px solid currentColor;
@@ -148,19 +143,39 @@
       color: var(--ink);
     }
     .button:hover { background: #ffe177; }
-    section:nth-child(even) { background: #f5eeff; }
-    #actualites { background: linear-gradient(155deg, #fffaf0 40%, #ffe6f4); }
-    #programmer {
-      background: radial-gradient(ellipse at 92% 18%, #dff8ff, transparent 55%), #fff2df;
+    .invitation-action { text-align: center; }
+    .button-invite { background: #e7d5ff; }
+    .button-invite:hover { background: #dcc3ff; }
+    .button-secondary { background: transparent; color: #522781; }
+    .button-secondary:hover { background: #f4eeff; }
+    .spectator-info { background: #f3edfa; padding: clamp(3rem, 7vw, 6rem) 0; }
+    #dates { padding: 0; background: transparent; }
+    #actualites { background: #f9edf7; }
+    #programmer { background: #fffaf0; }
+    @media (min-width: 1000px) {
+      #programmer > .container { width: min(1280px, calc(100% - 3.5rem)); }
+      #programmer > .container > .copy,
+      #programmer .creations-section > .copy { max-width: none; }
+      #programmer .format { padding-inline: clamp(1rem, 1.5vw, 1.25rem); }
     }
-    #contact { background: #f4e9ff; }
+    #presentation { background: #f3edfa; }
+    #ressources { background: #edf6fa; }
+    .resources-grid { display: grid; gap: clamp(1.5rem, 5vw, 4rem); }
+    .resources-grid h3 { margin-top: 0; }
+    .footer-layout { display: grid; gap: 1.25rem 2rem; }
+    .footer-layout p, .footer-layout .links { margin: 0; }
+    .footer-links { display: grid; gap: .55rem; }
+    .footer-links h2 { margin: 0; font-size: 1rem; letter-spacing: normal; }
+    @media (min-width: 760px) {
+      .resources-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-layout { grid-template-columns: 1fr auto; align-items: start; }
+    }
     .panel {
       border: 0;
       border-radius: 1.9rem .9rem 2.45rem 1.05rem;
       background: #fffdf9;
       box-shadow: 0 .45rem 1.3rem #38236319;
     }
-    #dates { background: #f3edfa; }
     .post-content { color: var(--ink); }
     :is(#dates, #presentation, #programmer):focus-visible h2 { outline-color: #5836ad; }
     :root {
@@ -178,15 +193,14 @@
     h1 { font-size: clamp(2.6rem, 6vw, 5.4rem); max-width: 13ch; }
     h1 span { color: var(--title-accent); }
     h2 { font-size: clamp(2rem, 4vw, 3.3rem); }
-    .dates-heading {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) clamp(4.5rem, 17vw, 8rem);
-      align-items: center;
-      gap: .75rem;
-    }
     .fizz {
-      position: relative;
-      height: clamp(6.5rem, 15vw, 9.5rem);
+      position: absolute;
+      right: -.3rem;
+      bottom: -.85rem;
+      z-index: 1;
+      width: clamp(3.9rem, 11vw, 6.4rem);
+      height: clamp(5rem, 13vw, 7.3rem);
+      pointer-events: none;
     }
     .fizz-glass {
       position: absolute;
@@ -194,7 +208,7 @@
       border: 2px solid #553680;
       border-top-color: transparent;
       border-radius: 12% 12% 28% 28%;
-      background: #ffffff70;
+      background: #fffaf0e8;
     }
     .fizz-glass::before {
       content: "";
@@ -213,15 +227,33 @@
     }
     .fizz-tablet {
       position: absolute;
-      left: 36%;
+      left: 28%;
       bottom: 11%;
-      width: 28%;
-      height: 14%;
+      width: 44%;
+      height: 15%;
       rotate: -13deg;
-      border: 2px solid #553680;
+      border: 1px solid #131218;
+      border-radius: 50% / 34%;
+      background: #17161c;
+      box-shadow: 0 1px 1px #21142c45;
+    }
+    .fizz-tablet::before {
+      content: "";
+      position: absolute;
+      inset: -1px -1px 39%;
+      border: 1px solid #131218;
+      border-bottom-color: #747178;
       border-radius: 50%;
-      background: #fffaf0;
-      box-shadow: 0 2px 0 #553680;
+      background: #35343b;
+    }
+    .fizz-tablet span {
+      position: absolute;
+      inset: auto 0 0;
+      color: #fffaf0;
+      font: 800 clamp(.28rem, .69vw, .44rem)/1 system-ui, sans-serif;
+      letter-spacing: .035em;
+      text-align: center;
+      white-space: nowrap;
     }
     .fizz-bubble {
       position: absolute;
@@ -261,7 +293,10 @@
 
     .hero-image { position: relative; margin: 0; justify-self: end; width: min(100%, 32rem); }
     .hero-photo { border-radius: 2rem .8rem 2.5rem 1rem; rotate: -2deg; }
-    @media (max-width: 760px) { .hero-image { justify-self: start; } }
+    @media (max-width: 760px) {
+      .hero-actions { display: none; }
+      .hero-image { justify-self: start; }
+    }
     .sparkle { position: absolute; z-index: 1; pointer-events: none; line-height: 1; }
     .sparkle-large {
       right: -.2rem;
@@ -289,21 +324,20 @@
     .event:nth-child(even) .event-date {
       background: linear-gradient(110deg, #f7cce8 50%, #ffe7f5 50%);
     }
-    .format:nth-child(4n + 1) { border-radius: 2.5rem 1rem 2.2rem 1.4rem; }
-    .format:nth-child(4n + 2) { border-radius: .85rem 2.8rem 1.4rem 2.2rem; background: #edfbff; }
-    .format:nth-child(4n + 3) { border-radius: 1.2rem 2.2rem 2.8rem .9rem; background: #fff0f8; }
-    .format:nth-child(4n) { border-radius: 2.8rem 1.4rem .9rem 2.2rem; background: #f4eeff; }
+    .format:nth-child(1) { border-radius: 2.5rem 1rem 2.2rem 1.4rem; }
+    .format:nth-child(2) { border-radius: 1.2rem 2.2rem 2.8rem .9rem; background: #fff0f8; }
+    .format:nth-child(3) { border-radius: 2.8rem 1.4rem .9rem 2.2rem; background: #f4eeff; }
     .post:nth-child(even) { border-radius: .8rem 2.4rem 1.2rem 2rem; }
     .post-media { border-bottom: 4px solid var(--pink); }
 
     .event, .post, .format { border: 1px solid #d5bee9; }
     .event:nth-child(even) { border-color: #e2b9d6; }
     @media (prefers-reduced-motion: no-preference) {
-      :is(.sparkle, .event, .post, .format) {
+      :is(.sparkle, .event, .post, .format, .creation) {
         translate: 0 var(--scroll-shift, 0px);
         rotate: var(--scroll-tilt, 0deg);
       }
-      :is(.event, .post, .format):focus-within { translate: none; rotate: none; }
+      :is(.event, .post, .format, .creation):focus-within { translate: none; rotate: none; }
       .sparkle { animation: sparkle-in .7s ease-out both; }
       .sparkle-small { animation-delay: .18s; }
       @keyframes sparkle-in {
@@ -311,12 +345,21 @@
         to { scale: 1; opacity: 1; }
       }
     }
-    .reviews-panel:has(#extraits-avis:not([hidden])) {
-      padding: 0;
-      background: transparent;
-      box-shadow: none;
+    #avis-spectateurs {
+      margin-top: clamp(1.25rem, 3vw, 2rem);
+      padding: 1rem 0 0;
+      border-top: 1px solid #d5bee9;
     }
-    .reviews-panel:has(#extraits-avis:not([hidden])) h2 { margin-bottom: .6rem; }
+    #avis-spectateurs:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+    #titre-avis-spectateurs {
+      margin: 0 0 .75rem;
+      font-size: 1.35rem;
+      text-wrap: wrap;
+    }
+    #avis-spectateurs:has(#extraits-avis[hidden]) #titre-avis-spectateurs { display: none; }
+    .avis-action { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; }
+    .avis-action p { margin: 0; }
+    .avis-action a { color: #522781; font-weight: 750; text-underline-offset: .15em; }
     #extraits-avis { margin-bottom: 1.4rem; }
     .review-preview-label {
       margin: 0 0 1.15rem;
@@ -412,13 +455,20 @@
       .review-position { font-size: .85rem; font-variant-numeric: tabular-nums; }
     }
     #festibask-impro {
-      padding: clamp(1.3rem, 3.5vw, 2.5rem);
-      background: radial-gradient(ellipse at 98% 0%, #59338a, transparent 57%),
-        radial-gradient(ellipse at 0% 100%, #2f3974, transparent 65%), #241640;
+      display: grid;
+      gap: .75rem 1.5rem;
+      align-items: center;
+      padding: clamp(1rem, 2.5vw, 1.75rem);
+      background: #2e1d4b;
       color: #fffaf0;
     }
     #festibask-impro h3, #festibask-impro .copy { color: inherit; }
-    #festibask-impro .button:focus-visible { outline-color: #ffe38d; }
+    .festival-logo { display: block; width: min(100%, 10rem); height: auto; }
+    .festival-link { color: #ffe1fa; font-weight: 750; text-underline-offset: .15em; }
+    .festival-link:focus-visible { outline-color: #ffe38d; }
+    @media (min-width: 600px) {
+      #festibask-impro { grid-template-columns: minmax(7rem, 10rem) 1fr; }
+    }
     .format-heading {
       display: flex;
       justify-content: space-between;
@@ -448,23 +498,6 @@
       background: conic-gradient(from 156deg at 50% 0, #fff2a1 0 49deg, transparent 50deg);
     }
     .art-cabaret span { z-index: 1; align-self: end; padding-bottom: .12em; font-size: 1.65rem; }
-    .art-catch { background: #c9effb; rotate: -7deg; }
-    .art-catch::before {
-      width: 2.4rem;
-      height: 1.42rem;
-      border: .16rem solid currentColor;
-      border-inline-width: .24rem;
-      border-radius: .2rem;
-      background: linear-gradient(transparent 43%, currentColor 44% 56%, transparent 57%);
-      transform: skewY(-9deg);
-    }
-    .art-catch::after {
-      top: .44rem;
-      right: .56rem;
-      content: "✦";
-      color: #85349e;
-      font-size: .85rem;
-    }
     .art-match { background: #f9dbef; }
     .art-match::before, .art-match::after {
       width: .56rem;
@@ -495,13 +528,33 @@
       }
     }
   </style>
+<style>
+      .events { align-items: start; }
+      .event-heading { display: flex; align-items: center; gap: clamp(.75rem, 3vw, 1rem); }
+      .event-heading img { flex: none; width: clamp(3.5rem, 16vw, 5rem); height: auto;
+        aspect-ratio: 1; object-fit: cover; border-radius: .6rem; }
+      .event-heading h3 { margin-top: .25rem; overflow-wrap: anywhere; }
+      .event-heading .event-date { letter-spacing: .035em; }
+      .event-actions { display: flow-root; width: 100%; }
+      .event-actions .button { float: left; margin: 0 .85rem 0 0; }
+      .event-details summary { overflow: hidden; width: fit-content; padding: .55rem 0; cursor: pointer;
+        color: #522781; font-size: .9rem; text-decoration: underline; }
+      .event-details .event-description { clear: both; padding-top: .65rem; white-space: pre-line; }
+
+  .creations-section { margin-block: clamp(3rem, 6vw, 5rem) 2rem; }
+  .creation h4 { margin: 0 0 .45rem; font-size: 1.15rem; }
+  .creation p { margin: 0; }
+  @media (max-width: 760px) {
+    .creations-section .grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  }
+</style>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
   <header><div class="container header-inner">
     <a class="brand" href="#accueil"><img class="brand-logo" src="assets/img/logo-la-malice-noir-bleu-tr.png" alt=""><span>LA MALICE</span></a>
-    <nav class="desktop-nav" aria-label="Navigation principale"><ul><li><a href="#dates">Dates</a></li><li><a href="#actualites">Actualités</a></li><li><a href="#presentation">La troupe</a></li><li><a href="#programmer">Programmer La Malice</a></li><li><a href="#contact">Contact &amp; liens</a></li></ul></nav>
-    <details class="mobile-menu"><summary>Menu</summary><nav aria-label="Navigation mobile"><ul><li><a href="#dates">Dates</a></li><li><a href="#actualites">Actualités</a></li><li><a href="#presentation">La troupe</a></li><li><a href="#programmer">Programmer La Malice</a></li><li><a href="#contact">Contact &amp; liens</a></li></ul></nav></details>
+    <nav class="desktop-nav" aria-label="Navigation principale"><ul><li><a href="#dates">Dates</a></li><li><a href="#actualites">Actus</a></li><li><a href="#programmer">Formats</a></li><li><a href="#presentation">Troupe</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+    <details class="mobile-menu"><summary>Menu</summary><nav aria-label="Navigation mobile"><ul><li><a href="#dates">Dates</a></li><li><a href="#actualites">Actus</a></li><li><a href="#programmer">Formats</a></li><li><a href="#presentation">Troupe</a></li><li><a href="#contact">Contact</a></li></ul></nav></details>
   </div></header>
   <main id="contenu">
     <section class="hero" id="accueil"><div class="container hero-layout"><div>
@@ -519,51 +572,43 @@
       <span class="sparkle sparkle-large" aria-hidden="true">✦</span>
       <span class="sparkle sparkle-small" aria-hidden="true">✧</span>
       <img class="hero-photo" src="assets/img/accueil-briscous.webp" width="1440" height="960" alt="Trois membres de La Malice jouent ensemble sur la scène de Briscous." fetchpriority="high">
+      <div class="fizz" aria-hidden="true">
+        <div class="fizz-glass"><div class="fizz-water"></div></div>
+        <div class="fizz-tablet"><span>LA MALICE</span></div>
+        <span class="fizz-bubble" style="--bubble-x:46%; --bubble-y:45%; --bubble-size:.34em; --bubble-delay:.80s; --bubble-drift:-.2em"></span>
+        <span class="fizz-bubble" style="--bubble-x:53%; --bubble-y:64%; --bubble-size:.51em; --bubble-delay:1.03s; --bubble-drift:.3em"></span>
+        <span class="fizz-bubble" style="--bubble-x:37%; --bubble-y:57%; --bubble-size:.42em; --bubble-delay:1.22s; --bubble-drift:-.4em"></span>
+        <span class="fizz-bubble" style="--bubble-x:57%; --bubble-y:79%; --bubble-size:.66em; --bubble-delay:1.36s; --bubble-drift:.4em"></span>
+        <span class="fizz-bubble" style="--bubble-x:42%; --bubble-y:77%; --bubble-size:.50em; --bubble-delay:1.52s; --bubble-drift:-.3em"></span>
+        <span class="fizz-bubble" style="--bubble-x:50%; --bubble-y:91%; --bubble-size:.38em; --bubble-delay:1.75s; --bubble-drift:.2em"></span>
+      </div>
     </figure>
     </div></section>
-    <section id="dates" tabindex="-1" aria-labelledby="titre-dates"><div class="container"><div class="dates-heading">
-        <div><p class="eyebrow">Sur scène</p><h2 id="titre-dates">Les prochaines dates</h2></div>
-        <div class="fizz" aria-hidden="true">
-          <div class="fizz-glass"><div class="fizz-water"></div></div>
-          <div class="fizz-tablet"></div>
-          <span class="fizz-bubble" style="--bubble-x:46%; --bubble-y:45%; --bubble-size:.34em; --bubble-delay:.80s; --bubble-drift:-.2em"></span>
-          <span class="fizz-bubble" style="--bubble-x:53%; --bubble-y:64%; --bubble-size:.51em; --bubble-delay:1.03s; --bubble-drift:.3em"></span>
-          <span class="fizz-bubble" style="--bubble-x:37%; --bubble-y:57%; --bubble-size:.42em; --bubble-delay:1.22s; --bubble-drift:-.4em"></span>
-          <span class="fizz-bubble" style="--bubble-x:57%; --bubble-y:79%; --bubble-size:.66em; --bubble-delay:1.36s; --bubble-drift:.4em"></span>
-          <span class="fizz-bubble" style="--bubble-x:42%; --bubble-y:77%; --bubble-size:.50em; --bubble-delay:1.52s; --bubble-drift:-.3em"></span>
-          <span class="fizz-bubble" style="--bubble-x:50%; --bubble-y:91%; --bubble-size:.38em; --bubble-delay:1.75s; --bubble-drift:.2em"></span>
+    <div class="spectator-info"><div class="container">
+      <section id="dates" tabindex="-1" aria-labelledby="titre-dates">
+        <p class="eyebrow">Sur scène</p><h2 id="titre-dates">Prochaines dates</h2>
+        <!-- Le générateur remplace la carte de repli par les dates issues de la collecte. -->
+        <div class="events">
+          <article class="panel event">
+            <p>Pas de spectacle annoncé pour le moment. <a href="https://www.instagram.com/lamaliceimprovise/">Suivre La Malice sur Instagram</a></p>
+          </article>
         </div>
-      </div>
-      <!-- DATES : source unique, mise à jour manuelle. Voir docs/gestion-premiere-page.md. -->
-      <div class="events">
-        <article class="panel event">
-          <p class="event-date"><time datetime="2026-11-20">Vendredi 20 novembre 2026</time></p>
-          <h3>Retrouvailles</h3>
-          <p class="event-place">Format long · Le Microphone, Tarnos</p>
-          <p>Horaire à consulter sur la billetterie.</p>
-          <a class="button" href="https://reservation.seignanx.com/spectacle-improvisation-theatrale-retrouvailles-par-la-malice.html" aria-label="Réserver pour Retrouvailles à Tarnos">Réserver</a>
-        </article>
-        <article class="panel event">
-          <p class="event-date"><time datetime="2026-12-12T20:30">Samedi 12 décembre 2026 · 20 h 30</time></p>
-          <h3>La Malice vs la BIM</h3>
-          <p class="event-place">Match d’improvisation · Salle AIEC, Cambo-les-Bains</p>
-          <a class="button" href="https://www.helloasso.com/associations/arteateou/evenements/match-cambo-12-decembre-26" aria-label="Réserver pour le match La Malice contre la BIM à Cambo-les-Bains">Réserver</a>
-        </article>
-      </div>
-    </div></section>
-    <section id="avis-spectateurs" aria-labelledby="titre-avis-spectateurs"><div class="container">
-      <div class="panel reviews-panel">
+      </section>
+      <section id="avis-spectateurs" aria-label="Avis des spectateurs">
         <h2 id="titre-avis-spectateurs">Avis des spectateurs</h2>
         <!-- Ajouter à la liste uniquement les extraits validés avec leur attribution. -->
         <div id="extraits-avis" hidden>
           <ul class="review-cards" id="liste-avis" role="list"></ul>
         </div>
-        <p id="invitation-avis" class="copy">Vous avez vu l’un de nos spectacles ? Laissez-nous un avis.</p>
-        <a id="avis-google" class="button" href="https://g.page/r/CRzmj84SSEZPEBI/review">Laisser un avis sur Google</a>
-      </div>
-    </div></section>
-    <section id="actualites"><div class="container"><p class="eyebrow">En coulisses</p><h2>Les actualités</h2>
-      <!-- ACTUALITÉS : source unique, cartes dans leur ordre d’affichage. Voir docs/gestion-premiere-page.md. Sélection et droits à confirmer avant publication. -->
+        <div class="avis-action">
+          <p id="invitation-avis" class="copy">Vous avez vu l’un de nos spectacles&nbsp;?</p>
+          <a id="avis-google" href="https://g.page/r/CRzmj84SSEZPEBI/review">Laisser un avis sur Google</a>
+        </div>
+      </section>
+    </div></div>
+    <section id="actualites"><div class="container"><p class="eyebrow">En coulisses</p><h2>Nos actualités</h2>
+      <!-- Le générateur conserve ces cartes de repli si la collecte ne contient que des liens.
+           Sélection et droits des visuels à confirmer avant publication. -->
       <div class="posts">
         <article class="panel post">
           <a class="post-link" href="https://www.instagram.com/lamaliceimprovise/reel/DfsDO9gsrDf/" aria-label="Voir la publication Agenda de La Malice sur Instagram">
@@ -584,126 +629,97 @@
           </a>
         </article>
       </div>
-      <p class="instagram-more"><a href="https://www.instagram.com/lamaliceimprovise/">Voir toutes nos publications sur Instagram <span aria-hidden="true">↗</span></a></p>
-      <section class="panel" id="festibask-impro" aria-labelledby="titre-festibask-impro">
-        <h3 id="titre-festibask-impro">Festibask’impro</h3>
-        <p class="copy">La Malice organise à Anglet un festival de théâtre d’improvisation qui réunit spectacles, matchs et ateliers.</p>
-        <a class="button" href="https://festibask-impro.fr/">Programme et infos pratiques du festival</a>
-      </section>
+      <p class="instagram-more"><a href="https://www.instagram.com/lamaliceimprovise/">Suivez @LaMaliceImprovise <span aria-hidden="true">↗</span></a></p>
     </div></section>
-    <section id="presentation" tabindex="-1" aria-labelledby="titre-troupe"><div class="container"><div class="troupe-intro">
-      <div><p class="eyebrow">La troupe</p><h2 id="titre-troupe">De l’impro, ensemble.</h2>
-        <p class="copy">La Malice est une troupe de théâtre d’improvisation amateur qui joue sur la Côte basque depuis 2016. Nous invitons régulièrement d’autres troupes pour des matchs d’impro et jouons aussi des cabarets et des formats longs.</p>
-        <p><a class="button" href="#programmer">Programmer La Malice</a></p>
-      </div>
-      <img class="troupe-photo" src="assets/img/troupe-capbreton.webp" width="1440" height="1080" alt="Quatre membres de La Malice improvisent autour d’un banc sur scène à Capbreton." loading="lazy">
-    </div><div class="grid">
-      <div>
-        <h3>Les entraînements</h3>
-        <p class="copy">Des ateliers hebdomadaires, encadrés par des coachs professionnels, sont réservés aux adhérents.</p>
-        <h3 id="candidater">Rejoindre La Malice</h3>
-        <p class="copy">L’accueil de nouveaux membres dépend des places disponibles.</p>
-        <p><a class="button" href="mailto:contact@la-malice.fr">Écrire pour candidater</a></p>
-      </div>
-    </div></div></section>
     <section id="programmer" tabindex="-1" aria-labelledby="titre-programmer"><div class="container">
-      <h2 id="titre-programmer">Quel format pour votre salle&nbsp;?</h2>
-      <p class="copy">Nos spectacles s’adressent à un public large. Des saynètes du cabaret à l’histoire du format long, comparez les quatre ambiances.</p>
-      <div class="grid">
-        <div>
-          <p>Vous voulez nous inviter&nbsp;? La Malice se déplace.</p>
-          <p><a class="button" href="mailto:contact@la-malice.fr?subject=Invitation%20de%20La%20Malice">Inviter La Malice</a></p>
-        </div>
-        <div>
-          <p>Vous animez des stages d’impro&nbsp;? La Malice a soif d’apprendre.</p>
-          <p><a class="button" href="mailto:contact@la-malice.fr?subject=Proposition%20de%20stage">Proposer un stage d’impro</a></p>
-        </div>
-      </div>
-      <!-- Avant publication, Nicolas arbitre les écarts entre le dossier interne 2027–2028 et la FAQ Festibask,
-           relit les descriptions, les âges, les durées et les conditions d’accueil, et vérifie le rapprochement entre Promo 2006 et Retrouvailles.
-           Émilie valide la page et retient le libellé de navigation après essai. -->
+      <h2 id="titre-programmer">Nos formats favoris</h2>
+      <p class="copy">À La Malice, nous pratiquons l’improvisation théâtrale sous diverses formes. Voici quelques-uns de nos formats favoris.</p>
       <div class="grid formats">
         <article class="panel format">
           <div class="format-heading">
-            <h3>Cabaret</h3>
+            <h3>Le cabaret</h3>
             <div class="format-art art-cabaret" aria-hidden="true"><span>✦</span></div>
           </div>
-          <dl>
-            <dt>Ambiance</dt>
-            <dd>Des saynètes improvisées se succèdent et changent d’univers au fil de la soirée.</dd>
-            <dt>Public</dt>
-            <dd>Âge conseillé à confirmer.</dd>
-            <dt>Lieu</dt>
-            <dd>Exemple de programmation : l’Aperock à Anglet. Conditions d’accueil à confirmer.</dd>
-            <dt>Durée</dt>
-            <dd>À confirmer.</dd>
-          </dl>
+          <p class="copy">Les comédiens enchaînent des scènes courtes, inventées sur le moment. À chaque scène, de nouveaux personnages et un nouvel univers.</p>
         </article>
         <article class="panel format">
           <div class="format-heading">
-            <h3>Catch</h3>
-            <div class="format-art art-catch" aria-hidden="true"></div>
-          </div>
-          <dl>
-            <dt>Ambiance</dt>
-            <dd>Un face-à-face improvisé qui reprend les codes du catch, dans une ambiance survoltée.</dd>
-            <dt>Public</dt>
-            <dd>Âge conseillé à confirmer.</dd>
-            <dt>Lieu</dt>
-            <dd>Configuration et conditions d’accueil à confirmer.</dd>
-            <dt>Durée</dt>
-            <dd>À confirmer.</dd>
-          </dl>
-        </article>
-        <article class="panel format">
-          <div class="format-heading">
-            <h3>Match</h3>
+            <h3>Le match</h3>
             <div class="format-art art-match" aria-hidden="true"></div>
           </div>
-          <dl>
-            <dt>Ambiance</dt>
-            <dd>Deux équipes improvisent dans des manches rythmées sous l’œil d’un arbitre. Le public vote.</dd>
-            <dt>Public</dt>
-            <dd>Âge conseillé à confirmer.</dd>
-            <dt>Lieu</dt>
-            <dd>Exemple de programmation : la patinoire de la Barre à Anglet, lors de Festibask’Impro. Conditions d’accueil à confirmer.</dd>
-            <dt>Durée</dt>
-            <dd>À confirmer.</dd>
-          </dl>
+          <p class="copy">Deux équipes se retrouvent sur scène pour improviser sous l’œil d’un arbitre. Après chaque improvisation, le public vote pour son équipe préférée.</p>
         </article>
         <article class="panel format">
           <div class="format-heading">
-            <h3>Format long</h3>
+            <h3>Le format long</h3>
             <div class="format-art art-long" aria-hidden="true"></div>
           </div>
-          <dl>
-            <dt>Ambiance</dt>
-            <dd>Une histoire improvisée se construit de scène en scène, dans un univers propre à chaque spectacle.</dd>
-            <dt>Public</dt>
-            <dd>Âge conseillé à confirmer selon le spectacle.</dd>
-            <dt>Lieu</dt>
-            <dd>Exemple de programmation : Le Microphone à Tarnos pour Retrouvailles. Conditions d’accueil à confirmer.</dd>
-            <dt>Durée</dt>
-            <dd>À confirmer selon le spectacle.</dd>
-          </dl>
-          <h4>Spectacles</h4>
-          <ul>
-            <li>Retrouvailles</li>
-            <li>Commis d’Office</li>
-            <li>Braquage</li>
-          </ul>
+          <p class="copy">Les comédiens inventent une seule histoire du début à la fin. De scène en scène, les personnages se retrouvent et l’intrigue se construit en direct.</p>
         </article>
       </div>
+      <div class="creations-section"><h3>Nos créations</h3><p class="copy">Nous avons imaginé ces trois formats pour La Malice. Ce sont les créations qui font la signature de notre troupe.</p><div class="grid"><article class="creation"><h4>Retrouvailles</h4><p class="copy">Que se passe-t-il quand des gens qui se connaissent bien se retrouvent ? Les comédiens improvisent leur histoire à partir des secrets confiés par le public.</p></article><article class="creation"><h4>Commis d’Office</h4><p class="copy">Une personne accusée, une défense à construire. Au fil du procès improvisé, on découvre le crime, le parcours de la personne jugée et ce qui l’a menée jusque-là.</p></article><article class="creation"><h4>Braquage</h4><p class="copy">Un braquage est en cours. Derrière les portes closes, otages et braqueurs doivent décider à qui faire confiance. Le public distribue les rôles et le huis clos s’improvise en temps réel.</p></article></div></div>
+      <section class="panel" id="festibask-impro" aria-labelledby="titre-festibask-impro">
+        <img class="festival-logo" src="assets/img/logo-festibask.avif" width="720" height="438" alt="" loading="lazy">
+        <div>
+          <h3 id="titre-festibask-impro">Festibask’impro</h3>
+          <p class="copy">La Malice organise à Anglet un festival de théâtre d’improvisation qui réunit spectacles, matchs et ateliers.</p>
+          <a class="festival-link" href="https://festibask-impro.fr/">Site du festival <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
       <h3>Proposer une représentation ou une rencontre</h3>
       <p class="copy">Vous programmez un spectacle dans votre salle ou vous souhaitez organiser une rencontre entre troupes&nbsp;? Écrivez-nous pour en parler.</p>
-      <p><a class="button" href="mailto:contact@la-malice.fr">Nous contacter</a></p>
+      <p class="invitation-action"><a class="button button-invite" href="mailto:contact@la-malice.fr?subject=Invitation%20de%20La%20Malice">Inviter La Malice</a></p>
     </div></section>
-    <section id="contact"><div class="container"><p class="eyebrow">Restons en lien</p><h2>Retrouvez La Malice</h2><p class="copy">Suivez la troupe et retrouvez nos liens utiles :</p>
-      <ul class="links"><li><a href="https://www.instagram.com/lamaliceimprovise/">Instagram</a></li><li><a href="https://facebook.com/lamaliceimprovise">Facebook</a></li><li><a href="https://www.helloasso.com/associations/arteateou">HelloAsso</a></li><li><a href="https://festibask-impro.fr">Festibask'Impro</a></li><li><a href="https://selections.la-malice.fr">Compos Spectacles</a></li></ul>
-      <!-- CONTACT : coordonnées directes à ajouter après confirmation par l’équipe. -->
-    </div></section>
+    <section id="presentation" tabindex="-1" aria-labelledby="titre-troupe"><div class="container"><div class="troupe-intro">
+      <div><p class="eyebrow">La troupe</p><h2 id="titre-troupe">De l’impro, ensemble.</h2>
+        <p class="copy">La Malice est une troupe amateur de théâtre d’improvisation qui joue sur la côte basque depuis 2016. Nous sommes une trentaine. Les membres les plus récemment arrivés sur les planches ont déjà trois à cinq ans de pratique, et certains improvisent depuis plus de vingt ans.</p>
+        <p class="copy">On aime se retrouver aussi en dehors des répétitions et des spectacles. Cette complicité à la ville nourrit notre jeu sur scène.</p>
+      </div>
+      <img class="troupe-photo" src="assets/img/troupe-capbreton.webp" width="1440" height="1080" alt="Quatre membres de La Malice improvisent autour d’un banc sur scène à Capbreton." loading="lazy">
+    </div><div class="grid troupe-participation">
+      <div>
+        <h3>Entraînements et stages</h3>
+        <p class="copy">Chaque semaine, on travaille des techniques d’impro en groupe avec des coachs professionnels. Notre programme pédagogique annuel part de nos envies de jeu pour nous faire progresser ensemble, avec le plaisir de jouer.</p>
+        <p class="copy">On invite aussi des intervenants pour quelques stages et masterclasses chaque année. Vous avez un atelier à nous proposer&nbsp;? Écrivez-nous.</p>
+        <p><a class="button button-secondary" href="mailto:contact@la-malice.fr?subject=Proposition%20de%20stage">Proposer un stage ou une masterclass</a></p>
+      </div>
+      <div>
+        <h3 id="candidater">Rejoindre La Malice</h3>
+        <p class="copy">Envie d’improviser avec nous&nbsp;? On propose généralement des cours d’essai en début d’année, selon les places disponibles. Vous pouvez nous écrire toute l’année.</p>
+        <p class="copy">On lit tous les messages et on garde votre contact pour vous recontacter dès qu’une place se libère. En attendant, on peut aussi vous orienter vers des troupes amies.</p>
+        <p><a class="button button-secondary" href="mailto:contact@la-malice.fr">Écrire pour candidater</a></p>
+      </div>
+    </div></div></section>
+    <section id="ressources" aria-labelledby="titre-ressources">
+      <div class="container">
+        <h2 id="titre-ressources">Ressources</h2>
+        <div class="resources-grid">
+          <div>
+            <h3><a href="https://hatcast.app/">HatCast</a></h3>
+            <p class="copy">Nous avons développé HatCast pour gérer les compositions de nos spectacles. Vous faites partie d’une troupe et vous aimeriez l’essayer&nbsp;? <a href="mailto:contact@la-malice.fr?subject=Essayer%20HatCast">Écrivez-nous</a>.</p>
+          </div>
+          <div>
+            <h3><a href="https://plamarque.github.io/matchpoint/">Matchpoint</a></h3>
+            <p class="copy">Nous avons développé Matchpoint pour afficher le score, le chronomètre et les annonces pendant les matchs d’impro. Il est à la disposition des troupes. Essayez-le lors de votre prochain match et <a href="mailto:contact@la-malice.fr?subject=Retour%20sur%20Matchpoint">dites-nous ce qui vous serait utile</a> pour l’améliorer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer><div class="container">© 2025 Arteateou</div></footer>
+  <footer id="contact">
+    <div class="container footer-layout">
+      <p>© 2026 Arteateou</p>
+      <div class="footer-links">
+        <h2>Retrouvez La Malice</h2>
+        <ul class="links">
+          <li><a href="https://www.instagram.com/lamaliceimprovise/">Instagram</a></li>
+          <li><a href="https://facebook.com/lamaliceimprovise">Facebook</a></li>
+          <li><a href="https://www.helloasso.com/associations/arteateou">HelloAsso</a></li>
+          <li><a href="https://festibask-impro.fr">Festibask’impro</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
   <script>
     function addCarousel(list) {
       const controls = document.createElement('div');
@@ -824,7 +840,7 @@
       }
     });
     const motionPreference = matchMedia('(prefers-reduced-motion: no-preference)');
-    const movingElements = document.querySelectorAll('.event, .post, .format, .sparkle');
+    const movingElements = document.querySelectorAll('.event, .post, .format, .creation, .sparkle');
     let scrollFrame = 0;
 
     function updateScrollMotion() {
@@ -838,10 +854,11 @@
         const progress = Math.max(-1, Math.min(1, (center / viewportHeight - .5) * 2));
         const direction = index % 2 ? -1 : 1;
         const sparkle = element.classList.contains('sparkle');
+        const showCard = element.matches('.format, .creation');
 
         return {
-          shift: progress * direction * (sparkle ? 10 : 9),
-          tilt: progress * direction * (sparkle ? 20 : 1.25),
+          shift: progress * direction * (sparkle ? 10 : showCard ? 13 : 9),
+          tilt: progress * direction * (sparkle ? 20 : showCard ? 1.85 : 1.25),
         };
       });
 

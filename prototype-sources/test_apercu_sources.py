@@ -1,4 +1,5 @@
 import datetime
+from html import unescape
 import json
 import re
 import tempfile
@@ -221,6 +222,41 @@ def observation(title, announcement, *, url=None, **fields):
     return {'titre': f'{title} – {announcement}', 'url': url, **fields}, response
 
 
+class InstagramPreviewTest(unittest.TestCase):
+    def test_injects_collected_cards_and_preserves_fallback_for_links_only(self):
+        template = ProjectionTest.TEMPLATE.read_text()
+        fallback_cards = re.findall(r'<article class="panel post">.*?</article>', template, re.S)
+        self.assertEqual(len(fallback_cards), 3)
+        url = 'https://www.instagram.com/lamaliceimprovise/p/PublicationTest/'
+        post = {
+            'url': url,
+            'image': 'data:image/png;base64,'
+                     'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRrsAAAAASUVORK5CYII=',
+            'date_publication': '2026-12-07',
+            'description_source': 'Les coulisses de La Malice',
+        }
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder) / 'index.html'
+            with patch('apercu_sources.synthesize', return_value={
+                'titre': 'Une répétition', 'alt': 'La troupe répète sur scène',
+            }) as synthesize:
+                render({'spectacles': [], 'instagram': [url, post]}, template, output)
+                synthesize.assert_called_once()
+            result = output.read_text()
+            cards = re.findall(r'<article class="panel post">.*?</article>', result, re.S)
+            self.assertEqual(len(cards), 1)
+            for text in (url, 'Une répétition', 'La troupe répète sur scène', '7 décembre 2026'):
+                self.assertIn(text, cards[0])
+
+            with patch('apercu_sources.synthesize') as synthesize:
+                render({'spectacles': [], 'instagram': [url]}, template, output)
+                synthesize.assert_not_called()
+            self.assertEqual(
+                re.findall(r'<article class="panel post">.*?</article>', output.read_text(), re.S),
+                fallback_cards,
+            )
+
+
 class AgendaAvailabilityTest(unittest.TestCase):
     NOW = ProjectionTest.NOW
     TEMPLATE = ProjectionTest.TEMPLATE
@@ -260,7 +296,11 @@ class AgendaAvailabilityTest(unittest.TestCase):
         hero = result.split('<section class="hero"', 1)[1].split('</section>', 1)[0]
         self.assertEqual('href="#dates">Voir les prochains spectacles</a>' in hero, available)
         self.assertIn(f'href="{self.PROFILE}">La Malice sur Instagram</a>', hero)
-        for text in ('La Malice entre en scène.', 'théâtre d’improvisation', 'côte basque'):
+        heading = re.search(r'<h1\b[^>]*>(.*?)</h1>', hero, re.S)
+        self.assertIsNotNone(heading)
+        heading_text = unescape(re.sub(r'<[^>]+>', '', heading[1]))
+        self.assertEqual(' '.join(heading_text.split()), 'La Malice entre en scène.')
+        for text in ('théâtre d’improvisation', 'côte basque'):
             self.assertIn(text, hero)
         for section in ('presentation', 'contact'):
             self.assertIn(f'id="{section}"', result)
@@ -287,6 +327,10 @@ class AgendaAvailabilityTest(unittest.TestCase):
                 self.assert_agenda_access(result, False)
                 self.assertNotIn('<article class="panel event">', result)
                 self.assertNotIn('Pas de spectacle annoncé pour le moment', result)
+                self.assertIn('id="avis-spectateurs"', result)
+                self.assertIn('Laisser un avis sur Google', result)
+                for section in ('actualites', 'programmer', 'presentation', 'ressources'):
+                    self.assertIn(f'id="{section}"', result)
                 for name in ('spectacles.json', 'spectacles-a-verifier.json'):
                     self.assertEqual(json.loads(self.output.with_name(name).read_text()), [])
 
