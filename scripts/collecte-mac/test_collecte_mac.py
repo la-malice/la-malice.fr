@@ -41,4 +41,20 @@ class CollectePeriodiqueTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             collecte.execute(['--erreur'], collect=collect, publish=publish)
 
+    def test_force_declenche_evenement_meme_si_sha_deja_envoye(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as directory:
+            base = pathlib.Path(directory)
+            (base / 'sources.json').write_text('{}')
+            (base / 'derniere-publication-demandee').write_text('sha-test\n')
+            responses = [ {'id': 42}, {'token': 'jeton-fictif'}, {'object': {'sha':'sha-test'}}, None ]
+            with patch.object(collecte, 'BASE', base), patch.object(collecte, 'api', side_effect=responses) as api, \
+                 patch.object(collecte.subprocess, 'check_output', return_value=b'signature-fictive'), \
+                 patch.object(collecte, 'send', return_value='Données identiques'), \
+                 patch.dict(collecte.os.environ, {}, clear=False):
+                collecte.upload(force=True)
+            self.assertEqual(api.call_count, 4)
+            self.assertEqual(api.call_args.args[2]['event_type'], 'social-sources-changed')
+            self.assertEqual((base / 'derniere-publication-demandee').read_text(), 'sha-test\n')
+
 if __name__ == '__main__': unittest.main()
