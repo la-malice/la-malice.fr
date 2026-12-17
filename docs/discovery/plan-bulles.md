@@ -13,3 +13,32 @@ L’image de 2 127 × 5 762 px regroupe photo, textes et décor. Découper une b
 3. Étendre une section à la fois après revue. Commencer par les dates et les actualités. Adapter la densité sur mobile. Garder les textes, les cartes et les avis indépendants du décor.
 
 Si Doudou prépare des éléments séparés, demander en priorité une bulle transparente et le cadrage photo souhaité. Le dessin de la bulle pourra changer sans refaire ses trajectoires. Aucun besoin de reconstituer les textes ou les cartes dans Figma pour cet essai.
+
+## Recette du 17 décembre 2026
+
+Patrice a validé la microanimation de l’essai et demandé d’enchaîner la conversion. Il donne la priorité aux contenus de la revue et à la direction graphique de Doudou. La page complète reste à relire.
+
+La transformation s’applique après la génération de la revue privée 4.1. Elle conserve le HTML alimenté, les photos, les galeries et les scripts de la revue. Elle ajoute la navigation illustrée, le bandeau, les bulles, les vagues et les styles des sections jusqu’au pied de page. Le réglage de pause concerne les bulles. La réduction des animations les immobilise au chargement.
+
+### À voir avec Doudou
+
+- La maquette montre un lien pour les avis. La page conserve les trois extraits Google en fondu et le témoignage de Retrouvailles dans sa fiche. Vérifier la place des avis entre agenda et actualités.
+- Les cartes et créations gardent leurs photos et leurs six galeries. Les icônes et les vagues sont redessinées. Les badges promotionnels de l’image ne sont pas repris car ils impliqueraient des informations nouvelles.
+- Le verre animé de la revue est conservé. Vérifier l’équilibre avec les bulles et la photo. Sur mobile, le texte et les actions passent au-dessus des comédiens. Aucune maquette mobile n’était fournie.
+- La rubrique Ressources de l’image avait été retirée de la revue privée. Elle reste absente. La typographie est celle de la revue.
+
+### À vérifier dans l’agenda
+
+La carte Solycate annonce le 23 janvier à Ondres. Son détail mentionne la BIM le 12 décembre à Cambo et la réservation pointe vers l’association HelloAsso. Le titre du cabaret écrit « Apérock » et le lieu « Aperock Café ». Les données de la revue sont conservées.
+
+### Reproduire localement
+
+Depuis ce worktree, avec le site privé disponible et Playwright accessible à Node, choisir un dossier de sortie neuf dans build, ignoré par Git. Les vignettes HatCast et les polices sont chargées à distance comme dans la revue.
+
+```sh
+source_revue=../la-malice.fr-4-1-candidat-isole/.local/revue-privee-20261217/site
+python3 scripts/design/apercu.py "$source_revue" build/revue-bulles
+node scripts/design/recette.cjs "$source_revue" build/revue-bulles
+```
+
+Ouvrir build/revue-bulles/index.html localement. Les médias et avis restent privés. Le circuit Pages et la revue Cloudflare ne sont pas modifiés.
