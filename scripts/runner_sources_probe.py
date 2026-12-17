@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Read-only runner probe: no data upload, no deployment, no AI calls."""
+import json
 import os
 import shutil
 import subprocess
@@ -7,6 +8,7 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+from urllib.request import Request, urlopen
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1] / 'prototype-sources'))
 from linktree import fetch
@@ -40,6 +42,20 @@ def main():
         links=fetch();print('Linktree :',len(links),'liens récupérés')
     except Exception as error:
         print('Linktree indisponible :',type(error).__name__,str(error)[:200],file=sys.stderr);failures.append('Linktree')
+    try:
+        req=Request('https://hatcast.app/v1/public/troupes/la-malice/agenda',headers={'User-Agent':'LaMalice-Agenda/1.0','Accept':'application/json'})
+        with urlopen(req,timeout=20) as response: data=json.load(response)
+        if not isinstance(data.get('events'),list): raise ValueError('Réponse HatCast invalide')
+        print('HatCast :',len(data['events']),'dates publiques récupérées')
+    except Exception as error:
+        print('HatCast indisponible :',type(error).__name__,str(error)[:200],file=sys.stderr);failures.append('HatCast')
+    try:
+        req=Request('https://raw.githubusercontent.com/la-malice/la-malice.fr/data/sources-sociales/sources.json',headers={'User-Agent':'LaMalice-GitHub-Probe/1.0'})
+        with urlopen(req,timeout=20) as response: saved=json.load(response)
+        if not isinstance(saved.get('instagram'),list) or not isinstance(saved.get('spectacles'),list): raise ValueError('Instantané social invalide')
+        print('Instantané GitHub :',len(saved['instagram']),'actualités,',len(saved['spectacles']),'liens spectacles')
+    except Exception as error:
+        print('Instantané GitHub indisponible :',type(error).__name__,str(error)[:200],file=sys.stderr);failures.append('Instantané')
     if failures:raise SystemExit('Sonde incomplète : '+', '.join(failures))
 
 if __name__=='__main__':main()
