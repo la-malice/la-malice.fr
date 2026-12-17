@@ -35,6 +35,13 @@ def instagram():
 def main():
     failures=[]
     try:
+        req=Request('https://graph.facebook.com/v27.0/instagram_oembed?url=https%3A%2F%2Fwww.instagram.com%2Flamaliceimprovise%2F', headers={'User-Agent':'LaMalice-GitHub-Probe/1.0','Accept':'application/json'})
+        with urlopen(req, timeout=20) as response: embedded=json.load(response)
+        if not isinstance(embedded.get('html'),str) or not embedded['html']: raise ValueError('HTML embed absent')
+        print('Instagram oEmbed profil : code intégré obtenu ; affichage et contenu non vérifiés')
+    except Exception as error:
+        print('Instagram oEmbed profil indisponible :', type(error).__name__,str(error)[:200], file=sys.stderr)
+    try:
         posts=instagram();print('Instagram :',len(posts),'publications datées ; plus récente :',max(p['date_publication'] for p in posts))
     except Exception as error:
         print('Instagram indisponible :',type(error).__name__,str(error)[:200],file=sys.stderr);failures.append('Instagram')
