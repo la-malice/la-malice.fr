@@ -38,10 +38,11 @@ Le depot peut rester un site statique, changer de stack ou deleguer une partie d
 ## Git, worktrees et livraison
 
 - `main` est la branche de production. Un push sur `main` declenche le deploiement GitHub Pages actuel.
-- Tout sujet modifie dans `feat/<cle-kebab>` et son worktree voisin, cree avec `scripts/worktree.sh start <cle-kebab>` depuis un `main` propre.
+- `preview` est la branche de travail du futur site et alimente la revue privee Cloudflare.
+- Tout sujet du futur site est modifie dans `feat/<cle-kebab>` et son worktree voisin, cree avec `scripts/worktree.sh start <cle-kebab>` depuis le worktree `preview` propre. Les hotfixes V0 partent de `main` et sont reportes dans `preview` lorsqu'ils sont pertinents.
 - Ne jamais developper une fonctionnalite dans le checkout principal `main`.
-- Pour démarrer, reprendre ou clôturer un sujet à la demande de Patrice, lire et appliquer [le cycle La Malice](skills/la-malice-story-lifecycle/SKILL.md). `close` fusionne dans `main` localement, vérifie et nettoie le worktree et la branche du sujet.
-- `merge` effectue une integration locale pour revue. `integrate` est le geste explicite qui merge, pousse, verifie `origin/main`, puis supprime uniquement le worktree et la branche locaux du sujet. La branche distante est conservee.
+- Pour démarrer, reprendre ou clôturer un sujet du futur site à la demande de Patrice, lire et appliquer [le cycle La Malice](skills/la-malice-story-lifecycle/SKILL.md). `close` fusionne dans `preview` localement, vérifie et nettoie le worktree et la branche du sujet.
+- `merge` effectue une integration locale dans `preview` pour revue. `integrate` est le geste explicite qui merge, pousse, verifie `origin/preview`, puis supprime uniquement le worktree et la branche locaux du sujet. La branche distante est conservee. La publication sur `main` reste distincte et explicite.
 - Les messages de commit suivent Conventional Commits, en anglais.
 - Ne pas ecraser, stasher, reinitialiser ou supprimer des changements qui ne sont pas ceux du sujet en cours.
 

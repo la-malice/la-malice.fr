@@ -12,12 +12,12 @@ La promotion de l'archive et le circuit reliant la collecte périodique Mac à l
 
 ## Préparation et activation distinctes
 
-Les fichiers `scripts/collecte-mac/collecter-et-envoyer.py` et `fr.la-malice.collecte-sources.plist` sont préparés mais **ne sont pas installés** : le service existant continue comme avant. Le workflow est préparé dans cette branche et **n'est pas actif**. Installer et activer ces éléments uniquement pendant une bascule explicitement demandée ; sauvegarder les versions actuelles, arrêter le LaunchAgent pendant la transition, contrôler la branche `prod`, les permissions et secrets, puis réactiver et vérifier le prochain passage. Un `push main` déploie encore le site actuel tant que l'ancien workflow est en place.
+Les fichiers `scripts/collecte-mac/collecter-et-envoyer.py` et `fr.la-malice.collecte-sources.plist` sont préparés mais **ne sont pas installés** : le service existant continue comme avant. Le workflow de contrôle de `preview` ne déploie rien. Installer et activer le futur circuit de production uniquement pendant une bascule explicitement demandée ; sauvegarder les versions actuelles, arrêter le LaunchAgent pendant la transition, contrôler la branche `main`, les permissions et secrets, puis réactiver et vérifier le prochain passage. Un `push main` déploie encore le site actuel tant que l'ancien workflow est en place.
 
 ## Points encore obligatoires avant bascule
 
 - La revue Cloudflare privée et le candidat public versionné ne sont pas identiques. Le paquet complet de la version de preview approuvée doit être celui publié ; préparer sa conservation et sa restitution, puis réaliser la recette humaine de cette version.
-- Implémenter et répéter la promotion de l'archive exactement relue sans reconstruction, ainsi que l'installation et le retour arrière de la référence `prod` ; le workflow préparé ne réalise pas cette promotion. Rejouer aussi les courses entre collecte, publication, correction et restauration.
+- Implémenter et répéter la promotion de l'archive exactement relue sans reconstruction, ainsi que le retour arrière de la référence `main` ; le workflow préparé ne réalise pas cette promotion. Rejouer aussi les courses entre collecte, publication, correction et restauration.
 - Tester de bout en bout sur un environnement hors production : collecte réelle, envoi, déclenchement, HatCast, changements et retraits, panne de source et reprise, dates échues et absence d'appel ou de déploiement inutile. Le test unitaire du mode périodique et le build ne suffisent pas.
 - Corriger ou valider les données HatCast avant lancement ; la description du match contre Solycate contenait précédemment des informations relatives à La BIM.
 - Après bascule, vérifier publiquement le domaine, HTTPS, la page festival et l'indexabilité ; les mises à jour restent en preview jusqu'à un nouveau go. Surveiller `~/Library/Application Support/La Malice Sources/collecte.log`.

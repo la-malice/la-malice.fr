@@ -1,4 +1,4 @@
-name: Control production build (no deployment)
+name: Control preview build (no deployment)
 
 on:
   workflow_dispatch:
@@ -12,16 +12,17 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/preview'
     runs-on: ubuntu-latest
     environment: github-pages
     outputs:
-      production_sha: ${{ steps.revisions.outputs.production_sha }}
+      preview_sha: ${{ steps.revisions.outputs.preview_sha }}
       sources_sha: ${{ steps.revisions.outputs.sources_sha }}
     steps:
-      - name: Charger la référence de production
+      - name: Charger la révision preview
         uses: actions/checkout@v4
         with:
-          ref: prod
+          ref: ${{ github.sha }}
           persist-credentials: false
       - name: Charger le dernier instantané social
         uses: actions/checkout@v4
@@ -32,7 +33,7 @@ jobs:
       - name: Relever les références utilisées
         id: revisions
         run: |
-          echo "production_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "preview_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           echo "sources_sha=$(git -C donnees-sociales rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Assembler les fichiers publics autorisés
         run: scripts/build-pages.sh "$RUNNER_TEMP/la-malice-pages"

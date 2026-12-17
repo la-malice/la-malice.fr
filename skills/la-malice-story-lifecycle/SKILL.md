@@ -9,7 +9,7 @@ Lire `AGENTS.md` et [le workflow du dépôt](../../docs/WORKFLOW.md). Résoudre 
 
 ## Démarrer ou reprendre
 
-Appeler `scripts/worktree.sh start <clé>` depuis le checkout principal puis `scripts/worktree.sh assert <clé>` depuis le worktree annoncé. Faire le travail dans ce worktree. Pour une story BMad, lire ses critères et le suivi disponible dans le sujet ou dans la branche de planification de référence.
+Appeler `scripts/worktree.sh start <clé>` depuis le worktree `preview`, puis `scripts/worktree.sh assert <clé>` depuis le worktree annoncé. Faire le travail dans ce worktree. Pour une story BMad, lire ses critères et le suivi disponible dans le sujet ou dans la branche de planification de référence. Les correctifs V0 suivent le circuit distinct de production.
 
 Si un aperçu local aide la revue, le lancer depuis ce worktree et conserver l’identifiant de session ou le PID, la commande, le chemin du worktree et l’URL. Utiliser un port libre. Le site statique peut être servi avec Python sur loopback à partir d’un artefact de `scripts/build-pages.sh` ou du circuit d’aperçu propre au sujet. Communiquer l’URL réellement vérifiée et les scénarios à relire.
 
@@ -19,6 +19,6 @@ La demande explicite de clôture autorise la clôture locale. Vérifier le diff,
 
 Arrêter les serveurs et observateurs prouvés comme appartenant au sujet. Utiliser en priorité leurs sessions de lancement. Pour un processus détaché, contrôler la commande et son répertoire de travail avec `ps` et `lsof` avant l’arrêt, puis vérifier l’arrêt. Un port seul ne prouve aucune appartenance. En cas d’incertitude, conserver le worktree et signaler le processus concerné.
 
-Committer les fichiers du sujet avec un message Conventional Commits en anglais. Vérifier les fichiers locaux à préserver et la propreté du worktree. Depuis le checkout principal, appeler `scripts/worktree.sh close <clé>`. Le script fusionne, vérifie l’ascendance et retire uniquement le worktree et la branche locaux du sujet. En cas d’échec, conserver le travail et expliquer où la reprise doit se faire.
+Committer les fichiers du sujet avec un message Conventional Commits en anglais. Vérifier les fichiers locaux à préserver et la propreté du worktree. Depuis le worktree `preview`, appeler `scripts/worktree.sh close <clé>`. Le script fusionne dans `preview`, vérifie l’ascendance et retire uniquement le worktree et la branche locaux du sujet. En cas d’échec, conserver le travail et expliquer où la reprise doit se faire.
 
 Rendre le commit intégré, les vérifications et le résultat du nettoyage. Une publication requiert une demande explicite et suit la procédure de production en vigueur. Un commit seul et une fusion de revue conservent le worktree.

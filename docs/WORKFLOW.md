@@ -1,40 +1,13 @@
 # Cycle de livraison
 
-## Principes
+`main` représente la V0 en production. Son workflow actuel publie sur GitHub Pages ; tout push vers `main` est donc une publication et nécessite une demande explicite. Les hotfixes V0 partent de `main` et sont reportés sur `preview` lorsqu'ils restent pertinents.
 
-Le checkout principal est `main`, donc le point de publication actuel. Il reste propre. Chaque sujet vit dans un worktree voisin et une branche `feat/`.
+`preview` est la branche de travail du futur site et de la revue privée Cloudflare. Son worktree est `../la-malice.fr-preview`. Pour chaque sujet du futur site, utiliser `scripts/worktree.sh start <sujet>` depuis ce worktree propre, puis `scripts/worktree.sh assert <sujet>` dans le worktree du sujet. Les sujets utilisent `feat/<sujet>` et un worktree voisin.
 
-```
-main propre
-  -> start <sujet>
-  -> ../la-malice.fr-<sujet> sur feat/<sujet>
-  -> revue et validations
-  -> close <sujet> (fusion locale sur main, verification, nettoyage local)
-  -> publication explicite selon le circuit en vigueur
-```
+La demande de clôture autorise `scripts/worktree.sh close <sujet>` depuis `preview` : vérifications, fusion locale dans `preview`, puis suppression du seul worktree et de la seule branche locale du sujet. `merge` conserve le worktree pour revue. `integrate` pousse `preview` uniquement sur demande explicite et vérifie la référence distante. La branche distante du sujet est conservée. Le [cycle La Malice](../skills/la-malice-story-lifecycle/SKILL.md) détaille les contrôles.
 
-Cette mecanique n'impose ni framework ni fournisseur. Les controles de build, test, preview et deploiement additionnels seront ajoutes avec l'architecture.
+La revue Cloudflare et ses médias privés restent protégés et non indexés. Le code de génération vient du worktree `preview` ; les sources privées et les clés demeurent hors du dépôt. Le service Mac actualise la revue depuis ce worktree. Les changements sur `preview` ne doivent pas déclencher GitHub Pages.
 
-## Worktrees manuels
+La promotion de la prochaine version dans `main` reste une opération distincte, sur demande explicite : achever le circuit de publication et promouvoir le paquet exact relu, sans reconstruction, après vérification des médias, des accès et du retour arrière. Ne pas considérer une fusion de branches comme la preuve de cette équivalence.
 
-Depuis `main` propre :
-
-```sh
-./scripts/worktree.sh start nom-du-sujet
-cd ../la-malice.fr-nom-du-sujet
-./scripts/worktree.sh assert nom-du-sujet
-```
-
-Une nouvelle branche part du `main` local s’il inclut `origin/main`, sinon d’`origin/main`. Un sujet déjà enregistré est rouvert. Le script refuse un nom invalide, un checkout principal sale ou une branche déjà ouverte au mauvais endroit.
-
-Dire « démarre la feature X » ou « clôture la story X » active le [cycle La Malice](../skills/la-malice-story-lifecycle/SKILL.md). Pour la clôture, Codex vérifie le sujet, arrête ses serveurs identifiés, met à jour son suivi BMad si applicable et committe ses changements. Puis, depuis le checkout principal, il exécute `./scripts/worktree.sh close <sujet>`. La fusion conserve les commits locaux et doit inclure `origin/main`. En cas de conflit, la fusion tentée est annulée et le sujet est conservé. Après vérification, la commande retire le worktree et la branche locaux du sujet.
-
-`merge` sert a une revue locale. En cas de probleme, revenir sur le worktree du sujet et le corriger ; ne pas forcer le merge. `integrate` est volontairement explicite, car il pousse une version publiable. Il ne supprime jamais la branche distante. Le push sur `main` déclenche le déploiement actuel. Le passage futur à `prod` suit l’ADR-0004 et sa propre bascule.
-
-## BMad Loop
-
-L'installation BMad fournit les skills de cadrage et de delivery. Loop est un outil d'orchestration, pas un outil de decouverte : ne l'utiliser qu'une fois les stories et le sprint planifies.
-
-Sur chaque machine, lancer une fois `bmad-loop init --project <chemin> --cli codex`, ouvrir Codex dans le projet et accepter la confiance du workspace puis la revue des hooks. La politique locale doit choisir `codex` comme adaptateur.
-
-Avant un premier run, executer `bmad-loop validate --project .`. Un echec pour absence de `sprint-status.yaml` est attendu tant que `bmad-sprint-planning` n'a pas produit le backlog.
+Les outils BMad et Loop restent soumis aux règles de `AGENTS.md` ; ne lancer Loop qu'après planification et avec un checkout propre.

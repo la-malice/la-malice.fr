@@ -8,13 +8,13 @@ checkout_root="$(git rev-parse --show-toplevel 2>/dev/null)" || {
 }
 project_root="$(git worktree list --porcelain | awk '
   /^worktree / { path = substr($0, 10) }
-  $1 == "branch" && $2 == "refs/heads/main" { print path; exit }
+  $1 == "branch" && $2 == "refs/heads/preview" { print path; exit }
 ')"
 [[ -n "$project_root" ]] || {
-  echo "ERROR: no worktree owns main." >&2
+  echo "ERROR: no worktree owns preview." >&2
   exit 1
 }
-main_branch="main"
+main_branch="preview"
 
 fail() { echo "ERROR: $*" >&2; exit 1; }
 
@@ -22,12 +22,12 @@ usage() {
   cat <<'EOF'
 Usage: scripts/worktree.sh <start|assert|status|merge|integrate> <topic>
 
-  start TOPIC      Create or reopen ../la-malice.fr-TOPIC on feat/TOPIC from current main or origin/main.
+  start TOPIC      Create or reopen ../la-malice.fr-TOPIC on feat/TOPIC from preview.
   assert TOPIC     Check that the current checkout is the expected feature worktree.
   status TOPIC     Print the expected branch and worktree path.
-  merge TOPIC      Merge a clean feature locally into a clean, current main. Does not push.
-  close TOPIC      Merge into local main, verify, then remove the local unit and branch.
-  integrate TOPIC  Merge, push main, verify origin/main, then remove the local unit and branch.
+  merge TOPIC      Merge a clean feature locally into preview. Does not push.
+  close TOPIC      Merge into local preview, verify, then remove the local unit and branch.
+  integrate TOPIC  Merge, push preview, verify origin/preview, then remove the local unit and branch.
 EOF
 }
 
@@ -36,7 +36,7 @@ require_topic() {
 }
 
 branch_for() { printf 'feat/%s\n' "$1"; }
-unit_for() { printf '%s-%s\n' "$(dirname "$project_root")/$(basename "$project_root")" "$1"; }
+unit_for() { printf '%s-%s\n' "${project_root%-preview}" "$1"; }
 
 require_clean() {
   local path="$1"
@@ -44,8 +44,8 @@ require_clean() {
 }
 
 require_main() {
-  [[ "$checkout_root" == "$project_root" ]] || fail "start, merge, close and integrate must run from the main worktree."
-  [[ "$(git -C "$project_root" branch --show-current)" == "$main_branch" ]] || fail "the integration worktree is not on main."
+  [[ "$checkout_root" == "$project_root" ]] || fail "start, merge, close and integrate must run from the preview worktree."
+  [[ "$(git -C "$project_root" branch --show-current)" == "$main_branch" ]] || fail "the integration worktree is not on preview."
 }
 
 fetch_main() {
@@ -120,7 +120,7 @@ merge_local() {
   require_main
   require_clean "$project_root"
   fetch_main
-  [[ "$(git -C "$project_root" rev-parse HEAD)" == "$(git -C "$project_root" rev-parse "origin/$main_branch")" ]] || fail "local main differs from origin/main; resolve it before integration."
+  [[ "$(git -C "$project_root" rev-parse HEAD)" == "$(git -C "$project_root" rev-parse "origin/$main_branch")" ]] || fail "local preview differs from origin/preview; resolve it before integration."
   branch="$(branch_for "$topic")"
   require_ready_unit "$topic"
   git -C "$project_root" merge --no-ff "$branch" -m "Merge $branch into $main_branch"
@@ -136,10 +136,10 @@ close_local() {
   unit="$(unit_for "$topic")"
   fetch_main
 
-  # Preserve local-only work. The merge must also include the fetched remote main.
+  # Preserve local-only work. The merge must also include the fetched remote preview.
   if ! git -C "$project_root" merge-base --is-ancestor "origin/$main_branch" HEAD &&
      ! git -C "$project_root" merge-base --is-ancestor "origin/$main_branch" "$branch"; then
-    fail "neither main nor $branch includes origin/$main_branch; reconcile before closing."
+    fail "neither preview nor $branch includes origin/$main_branch; reconcile before closing."
   fi
 
   if ! git -C "$project_root" -c merge.autoStash=false merge --no-ff --no-edit "$branch"; then
