@@ -41,4 +41,12 @@ python3 scripts/design/apercu.py "$source_revue" build/revue-bulles
 node scripts/design/recette.cjs "$source_revue" build/revue-bulles
 ```
 
-Ouvrir build/revue-bulles/index.html localement. Les médias et avis restent privés. Le circuit Pages et la revue Cloudflare ne sont pas modifiés.
+Ouvrir build/revue-bulles/index.html localement. Les médias et avis restent privés. Cette commande locale ne déploie rien.
+
+## Déploiement privé du 17 décembre 2026
+
+À la demande de Patrice, le thème du commit `5987469` a été déployé sur la revue privée Cloudflare `la-malice-preview`, version `4d9016fd-b66d-495d-96e1-37311bc13703`. Le modèle installé sur le Mac pour les actualisations automatiques est identique au HTML généré localement. Le générateur a conservé les six spectacles et les trois actualités de la revue en ligne. Une seconde génération a reproduit la page déployée.
+
+Après propagation, deux séries de tests Chromium en sessions vierges à 390 et 1 440 px ont confirmé l’ouverture par le lien privé, le rechargement, la pause des bulles, les avis et la photo de Retrouvailles. Le menu mobile a été testé à 390 px. Les médias privés restent inaccessibles sans autorisation et la prévisualisation conserve la directive de non-indexation.
+
+La recette sur téléphone réel et les retours de Doudou et Émilie restent à recueillir. La production et GitHub Pages sont inchangés.
