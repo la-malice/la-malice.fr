@@ -32,3 +32,9 @@ La production actuelle est publiée par GitHub Pages depuis `main`. Ne pas pouss
 - Ne désactiver le collecteur Mac de production qu'après validation du circuit hébergé et de sa reprise. Ce collecteur est distinct de la tâche Mac de preview.
 
 Aucune de ces étapes de bascule n'est attestée par la sonde ; aucune production n'a été déployée dans cet exercice.
+
+## Pistes officielles examinées le 17 décembre 2026
+
+- Linktree propose son propre serveur MCP à `https://mcp.linktr.ee/mcp`, associé à une connexion OAuth du titulaire. Son [aide officielle](https://linktr.ee/help/articles/15551042-how-to-manage-your-linktree-with-ai-tools) annonce cet accès sur les formules Premium et indique que l'outil agit avec les droits de l'administrateur. Il reste à vérifier le forfait du compte, les fonctions de lecture réellement exposées, la durée de l'autorisation et la possibilité d'un accès exploitable de manière récurrente depuis Actions. Aucun accès en lecture seule n'est établi à ce stade.
+- Pour Instagram, la piste officielle est l'API avec connexion Instagram d'un compte professionnel et autorisation par son gestionnaire ; le compte Instagram de La Malice et les droits disponibles restent à vérifier. L'endpoint [oEmbed](https://developers.secure.facebook.com/docs/graph-api/reference/instagram-oembed) attend déjà l'URL de chaque publication et ne découvre donc pas les nouvelles publications d'un compte. L'existence de services RSS tiers ne démontre ni leur autorisation par Meta ni leur pérennité.
+- Dans l'attente de ces accès, la lecture de l'instantané existant permet un essai technique partiel, pas une preuve d'actualisation des sources. Le test complet de déploiement GitHub et la programmation ne sont pas réalisés.
