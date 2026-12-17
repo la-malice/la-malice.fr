@@ -6,7 +6,7 @@
 
 La demande de clôture autorise `scripts/worktree.sh close <sujet>` depuis `preview` : vérifications, fusion locale dans `preview`, puis suppression du seul worktree et de la seule branche locale du sujet. `merge` conserve le worktree pour revue. `integrate` pousse `preview` uniquement sur demande explicite et vérifie la référence distante. La branche distante du sujet est conservée. Le [cycle La Malice](../skills/la-malice-story-lifecycle/SKILL.md) détaille les contrôles.
 
-La revue Cloudflare et ses médias privés restent protégés et non indexés. Le code de génération vient du worktree `preview` ; les sources privées et les clés demeurent hors du dépôt. Le service Mac actualise la revue depuis ce worktree. Les changements sur `preview` ne doivent pas déclencher GitHub Pages.
+La revue Cloudflare et ses médias privés restent protégés et non indexés. Le code de génération vient du worktree `preview` ; les sources privées et les clés demeurent hors du dépôt. Le service Mac récupère `origin/preview`, avance le worktree propre uniquement en fast-forward, puis actualise la revue. En cas de modifications locales ou de divergence, il s'arrête pour préserver le travail. Les changements sur `preview` ne doivent pas déclencher GitHub Pages.
 
 La promotion de la prochaine version dans `main` reste une opération distincte, sur demande explicite : achever le circuit de publication et promouvoir le paquet exact relu, sans reconstruction, après vérification des médias, des accès et du retour arrière. Ne pas considérer une fusion de branches comme la preuve de cette équivalence.
 
