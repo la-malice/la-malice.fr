@@ -84,3 +84,14 @@ jobs:
         with:
           name: apercu-sources-sociales
           path: apercu/
+
+  sonde-runner-privee:
+    if: github.event_name == 'workflow_dispatch' && inputs.apercu_sources && github.ref == 'refs/heads/feat/4-2-collecte-hebergee-preview'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Vérifier les sources publiques sur le runner
+        run: python3 -B scripts/runner_sources_probe.py
