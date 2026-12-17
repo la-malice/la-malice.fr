@@ -1,0 +1,105 @@
+[
+  {
+    "source": "briscous-2026-trio-original.jpg",
+    "file": "01-briscous-trio.jpg",
+    "title": "Briscous — trio en mouvement",
+    "crop_xywh": [
+      64,
+      160,
+      2304,
+      1536
+    ],
+    "note": "Photo demandée explicitement ; les trois joueurs font partie de la troupe, confirmé par Patrice."
+  },
+  {
+    "source": "kesconfe-2024-scene-trois-original.jpg",
+    "file": "02-keskonfe-scene-trois.jpg",
+    "title": "Keskonfé — scène à trois",
+    "crop_xywh": [
+      400,
+      200,
+      3520,
+      2240
+    ],
+    "note": "Joueur adverse rouge conservé pour préserver l’interaction. Personne à droite encore visible."
+  },
+  {
+    "source": "ccas-2023-reaction-visage-original.jpg",
+    "file": "03-ccas-reaction.jpg",
+    "title": "CCAS — réaction au visage",
+    "crop_xywh": null,
+    "note": "Cadre original conservé : resserrer couperait davantage les personnes. Le haut de la tête du joueur de gauche est déjà coupé dans la source."
+  },
+  {
+    "source": "ccas-2023-echange-duo-original.jpg",
+    "file": "04-ccas-duo.jpg",
+    "title": "CCAS — échange à deux",
+    "crop_xywh": [
+      160,
+      180,
+      2800,
+      2800
+    ],
+    "note": "Cadre carré sur les regards et les gestes ; suppression du projecteur au premier plan."
+  },
+  {
+    "source": "match-mai-2023-duo-original.jpg",
+    "file": "05-match-mai-duo.jpg",
+    "title": "Match de mai — duo",
+    "crop_xywh": [
+      1100,
+      200,
+      2440,
+      2300
+    ],
+    "note": "Resserrement sur le duo ; retrait des personnes accroupies sur la gauche."
+  },
+  {
+    "source": "match-mai-2023-jeu-physique-original.jpg",
+    "file": "06-match-mai-jeu-physique.jpg",
+    "title": "Match de mai — jeu physique",
+    "crop_xywh": [
+      400,
+      500,
+      2920,
+      2200
+    ],
+    "note": "Le pouce levé et le jeu sur plusieurs niveaux sont conservés."
+  },
+  {
+    "source": "capbreton-2025-scene-banc-original.jpg",
+    "file": "07-capbreton-banc.jpg",
+    "title": "Capbreton — scène du banc",
+    "crop_xywh": [
+      300,
+      700,
+      3200,
+      2140
+    ],
+    "note": "Les quatre joueurs et le banc restent entiers ; juges en arrière-plan toujours visibles."
+  },
+  {
+    "source": "cambo-2026-joueur-allonge-original.jpg",
+    "file": "08-cambo-collectif.jpg",
+    "title": "Cambo — joueur allongé",
+    "crop_xywh": [
+      0,
+      850,
+      3000,
+      2250
+    ],
+    "note": "Retrait du haut noir et du bas de la rambarde ; équipe adverse toujours visible derrière."
+  },
+  {
+    "source": "aperock-2023-scene-collective-original.jpg",
+    "file": "09-aperock-collectif.jpg",
+    "title": "Apérock — scène collective",
+    "crop_xywh": [
+      0,
+      1600,
+      3024,
+      2400
+    ],
+    "note": "Plafond retiré ; mains et pieds conservés. Plusieurs personnes ne sont plus membres de la troupe, selon Patrice."
+  }
+]

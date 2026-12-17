@@ -1,0 +1,80 @@
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created, ready for development
+#   - in-progress: Developer actively working on implementation
+#   - review: Implementation complete, ready for review
+#   - done: Story completed
+
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+
+# Action Item Status:
+#   - open: Committed during a retrospective, not yet addressed
+#   - in-progress: Actively being worked on
+#   - done: Completed
+
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when its first story starts (via build's sprint sync)
+# - Stories can be worked in parallel if team capacity allows
+# - Developer typically creates the next story after the previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+# - Retrospective appends its action items to action_items; the status view surfaces open ones
+generated: 12-04-2026 08:35
+last_updated: 12-07-2026
+project: Futur site de La Malice
+project_key: NOKEY
+tracking_system: file-system
+story_location: _bmad-output/implementation-artifacts
+# Correct Course du 7 décembre 2026. Ordre de lancement et preuves dans epics.md.
+# 1.4 et 3.4 sont en revue sur des supports existants. Leur reprise reste à vérifier dans le build commun.
+# 2.5 et 5.2 réutilisent des prototypes. Pour 5.1, le contrôle du flux public vide est acquis.
+development_status:
+  epic-1: in-progress
+  1-1-trouver-les-spectacles-depuis-l-accueil: done
+  1-2-projeter-les-dates-et-les-réservations-publiées-sur-linktree: done
+  1-3-reconnaître-un-agenda-vide-et-une-source-indisponible: done
+  1-4-trouver-la-malice-dans-les-recherches-de-sorties-au-pays-basque: review
+  epic-1-retrospective: optional
+
+  epic-2: in-progress
+  2-1-comparer-les-formats-sur-une-page: done
+  2-2-joindre-la-troupe-après-la-comparaison: done
+  2-3-télécharger-la-version-publique-du-dossier-artistique: done
+  2-4-inviter-la-troupe-ou-proposer-un-stage: done
+  2-5-illustrer-les-formats-de-spectacle: in-progress
+  epic-2-retrospective: optional
+
+  epic-3: in-progress
+  3-1-retrouver-les-publications-d-émilie: done
+  3-2-comprendre-la-vie-associative-et-candidater: done
+  3-3-proposer-un-partenariat-ou-faire-un-don: backlog
+  3-4-trouver-matchpoint-et-hatcast: review
+  3-5-découvrir-festibask-impro-depuis-l-accueil: done
+  3-6-laisser-un-avis-google: done
+  3-7-lire-des-extraits-d-avis-de-spectateurs: done
+  epic-3-retrospective: optional
+
+  epic-4: backlog
+  4-7-reprendre-la-preversion-visuelle-sur-le-site-actuel: done
+  4-1-examiner-un-candidat-isolé-et-identifiable: backlog
+  4-2-détecter-un-changement-publiable-avec-la-collecte-hébergée: backlog
+  4-3-basculer-vers-une-publication-explicitement-approuvée: backlog
+  4-4-promouvoir-une-archive-relue: backlog
+  4-5-actualiser-corriger-ou-restaurer-depuis-le-poste: backlog
+  4-6-suivre-et-reprendre-une-publication-en-échec: backlog
+  epic-4-retrospective: optional
+
+  epic-5: in-progress
+  5-1-vérifier-le-circuit-des-dates-publiques-hatcast: in-progress
+  5-2-rapprocher-les-dates-publiques-des-deux-sources: in-progress
+  5-3-vérifier-deux-sources-indépendantes-avant-activation: backlog
+  epic-5-retrospective: optional

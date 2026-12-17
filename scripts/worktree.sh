@@ -22,10 +22,11 @@ usage() {
   cat <<'EOF'
 Usage: scripts/worktree.sh <start|assert|status|merge|integrate> <topic>
 
-  start TOPIC      Create or reopen ../la-malice.fr-TOPIC on feat/TOPIC from origin/main.
+  start TOPIC      Create or reopen ../la-malice.fr-TOPIC on feat/TOPIC from current main or origin/main.
   assert TOPIC     Check that the current checkout is the expected feature worktree.
   status TOPIC     Print the expected branch and worktree path.
   merge TOPIC      Merge a clean feature locally into a clean, current main. Does not push.
+  close TOPIC      Merge into local main, verify, then remove the local unit and branch.
   integrate TOPIC  Merge, push main, verify origin/main, then remove the local unit and branch.
 EOF
 }
@@ -43,7 +44,7 @@ require_clean() {
 }
 
 require_main() {
-  [[ "$checkout_root" == "$project_root" ]] || fail "start, merge and integrate must run from the main worktree."
+  [[ "$checkout_root" == "$project_root" ]] || fail "start, merge, close and integrate must run from the main worktree."
   [[ "$(git -C "$project_root" branch --show-current)" == "$main_branch" ]] || fail "the integration worktree is not on main."
 }
 
@@ -69,7 +70,7 @@ print_status() {
 }
 
 start() {
-  local topic="$1" branch unit registered
+  local topic="$1" branch unit registered base
   require_main
   require_clean "$project_root"
   fetch_main
@@ -86,7 +87,11 @@ start() {
   elif git -C "$project_root" show-ref --verify --quiet "refs/remotes/origin/$branch"; then
     git -C "$project_root" worktree add -b "$branch" "$unit" "origin/$branch"
   else
-    git -C "$project_root" worktree add -b "$branch" "$unit" "origin/$main_branch"
+    base="origin/$main_branch"
+    if git -C "$project_root" merge-base --is-ancestor "$base" "$main_branch"; then
+      base="$main_branch"
+    fi
+    git -C "$project_root" worktree add -b "$branch" "$unit" "$base"
   fi
   print_status "$topic"
 }
@@ -122,6 +127,38 @@ merge_local() {
   echo "LOCAL_MERGE=complete"
 }
 
+close_local() {
+  local topic="$1" branch unit
+  require_main
+  require_clean "$project_root"
+  require_ready_unit "$topic"
+  branch="$(branch_for "$topic")"
+  unit="$(unit_for "$topic")"
+  fetch_main
+
+  # Preserve local-only work. The merge must also include the fetched remote main.
+  if ! git -C "$project_root" merge-base --is-ancestor "origin/$main_branch" HEAD &&
+     ! git -C "$project_root" merge-base --is-ancestor "origin/$main_branch" "$branch"; then
+    fail "neither main nor $branch includes origin/$main_branch; reconcile before closing."
+  fi
+
+  if ! git -C "$project_root" -c merge.autoStash=false merge --no-ff --no-edit "$branch"; then
+    if git -C "$project_root" rev-parse --verify -q MERGE_HEAD >/dev/null; then
+      git -C "$project_root" merge --abort
+    fi
+    fail "local merge failed; feature worktree preserved."
+  fi
+  require_clean "$project_root"
+  git -C "$project_root" merge-base --is-ancestor "$branch" HEAD ||
+    fail "feature ancestry verification failed; local unit is preserved."
+  git -C "$project_root" merge-base --is-ancestor "origin/$main_branch" HEAD ||
+    fail "remote ancestry verification failed; local unit is preserved."
+  git -C "$project_root" worktree remove "$unit"
+  # An upstream remote feature can lag behind the locally integrated tip.
+  git -C "$project_root" -c branch."$branch".remote=. -c branch."$branch".merge=refs/heads/"$main_branch" branch -d "$branch"
+  printf 'CLOSED_LOCAL=%s\n' "$(git -C "$project_root" rev-parse HEAD)"
+}
+
 integrate() {
   local topic="$1" branch unit
   merge_local "$topic"
@@ -144,6 +181,7 @@ case "$command" in
   assert) assert_unit "$topic" ;;
   status) print_status "$topic" ;;
   merge) merge_local "$topic" ;;
+  close) close_local "$topic" ;;
   integrate) integrate "$topic" ;;
   *) usage >&2; exit 2 ;;
 esac

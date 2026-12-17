@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>fr.la-malice.collecte-sources</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/opt/homebrew/bin/python3</string>
+		<string>-B</string>
+		<string>/Users/patrice/Library/Application Support/La Malice Sources/collecter-et-envoyer.py</string>
+		<string>--periodique</string>
+	</array>
+	<key>StandardErrorPath</key>
+	<string>/Users/patrice/Library/Application Support/La Malice Sources/collecte.log</string>
+	<key>StandardOutPath</key>
+	<string>/Users/patrice/Library/Application Support/La Malice Sources/collecte.log</string>
+	<key>StartCalendarInterval</key>
+	<array>
+		<dict>
+			<key>Hour</key>
+			<integer>8</integer>
+			<key>Minute</key>
+			<integer>17</integer>
+		</dict>
+		<dict>
+			<key>Hour</key>
+			<integer>14</integer>
+			<key>Minute</key>
+			<integer>17</integer>
+		</dict>
+		<dict>
+			<key>Hour</key>
+			<integer>20</integer>
+			<key>Minute</key>
+			<integer>17</integer>
+		</dict>
+	</array>
+</dict>
+</plist>
