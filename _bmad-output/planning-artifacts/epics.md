@@ -289,9 +289,9 @@ Comme responsable de suivi, je veux distinguer une panne de source d’un échec
 
 Comme responsable du site, je veux utiliser la collecte Mac existante pour actualiser automatiquement le site après sa bascule, sans attendre la solution hébergée. Décision de Patrice du 17 décembre 2026 ; la production du candidat reste soumise à une demande de bascule explicite et aux validations de contenus.
 
-- Conserver Instagram et Linktree sur le Mac, et GitHub Actions pour construire et publier depuis `prod`. Le scheduler local lance périodiquement la collecte ; même sans changement social, une actualisation permet de prendre en compte HatCast et les dates passées.
+- Conserver Instagram et Linktree sur le Mac. Le scheduler local lance périodiquement la collecte et actualise la preview ; même sans changement social, une actualisation permet de prendre en compte HatCast et les dates passées. La production n'est actualisée qu'après un go sur une version précise de preview.
 - En cas d'échec de collecte, conserver le dernier instantané valide et signaler l'échec ; ne pas le remplacer par une liste vide. Tester la reprise et éviter la perte de données. Le Mac doit être disponible pour que la collecte périodique s'exécute.
-- Préparer la promotion de l'archive exactement relue, la séparation `main` / `prod`, la sérialisation des publications et le retour arrière. N'activer le nouveau circuit qu'à la bascule explicitement demandée. Vérifier les droits, avis, photos, logo et la recette humaine avant publication.
+- Préparer la promotion de l'archive exactement relue, la séparation `main` / `prod`, la sérialisation des publications et le retour arrière. N'activer le nouveau circuit qu'à la bascule explicitement demandée. Le go de Patrice sur la version de preview vaut validation de son paquet complet, photos et avis compris ; une modification souhaitée est effectuée en preview avant le go, sans filtre supplémentaire à la promotion.
 - Tester hors production le changement et le retrait dans chaque source, la fin des dates, la panne et la reprise, puis vérifier un premier passage complet et la sortie publique après bascule.
 
 ## Epic 5: Compléter l’agenda avec HatCast

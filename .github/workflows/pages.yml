@@ -1,15 +1,7 @@
-name: Publish approved site to Pages
+name: Control production build (no deployment)
 
 on:
-  repository_dispatch:
-    types: [social-sources-changed]
   workflow_dispatch:
-    inputs:
-      action:
-        description: 'Contrôler le build ou actualiser explicitement la production'
-        type: choice
-        options: [controler, actualiser]
-        default: controler
 
 permissions:
   contents: read
@@ -56,26 +48,3 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ runner.temp }}/la-malice-pages
-  deploy:
-    if: github.event_name == 'repository_dispatch' || inputs.action == 'actualiser'
-    needs: build
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Refuser une référence périmée
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PRODUCTION_SHA: ${{ needs.build.outputs.production_sha }}
-          SOURCES_SHA: ${{ needs.build.outputs.sources_sha }}
-        run: |
-          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/prod" --jq '.object.sha')" = "$PRODUCTION_SHA"
-          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/data/sources-sociales" --jq '.object.sha')" = "$SOURCES_SHA"
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
