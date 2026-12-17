@@ -438,6 +438,27 @@ def render(data, template, output, *, now=None, hatcast=None):
         template = remove_agenda(template)
         cards, review = [], []
     events = [render_event(card) for card in cards]
+    if len(events) > 3:
+        events.append('''<style>#dates .event[hidden], #dates .events-more[hidden] { display: none; }
+#dates .events-more { grid-column: 1 / -1; justify-self: center; cursor: pointer; border: 0; }</style>
+<button class="button events-more" type="button" hidden>Voir plus de dates</button>
+<script>(() => {
+  const button = document.currentScript.previousElementSibling;
+  const cards = Array.from(button.parentElement.querySelectorAll('article.event'));
+  let visible = 3;
+  cards.slice(visible).forEach(card => { card.hidden = true; });
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    const first = cards[visible];
+    cards.slice(visible, visible + 3).forEach(card => { card.hidden = false; });
+    visible += 3;
+    if (visible >= cards.length) {
+      button.hidden = true;
+      const heading = first?.querySelector('h3');
+      if (heading) { heading.tabIndex = -1; heading.focus(); }
+    }
+  });
+})();</script>''')
     extracted = [
         {key: value for key, value in card.items() if key not in ('image', 'fin_hatcast')}
         for card in cards
@@ -479,7 +500,7 @@ def render(data, template, output, *, now=None, hatcast=None):
     output.with_name('spectacles-a-verifier.json').write_text(
         json.dumps(review, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     output.write_text(template, encoding='utf-8')
-    print(f'{len(events)} cartes spectacles et {len(posts)} cartes Instagram générées. '
+    print(f'{len(extracted)} cartes spectacles et {len(posts)} cartes Instagram générées. '
           'Les cartes Instagram existantes servent de repli si le JSON ne contient que des liens.')
 
 if __name__ == '__main__':

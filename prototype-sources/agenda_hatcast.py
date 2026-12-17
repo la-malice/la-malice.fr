@@ -1,5 +1,6 @@
 """Lecture de l’agenda public HatCast et rapprochement des séances."""
 import datetime
+import difflib
 import json
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
@@ -95,9 +96,20 @@ def fusionner(linktree, hatcast, normaliser):
 
     def rapprocher(position, candidat):
         public, lien = hatcast[position], linktree[candidat]
+        reservation = public['lien_reservation'] or lien['lien_reservation']
+        publique = urlsplit(public['lien_reservation'] or '')
+        precise = urlsplit(lien['lien_reservation'] or '')
+        chemin = publique.path.rstrip('/')
+        if (publique.hostname and precise.hostname
+                and publique.hostname.lower().removeprefix('www.') == 'helloasso.com'
+                and precise.hostname.lower().removeprefix('www.') == 'helloasso.com'
+                and chemin.startswith('/associations/')
+                and len(chemin.strip('/').split('/')) == 2
+                and precise.path.startswith(chemin + '/evenements/')):
+            reservation = lien['lien_reservation']
         cartes[candidat] = {
             **public,
-            'lien_reservation': public['lien_reservation'] or lien['lien_reservation'],
+            'lien_reservation': reservation,
         }
         rapprochees.add(position)
         liens_rapproches.add(candidat)
@@ -124,5 +136,40 @@ def fusionner(linktree, hatcast, normaliser):
         if any(partie and f' {partie} ' not in f' {lieu} ' for partie in (salle, ville)):
             continue
         rapprocher(position, candidat)
+
+    # Des titres éditoriaux différents peuvent désigner la même séance. Exiger
+    # une date, une heure, une salle et un mot distinctif communs, puis refuser
+    # tout rapprochement ambigu dans l'un ou l'autre sens.
+    generiques = {'malice', 'match', 'spectacle', 'improvisation', 'impro',
+                  'cabaret', 'theatre', 'contre', 'avec', 'soiree'}
+
+    def compatibles(lien, public):
+        if not lien['date'] or lien['date'].startswith('--') or not lien['heure']:
+            return False
+        if (lien['date'], lien['heure']) != (public['date'], public['heure']):
+            return False
+        salle = normaliser(lien.get('salle') or '')
+        lieu = normaliser(public.get('salle') or '')
+        ville = normaliser(lien.get('ville') or '')
+        salles_public = [normaliser(partie) for partie in (public.get('salle') or '').split(',')]
+        salle_proche = any(len(salle) >= 8 and difflib.SequenceMatcher(None, salle, partie).ratio() >= 0.92
+                           for partie in salles_public)
+        if not salle or (f' {salle} ' not in f' {lieu} ' and not salle_proche):
+            return False
+        if ville and f' {ville} ' not in f' {lieu} ':
+            return False
+        mots_lien = set(normaliser(lien['titre']).split()) - generiques
+        mots_public = set(normaliser(public['titre']).split()) - generiques
+        return any(len(mot) >= 5 for mot in mots_lien & mots_public)
+
+    candidats = {p: [i for i, lien in enumerate(linktree)
+                      if i not in liens_rapproches and compatibles(lien, public)]
+                 for p, public in enumerate(hatcast) if p not in rapprochees}
+    for position, correspondances in candidats.items():
+        if len(correspondances) != 1:
+            continue
+        candidat = correspondances[0]
+        if sum(candidat in autres for autres in candidats.values()) == 1:
+            rapprocher(position, candidat)
     cartes.extend(carte for position, carte in enumerate(hatcast) if position not in rapprochees)
     return cartes
