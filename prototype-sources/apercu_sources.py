@@ -487,11 +487,16 @@ if __name__ == '__main__':
     for name in ('data', 'template', 'output'):
         args.add_argument(name, type=Path)
     args.add_argument('--hatcast-origine', help='Origine HTTPS de l’API publique HatCast (recette)')
+    args.add_argument('--hatcast-requis', action='store_true', help='Arrêter le build si HatCast est indisponible')
     config = args.parse_args()
+    if config.hatcast_requis and not config.hatcast_origine:
+        args.error('--hatcast-requis nécessite --hatcast-origine')
     hatcast = None
     if config.hatcast_origine:
         try:
             hatcast = lire_agenda(config.hatcast_origine)
         except (OSError, ValueError, OverflowError) as error:
             print(f'Agenda HatCast indisponible : {type(error).__name__}', file=sys.stderr)
+            if config.hatcast_requis:
+                raise SystemExit(1) from error
     render(json.loads(config.data.read_text()), config.template.read_text(), config.output, hatcast=hatcast)

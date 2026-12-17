@@ -58,7 +58,7 @@ Objectif. Démontrer en aperçu qu’une personne peut choisir une sortie avec L
 | 3 · Faire converger la préversion et le site actuel | 4.7 après 3.2 | Un aperçu commun réunit la direction visuelle, les deux essais photo et les parcours du site actuel. |
 | 4 · Revoir le candidat | 4.1 après 4.7, avec les parcours précédents | Vérifier les scénarios sur téléphone et au clavier, les médias autorisés et l’isolement de l’aperçu. Toute adoption du service d’aperçu suit la gouvernance. |
 
-La vérification initiale des contenus, médias et adresse de contact peut commencer en parallèle. Le circuit de production 4.2–4.6 conditionne la mise en ligne. Instagram et l’association accompagnent le lancement. Le dossier, le don et les outils suivent leurs validations. Ce premier lot est historique. Le candidat de lancement suit désormais l’ordre de convergence ci-dessous.
+La vérification initiale des contenus, médias et adresse de contact peut commencer en parallèle. Le circuit Mac provisoire 4.8 et les protections de production 4.3–4.6 conditionnent la mise en ligne. La recherche de collecte hébergée 4.2 est indépendante du lancement. Instagram et l’association accompagnent le lancement. Le dossier, le don et les outils suivent leurs validations. Ce premier lot est historique. Le candidat de lancement suit désormais l’ordre de convergence ci-dessous.
 
 ## Lot prioritaire · Revoir les retours avec Doudou et Émilie
 
@@ -81,7 +81,7 @@ Décision de Patrice du 7 décembre 2026 pour la préparation du candidat. La de
 | --- | --- | --- |
 | 1 · Réunir les contenus | 1.4, 2.5, 3.4, sur la base de 4.7 | Versionner les textes et interactions de la dernière preview, les métadonnées SEO utiles, les Ressources et les médias autorisés. Garder les galeries privées en revue tant que les droits sont à confirmer. |
 | 2 · Raccorder les sources | 3.1, 5.1, 5.2 | Générer les dates depuis Linktree et l’API publique HatCast, et les actualités depuis les publications officielles déjà collectées. Préserver les parcours Linktree existants et vérifier les emplacements du gabarit. |
-| 3 · Revoir le même build | 4.1, 4.2, 5.3 | Ouvrir un candidat Cloudflare identifié, tester les scénarios d’agenda et la collecte hors production, puis relire sur téléphone et au clavier. |
+| 3 · Revoir le même build | 4.1, 4.8, 5.3 | Ouvrir un candidat Cloudflare identifié, tester les scénarios d’agenda et la collecte hors production, puis relire sur téléphone et au clavier. |
 | 4 · Préparer la mise en ligne | 4.3–4.6 | Répéter la bascule, la promotion du paquet relu et la reprise. Livrer les scripts et le skill de publication. Après réception du logo, générer et revoir le candidat final avant promotion explicite. |
 
 Le bloc de soutien (3.3) avance en parallèle selon les validations de son texte et de ses destinations.
@@ -219,9 +219,9 @@ Ces décisions précisent le backlog. Elles sont reportées dans l’ADR-0004 et
 
 | Décision | Comportement retenu | Stories |
 | --- | --- | --- |
-| A · Agenda modifié depuis la revue | Promouvoir l’archive approuvée telle quelle. Un changement d’agenda ne déclenche ni nouvelle revue ni intervention. Le prochain passage du job recalcule et publie si nécessaire. | 4.2, 4.4 |
+| A · Agenda modifié depuis la revue | Promouvoir l’archive approuvée telle quelle. Un changement d’agenda ne déclenche ni nouvelle revue ni intervention. Le prochain passage du job recalcule et publie si nécessaire. | 4.8, 4.4 |
 | B · Branches de développement et de production | Réserver `main` au développement et utiliser `prod` comme référence de production. Le rafraîchissement périodique utilise le code de `prod`. La séquence de bascule depuis le workflow actuel reste à préparer. | 4.3–4.6 |
-| C · Échec de génération ou de publication | Continuer à servir le dernier état publié avec succès jusqu’à la remise en route des services. Au prochain passage réussi, publier l’état calculé si celui-ci diffère de l’état servi. | 4.2, 4.6 |
+| C · Échec de génération ou de publication | Continuer à servir le dernier état publié avec succès jusqu’à la remise en route des services. Au prochain passage réussi, publier l’état calculé si celui-ci diffère de l’état servi. | 4.8, 4.6 |
 
 Le scénario de promotion A accepte qu’un agenda relu soit temporairement dépassé, y compris qu’une date retirée réapparaisse jusqu’au rafraîchissement. Les jobs périodiques concurrents restent soumis aux protections contre les observations anciennes. La restauration des pages conserve son exigence existante de préserver l’état publiable de l’agenda. L’ADR propose de préparer et relire un candidat compatible si l’archive à restaurer contient un agenda dépassé.
 
@@ -243,9 +243,11 @@ Comme relectrice, je veux ouvrir un aperçu fidèle à un build pour approuver d
 - L’aperçu Cloudflare sert l’archive sur une URL publique avec `X-Robots-Tag: noindex` en réponse. Le HTML reste éligible à l’indexation en production. L’aperçu utilise des jeux autorisés ou de test et ses accès ne permettent aucune écriture dans les sources ou la production.
 - Un contrôle de l’archive confirme les seuls fichiers, médias et données autorisés. Les secrets restent côté collecte. La durée de rétention couvre revue, promotion et restauration selon le circuit adopté.
 
-### Story 4.2: Détecter un changement publiable avec la collecte hébergée
+### Story 4.2: Rechercher une collecte hébergée indépendante du Mac
 
-Comme responsable de l’agenda, je veux que les changements soient détectés régulièrement sans intervention courante de Patrice. **CAP-2 · FR-03, FR-04 · AD-1, AD-2, AD-5.** S’appuie sur 1.2–1.3. Vérification possible hors production.
+Comme responsable de l’agenda, je veux rechercher une collecte côté serveur pour ne plus dépendre du Mac. **CAP-2 · FR-03, FR-04 · AD-1, AD-2, AD-5.** Sujet distinct de la première mise en production avec le Mac (4.8), sans bloquer celle-ci. S’appuie sur 1.2–1.3. Vérification hors production.
+
+- Établir une lecture Instagram et Linktree équivalente à celle du Mac, sans identifiant administrateur Instagram ni abonnement Linktree ; comparer fraîcheur, accès, coût et conditions de service. Tester récupération réelle, retrait, panne et reprise depuis un environnement hébergé. Ne remplacer le circuit Mac qu’après essai complet et décision explicite.
 
 - Reprendre la collecte Mac et le déclenchement sur changement déjà en service. Vérifier hors production le passage prévu au runner hébergé avec la cadence proposée de six heures, en réutilisant le flux Linktree et le générateur existant. Le navigateur reçoit l’agenda complet dans le HTML et peut le lire sans requête JSON.
 - À résultat normalisé et état publiable identiques à ceux du dernier état publié avec succès, le job termine sans appel IA, génération ou déploiement. Une observation calculée lors d’un déploiement en échec ne devient pas la référence de ce contrôle. Un retrait, la fin locale, une indisponibilité constatée ou un succès après panne modifient l’état publiable lorsque leur effet change la vue.
@@ -253,7 +255,7 @@ Comme responsable de l’agenda, je veux que les changements soient détectés r
 
 ### Story 4.3: Basculer vers une publication explicitement approuvée
 
-Comme responsable de livraison, je veux maîtriser la mise en production lors du changement de workflow. **CAP-1 à CAP-6 · AD-5.** Applique la décision B. S’appuie sur 4.1–4.2.
+Comme responsable de livraison, je veux maîtriser la mise en production lors du changement de workflow. **CAP-1 à CAP-6 · AD-5.** Applique la décision B. S’appuie sur 4.1 et 4.8 ; 4.2 reste indépendant.
 
 - Consigner la séquence de bascule du déploiement actuel vers `prod` et son retour arrière. Après bascule, pousser une évolution sur `main` pendant un rafraîchissement. Vérifier que le push ne déploie rien et que le rafraîchissement utilise le code de production sur `prod`.
 - Vérifier domaine CNAME, HTTPS et `festival-impro-malice-2026.html` pendant la bascule et son retour arrière. Mettre à jour le workflow du dépôt de façon cohérente avec l’ADR adoptée.
@@ -268,7 +270,7 @@ Comme responsable de livraison, je veux publier les fichiers approuvés et véri
 
 ### Story 4.5: Actualiser, corriger ou restaurer depuis le poste
 
-Comme responsable d’exploitation, je veux déclencher une intervention immédiate et vérifier l’effet en production. **CAP-1, CAP-2 · AD-2, AD-5.** Applique la décision B au parcours manuel. S’appuie sur 4.2–4.4.
+Comme responsable d’exploitation, je veux déclencher une intervention immédiate et vérifier l’effet en production. **CAP-1, CAP-2 · AD-2, AD-5.** Applique la décision B au parcours manuel. S’appuie sur 4.8 et 4.3–4.4.
 
 - Démontrer les commandes distinctes de collecte immédiate, correctif urgent explicite à partir du code retenu pour `prod` et restauration d’un artefact identifié. En urgence, le circuit de production fonctionne si l’aperçu est indisponible ou omis, avec contrôles d’intégrité, de contenu publiable et de fraîcheur.
 - Rejouer la concurrence d’une exécution périodique ancienne et d’un correctif ou d’un retrait récent. Les jobs partagent la sérialisation des mises en production et l’exécution ancienne ne réintroduit ni version ni date dépassées.
@@ -277,11 +279,20 @@ Comme responsable d’exploitation, je veux déclencher une intervention immédi
 
 ### Story 4.6: Suivre et reprendre une publication en échec
 
-Comme responsable de suivi, je veux distinguer une panne de source d’un échec de mise en ligne pour appliquer la reprise décidée. **CAP-2 · FR-04, NFR-03 · AD-2, AD-5.** Applique C, avec le raccordement de production prévu en B. S’appuie sur les états de 1.3 et 4.2.
+Comme responsable de suivi, je veux distinguer une panne de source d’un échec de mise en ligne pour appliquer la reprise décidée. **CAP-2 · FR-04, NFR-03 · AD-2, AD-5.** Applique C, avec le raccordement de production prévu en B. S’appuie sur les états de 1.3 et 4.8.
 
 - Injecter une indisponibilité Linktree constatée, puis un échec de génération ou de déploiement. Le suivi interne distingue observation, génération, publication, reprise et propagation publique par source. Une panne de publication ne vaut ni collecte vide ni reprise réussie.
 - Vérifier que le dernier état publié avec succès reste servi pendant l’échec. Après remise en route des services, vérifier qu’un passage réussi publie l’état FR-04 constaté s’il diffère de l’état servi, même si les sources sont inchangées depuis le passage en échec. Contrôler le résultat public, caches inclus. Rejouer un succès valide vide et vérifier le retour de l’agenda.
 - Consigner les délais constatés de détection, propagation, retrait et reprise ainsi que les preuves de vérification publique et les rôles de suivi à confirmer.
+
+### Story 4.8: Actualiser la production avec la collecte Mac provisoire
+
+Comme responsable du site, je veux utiliser la collecte Mac existante pour actualiser automatiquement le site après sa bascule, sans attendre la solution hébergée. Décision de Patrice du 17 décembre 2026 ; la production du candidat reste soumise à une demande de bascule explicite et aux validations de contenus.
+
+- Conserver Instagram et Linktree sur le Mac, et GitHub Actions pour construire et publier depuis `prod`. Le scheduler local lance périodiquement la collecte ; même sans changement social, une actualisation permet de prendre en compte HatCast et les dates passées.
+- En cas d'échec de collecte, conserver le dernier instantané valide et signaler l'échec ; ne pas le remplacer par une liste vide. Tester la reprise et éviter la perte de données. Le Mac doit être disponible pour que la collecte périodique s'exécute.
+- Préparer la promotion de l'archive exactement relue, la séparation `main` / `prod`, la sérialisation des publications et le retour arrière. N'activer le nouveau circuit qu'à la bascule explicitement demandée. Vérifier les droits, avis, photos, logo et la recette humaine avant publication.
+- Tester hors production le changement et le retrait dans chaque source, la fin des dates, la panne et la reprise, puis vérifier un premier passage complet et la sortie publique après bascule.
 
 ## Epic 5: Compléter l’agenda avec HatCast
 
