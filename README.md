@@ -1,29 +1,12 @@
-# La Malice — centre de controle du site
+# La Malice — centre de contrôle du site
 
-Ce depot est le lieu de conception, de production et de publication du futur site de La Malice. Il conserve aujourd'hui la page parking publiee sur GitHub Pages ; le choix de la future stack et de l'hebergement n'est pas encore fait.
+Ce dépôt rassemble le travail sur le site de La Malice, ses décisions et ses procédures de livraison. `main` correspond au site actuellement en production ; `preview` est la branche de travail du futur site et de sa revue privée Cloudflare.
 
 ## Commencer ici
 
-1. Lire [la gouvernance](docs/PROJECT_GOVERNANCE.md) et [le cycle de livraison](docs/WORKFLOW.md).
-2. Lancer la decouverte dans [docs/discovery](docs/discovery/README.md), a partir du brief d'Emilie.
-3. Utiliser le skill BMad `bmad-project-context`, puis `bmad-spec`. Ne pas lancer une implementation avant les decisions produit et architecture.
+- [Guide pratique : prompts et commandes](docs/guide-prompts-et-commandes.md) : quoi demander à Codex pour préparer une modification, revoir le site, publier ou revenir en arrière.
+- [Cycle de livraison](docs/WORKFLOW.md) : branches, worktrees et différence entre revue et production.
+- [Gouvernance](docs/PROJECT_GOVERNANCE.md) et [règles du projet](AGENTS.md) : rôles, décisions et sources de vérité.
+- [Découverte](docs/discovery/README.md) et [décisions techniques](docs/adr/) : contexte et choix documentés.
 
-Les sources de verite, les roles et les regles de travail sont dans [AGENTS.md](AGENTS.md).
-
-## Commandes utiles
-
-```sh
-# Depuis un checkout propre sur main : creer ou rouvrir un sujet isole.
-./scripts/worktree.sh start brief-discovery
-
-# Depuis le worktree du sujet : verifier que le contexte est correct.
-./scripts/worktree.sh assert brief-discovery
-
-# Depuis main : integrer localement pour revue, sans publier.
-./scripts/worktree.sh merge brief-discovery
-
-# Apres accord explicite : integrer, publier main, verifier origin, nettoyer le worktree local.
-./scripts/worktree.sh integrate brief-discovery
-```
-
-`main` est la branche publiable : le workflow GitHub Pages existant la deploie. Les choix de preview, staging et hebergement du futur site sont en attente de l'architecture.
+Pour le futur site, partir de `preview` et utiliser un worktree dédié. Une intégration dans `preview` ne constitue pas une publication en production. Le workflow actuel de `main` publie sur GitHub Pages : la bascule est un geste distinct, demandé explicitement après revue.
