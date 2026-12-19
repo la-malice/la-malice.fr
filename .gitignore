@@ -21,3 +21,6 @@ _bmad/custom/*.user.toml
 
 # BMad artefacts are generated locally until a planning step intentionally versions a source document.
 _bmad-output/
+
+# Private review candidates and media
+.local/
