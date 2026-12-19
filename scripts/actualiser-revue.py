@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LOCAL = Path.home() / 'Library/Application Support/La Malice Preview/.local/revue-privee-20261217'
 STATE = LOCAL / 'actualisation-state.json'
 PENDING = LOCAL / 'actualisation-pending.json'
+CANDIDATE_HOLD = LOCAL / 'candidate-hold.json'
 CACHE = LOCAL / 'actualisation-cache.json'
 SOURCES = Path.home() / 'Library/Application Support/La Malice Sources/sources.json'
 ACCOUNT = '89ab5d527928b2c3785876af281db045'
@@ -205,6 +206,10 @@ def main():
     with open(LOCAL/'actualisation.lock','a') as lock:
         try: fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         except BlockingIOError: print('Une actualisation est déjà en cours',flush=True);return
+        # Ce marqueur ne sera posé qu'après installation de cette garde.
+        # Le verrou est partagé avec la préparation et la levée de la revue.
+        if CANDIDATE_HOLD.exists() or CANDIDATE_HOLD.is_symlink():
+            print('Candidat en revue : actualisation suspendue', flush=True); return
         token=keychain('la-malice-preview-cloudflare','la-malice-preview')
         state=recover(json.loads(STATE.read_text()),token)
         if active(token)!=state['version']: raise ValueError('Preview modifiée hors du circuit : arrêt')
